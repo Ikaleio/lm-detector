@@ -47,6 +47,8 @@ Sampling uses the 36 fixed challenges. The detection command uses one to three r
 
 Inside the repository, output defaults to `runs/<batch>/`; elsewhere it defaults to `./fpd-runs/<batch>/`. `--output-dir` always takes precedence, and a new batch never overwrites an existing directory.
 
+To sample from the native Gemini API, pass `--api gemini` and the Gemini API address. Set `--response-model` to the upstream `modelVersion`.
+
 ## Channels
 
 A channel identifies the concrete collection path. It is not a model family or billing information:

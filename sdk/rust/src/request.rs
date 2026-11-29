@@ -3,6 +3,7 @@
 use std::collections::BTreeMap;
 use std::sync::LazyLock;
 
+use regex::Regex;
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 use ureq::Agent;
@@ -12,6 +13,12 @@ use crate::{Api, DetectConfig, Error};
 const SERVICE_TIERS: [&str; 4] = ["flex", "default", "fast", "ultrafast"];
 /// The Anthropic API reads `speed` only with this beta header.
 const SPEED_BETA: &str = "fast-mode-2026-02-01";
+const GEMINI_METHODS: [&str; 2] = [":generateContent", ":streamGenerateContent"];
+static GEMINI_URL: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^(.*/models/)([^/]+):(generateContent|streamGenerateContent)$").unwrap()
+});
+static GEMINI_MODEL: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$").unwrap());
 
 /// An HTTP agent that follows no redirects and returns HTTP errors as responses.
 /// The proxy comes from `ALL_PROXY`/`HTTPS_PROXY`/`HTTP_PROXY`, honoring `NO_PROXY` (ureq's default).
@@ -98,7 +105,7 @@ impl Options {
         if !matches!(url.scheme(), "http" | "https")
             || !url.username().is_empty()
             || url.password().is_some()
-            || url.query().is_some_and(|q| !q.is_empty())
+            || (self.api != Api::Gemini && url.query().is_some_and(|q| !q.is_empty()))
             || url.fragment().is_some_and(|f| !f.is_empty())
         {
             return Err(Error::new("Base URL must use HTTP or HTTPS without credentials, a query, or a fragment."));
@@ -107,10 +114,11 @@ impl Options {
             Api::Responses => "/responses",
             Api::Messages => "/messages",
             Api::ChatCompletions => "/chat/completions",
+            Api::Gemini => return self.gemini_endpoint(url),
         };
         let path = url.path().trim_end_matches('/').to_string();
         let names_endpoint = ["/responses", "/messages", "/chat/completions"].iter().any(|s| path.ends_with(s));
-        if names_endpoint && !path.ends_with(suffix) {
+        if GEMINI_METHODS.iter().any(|method| path.ends_with(method)) || (names_endpoint && !path.ends_with(suffix)) {
             return Err(Error::new("The endpoint in --baseurl does not match --api."));
         }
         if !path.ends_with(suffix) {
@@ -120,6 +128,62 @@ impl Options {
             url.set_path(&path);
         }
         Ok(url.into())
+    }
+
+    fn gemini_endpoint(&self, mut url: url::Url) -> Result<String, Error> {
+        let model = self.model.strip_prefix("models/").unwrap_or(&self.model);
+        if !GEMINI_MODEL.is_match(model) {
+            return Err(Error::new("Use a Gemini model ID, optionally prefixed with models/."));
+        }
+        let path = url.path().trim_end_matches('/');
+        let full = GEMINI_URL.captures(path);
+        if url.query().is_some_and(|query| !query.is_empty()
+            && !(query == "alt=sse" && full.as_ref().is_some_and(|m| &m[3] == "streamGenerateContent")))
+        {
+            return Err(Error::new("Gemini streaming endpoints only accept the query ?alt=sse."));
+        }
+        let models = if let Some(full) = full {
+            if &full[2] != model {
+                return Err(Error::new("The Gemini endpoint model does not match the configured model."));
+            }
+            full[1].to_owned()
+        } else {
+            let other_methods = ["/responses", "/messages", "/chat/completions"];
+            if GEMINI_METHODS.iter().chain(&other_methods).any(|s| path.ends_with(s)) {
+                return Err(Error::new("The endpoint does not match the Gemini API."));
+            }
+            let base = if path.is_empty() { "/v1beta" } else { path };
+            if base.ends_with("/models") { format!("{base}/") } else { format!("{base}/models/") }
+        };
+        let method = if self.stream { ":streamGenerateContent" } else { ":generateContent" };
+        url.set_path(&format!("{models}{model}{method}"));
+        url.set_query(self.stream.then_some("alt=sse"));
+        Ok(url.into())
+    }
+
+    fn gemini_body(&self, prompt: &str) -> Result<Value, Error> {
+        let mut body = json!({ "contents": [{ "role": "user", "parts": [{ "text": prompt }] }] });
+        let effort = self.effort.trim().to_ascii_lowercase();
+        let thinking = match effort.as_str() {
+            "" | "default" => None,
+            "minimal" | "low" | "medium" | "high" | "xhigh" => Some(json!({ "thinkingLevel": effort.to_ascii_uppercase() })),
+            "none" => Some(json!({ "thinkingBudget": 0 })),
+            _ => {
+                let budget = effort.parse::<i32>().ok().filter(|_| effort == "-1" || effort.bytes().all(|b| b.is_ascii_digit()))
+                    .ok_or_else(|| Error::new("Use a Gemini thinking level (minimal, low, medium, high, xhigh) or a numeric thinking budget."))?;
+                Some(json!({ "thinkingBudget": budget }))
+            }
+        };
+        if let Some(thinking) = thinking {
+            body["generationConfig"] = json!({ "thinkingConfig": thinking });
+        }
+        match self.service_tier.as_str() {
+            "flex" => body["service_tier"] = json!("flex"),
+            "fast" => body["service_tier"] = json!("priority"),
+            "ultrafast" => return Err(Error::new("Gemini API service tiers are default, flex, and priority (fast).")),
+            _ => {}
+        }
+        Ok(body)
     }
 
     pub fn request(&self, prompt: &str) -> Result<Request, Error> {
@@ -134,6 +198,10 @@ impl Options {
         let mut body = Map::new();
         body.insert("model".into(), json!(self.model));
         match self.api {
+            Api::Gemini => {
+                headers.insert("x-goog-api-key".into(), self.api_key.clone());
+                return Ok(Request { url, headers, body: self.gemini_body(prompt)? });
+            }
             Api::Messages => {
                 headers.insert("x-api-key".into(), self.api_key.clone());
                 headers.insert("anthropic-version".into(), "2023-06-01".into());

@@ -271,6 +271,7 @@ export const ja: Messages = {
     effort: '推論強度',
     effortDefault: 'デフォルト',
     effortHelp: '空欄のままにするか、上流が対応する reasoning_effort の値を入力してください。',
+    geminiEffortHelp: '空欄のままにするか、モデルが対応する思考レベルを入力してください。Gemini 2.5 では思考予算を数値で指定できます。',
     stream: 'ストリーミング出力',
     streamHelp: '生成しながら表示',
     parallel: '並列リクエスト',

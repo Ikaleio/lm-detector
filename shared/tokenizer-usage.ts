@@ -1,4 +1,5 @@
 import type { ApiConfig, CodedError, ErrorCode } from './types'
+import { geminiContent } from './completion'
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json }
 type JsonObject = { [key: string]: Json }
@@ -21,6 +22,7 @@ const text = (value: Json | undefined) => typeof value === 'string' ? value : ''
 export function inputTokens(usage: Json | undefined, format: ApiConfig['format']): number | undefined {
   const value = object(usage)
   if (format === 'openai') return count(value.prompt_tokens)
+  if (format === 'gemini') return count(value.promptTokenCount)
   const base = count(value.input_tokens)
   if (format === 'responses' || base === undefined) return base
   return base + (count(value.cache_creation_input_tokens) ?? 0) + (count(value.cache_read_input_tokens) ?? 0)
@@ -60,6 +62,12 @@ export async function readUsage(response: Response, format: ApiConfig['format'])
   const accept = (data: JsonObject) => {
     if (data.error || data.type === 'error') throw coded(text(object(data.error).message) || text(data.message) || 'The API stream sent an error event.', 'upstream_stream_error')
     const response = object(data.response), message = object(data.message)
+    if (format === 'gemini') {
+      responseModel = text(data.modelVersion) || responseModel
+      merge(data.usageMetadata)
+      terminal ||= Boolean(geminiContent(data).finish)
+      return
+    }
     // Responses reports a failed generation inside the response object, usually with null usage.
     if (format === 'responses' && (data.type === 'response.failed' || response.status === 'failed')) {
       throw coded(text(object(response.error).message) || 'The API reported a failed response.', 'upstream_stream_error')

@@ -39,7 +39,7 @@ npx lmfpd@latest -a cc --tokenizer
 | `-b, --baseurl URL` | Base URL or complete endpoint. The CLI adds the endpoint path if it is missing | `$BASE_URL` |
 | `-k, --apikey KEY` | API key | `$API_KEY` |
 | `-m, --model MODEL` | Model to request | `$MODEL` |
-| `-a, --api TYPE` | `responses`, `chatcompletion` (or `cc`), or `message`. Any prefix works | `responses` |
+| `-a, --api TYPE` | `responses`, `chatcompletion` (or `cc`), `message`, or `gemini`. Any prefix works | `responses` |
 | `-e, --effort LEVEL` | Reasoning effort, such as `low` or `high`, or a provider-specific value | Not sent |
 | `-t, --service-tier TIER` | Service tier: `flex`, `default`, `fast`, or `ultrafast`. Any prefix works. Aliases: `slow` (flex), `f` (fast), `uf` (ultrafast), `priority` (fast), `standard` (default) | `default`, not sent |
 | `-ns, --no-stream` | Use a plain JSON response instead of SSE | SSE |
@@ -61,7 +61,9 @@ npx lmfpd@latest -a cc --tokenizer
 
 An origin without a path, such as `https://api.example.com`, uses `/v1`. A base URL with a path preserves that path and appends the selected endpoint. Messages requests use `x-api-key` and `anthropic-version` headers. Messages sends the service tier as `speed` with the `anthropic-beta: fast-mode-2026-02-01` header; Responses and Chat Completions send it as `service_tier`. Detection requests omit the optional output token limit for Responses and Chat Completions. Messages requests keep `max_tokens: 8192`, which that API requires.
 
-`--image` draws each prompt as a grayscale PNG whose width, font size, line spacing, margins, and shades change with every image. Chat Completions sends it as `image_url` and Responses as `input_image` with `detail: "auto"`; Messages sends a base64 `image` content block. The only text after the image is a generic instruction drawn at random from several languages. The reference bank was sampled with text prompts, so image mode results may deviate from text mode. The font covers only the characters of the built-in challenges: a sample whose `--challenges` prompt has other characters fails before its request. The tokenizer probe still sends text. The `image` field in the request settings of a report records whether image mode was on. `--input` sends no requests and cannot be combined with `--image`.
+For Gemini API, use `--api gemini --baseurl https://generativelanguage.googleapis.com/v1beta`. The model ID can include the `models/` prefix. Streaming calls `streamGenerateContent?alt=sse`. The `--no-stream` flag calls `generateContent`. The key goes in `x-goog-api-key`. Set `--effort` to a thinking level supported by the model, or a numeric thinking budget for Gemini 2.5. The service tiers are `default`, `flex`, and `priority` (alias `fast`).
+
+`--image` draws each prompt as a grayscale PNG whose width, font size, line spacing, margins, and shades change with every image. Chat Completions sends it as `image_url` and Responses as `input_image` with `detail: "auto"`; Messages sends a base64 `image` content block, and Gemini API uses `inlineData`. The only text after the image is a generic instruction drawn at random from several languages. The reference bank was sampled with text prompts, so image mode results may deviate from text mode. The font covers only the characters of the built-in challenges: a sample whose `--challenges` prompt has other characters fails before its request. The tokenizer probe still sends text. The `image` field in the request settings of a report records whether image mode was on. `--input` sends no requests and cannot be combined with `--image`.
 
 ## Sampling behavior
 

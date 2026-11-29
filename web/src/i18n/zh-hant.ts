@@ -271,6 +271,7 @@ export const zhHant: Messages = {
     effort: '推論強度',
     effortDefault: '預設',
     effortHelp: '可留空或輸入上游支援的 reasoning_effort 值。',
+    geminiEffortHelp: '可留空，或輸入模型支援的思考等級。Gemini 2.5 可輸入數字形式的思考預算。',
     stream: '串流輸出',
     streamHelp: '邊產生邊顯示',
     parallel: '平行請求',

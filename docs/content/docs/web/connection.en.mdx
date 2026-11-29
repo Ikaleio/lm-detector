@@ -18,7 +18,7 @@ Supported local addresses include `127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, 
 
 ### OPTIONS preflight returns 401
 
-Before a cross-origin `POST` with an API key, the browser automatically sends an `OPTIONS` preflight. Its `Access-Control-Request-Headers` header lists the header names needed by the actual request, but the preflight contains no API key. Actual Chat Completions and Responses requests carry `Authorization: Bearer <API Key>`. Messages requests carry `x-api-key`.
+Before a cross-origin `POST` with an API key, the browser automatically sends an `OPTIONS` preflight. Its `Access-Control-Request-Headers` header lists the header names needed by the actual request, but the preflight contains no API key. Actual Chat Completions and Responses requests carry `Authorization: Bearer <API Key>`. Messages requests carry `x-api-key`, and Gemini API requests carry `x-goog-api-key`.
 
 If the server requires a key on the preflight, `OPTIONS` returns 401 and the browser does not send the actual `POST`. This does not mean that the page omitted the key. Page scripts cannot add a key to the browser's preflight or bypass a failed preflight.
 
@@ -26,7 +26,7 @@ Configure CORS in the local API server or its reverse proxy:
 
 1. Handle `OPTIONS` before API key authentication. Return 200 or 204 for allowed origins.
 2. Set `Access-Control-Allow-Origin` to allow the actual page origin, for example `https://lm.ikale.io`. For a local deployment, use the page's protocol, hostname, and port.
-3. Allow `POST` in `Access-Control-Allow-Methods`. In `Access-Control-Allow-Headers`, allow the headers listed by the preflight. Chat Completions and Responses need `authorization, content-type`. Messages also needs `x-api-key, anthropic-version, anthropic-dangerous-direct-browser-access`, plus `anthropic-beta` when a fast service tier is enabled.
+3. Allow `POST` in `Access-Control-Allow-Methods`. In `Access-Control-Allow-Headers`, allow the headers listed by the preflight. Chat Completions and Responses need `authorization, content-type`. Gemini API needs `x-goog-api-key, content-type`. Messages also needs `x-api-key, anthropic-version, anthropic-dangerous-direct-browser-access`, plus `anthropic-beta` when a fast service tier is enabled.
 4. Keep API key authentication on actual `POST` requests. Include CORS headers that allow the page origin on both successful and error responses.
 
 If you cannot change the local server, use the [CLI](../cli/detect.mdx). CLI requests are not subject to browser CORS restrictions. Hosting the web app locally does not necessarily solve preflight failures: different ports still make the page and API cross-origin.

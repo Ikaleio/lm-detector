@@ -15,6 +15,17 @@ export const SPEED_BETA = 'fast-mode-2026-02-01'
 export const sendsSpeed = (config: Pick<ApiConfig, 'format' | 'serviceTier'>) =>
   config.format === 'anthropic' && config.serviceTier !== undefined && config.serviceTier !== 'default'
 
+export function completionHeaders(config: Pick<ApiConfig, 'format' | 'serviceTier'>, apiKey: string, stream: boolean) {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', Accept: stream ? 'text/event-stream' : 'application/json' }
+  if (config.format === 'anthropic') {
+    headers['x-api-key'] = apiKey
+    headers['anthropic-version'] = '2023-06-01'
+    if (sendsSpeed(config)) headers['anthropic-beta'] = SPEED_BETA
+  } else if (config.format === 'gemini') headers['x-goog-api-key'] = apiKey
+  else headers.Authorization = `Bearer ${apiKey}`
+  return headers
+}
+
 /** A prompt sent as a PNG of its text (`png` is base64), with `text` as the only words in the request. */
 export interface ImagePrompt { png: string; text: string }
 /** Draws a prompt as an image; the CLI and the website load the renderer only in image mode. */
@@ -31,6 +42,25 @@ function userContent(format: ApiConfig['format'], prompt: string | ImagePrompt) 
 }
 
 export function completionBody(config: Pick<ApiConfig, 'model' | 'format' | 'effort' | 'stream' | 'serviceTier'>, prompt: string | ImagePrompt, system = '') {
+  if (config.format === 'gemini') {
+    const parts = typeof prompt === 'string' ? [{ text: prompt }]
+      : [{ inlineData: { mimeType: 'image/png', data: prompt.png } }, { text: prompt.text }]
+    const body: Record<string, unknown> = { contents: [{ role: 'user', parts }] }
+    if (system) body.systemInstruction = { parts: [{ text: system }] }
+    const effort = config.effort.trim().toLowerCase()
+    if (effort && effort !== 'default') {
+      const budget = effort === 'none' ? 0 : /^(-1|\d+)$/.test(effort) ? Number(effort) : undefined
+      if (budget === undefined ? !['minimal', 'low', 'medium', 'high', 'xhigh'].includes(effort) : budget > 2_147_483_647) {
+        throw new Error('Use a Gemini thinking level (minimal, low, medium, high, xhigh) or a numeric thinking budget.')
+      }
+      body.generationConfig = { thinkingConfig: budget === undefined ? { thinkingLevel: effort.toUpperCase() } : { thinkingBudget: budget } }
+    }
+    if (config.serviceTier === 'ultrafast') throw new Error('Gemini API service tiers are default, flex, and priority (fast).')
+    if (config.serviceTier === 'flex' || config.serviceTier === 'fast') {
+      body.service_tier = config.serviceTier === 'fast' ? 'priority' : 'flex'
+    }
+    return body
+  }
   const messages: {role: string; content: unknown}[] = [{role: 'user', content: userContent(config.format, prompt)}]
   let body: Record<string, unknown> = {model: config.model, messages, max_tokens: 8192, stream: config.stream ?? true}
   if (config.format === 'anthropic') {

@@ -29,8 +29,10 @@ icon: Globe
 | 模型 | 请求中的模型名 |
 | API Key | 默认隐藏，可以切换显示 |
 | 推理强度 | 可留空，也可以填写上游支持的任意 `reasoning_effort` 值 |
-| 接口协议 | Chat Completions、Responses 或 Messages |
+| 接口协议 | Chat Completions、Responses、Messages 或 Gemini API |
 | 服务等级 | Flex、默认、Fast 或 Ultrafast。默认不发送参数；Messages 发送 `speed` 并带 `anthropic-beta: fast-mode-2026-02-01` 头，Chat Completions 与 Responses 发送 `service_tier` |
+
+使用 Gemini API 时，接口地址填 `https://generativelanguage.googleapis.com/v1beta`，模型填 Gemini 的模型 ID。流式输出走 `streamGenerateContent`，关闭后走 `generateContent`。推理强度可填模型支持的思考级别，Gemini 2.5 可填数字预算。服务等级可选默认、Flex 或 Priority。
 
 配置下方的开关，除“分词器探测”和“图片模式”外默认开启：
 

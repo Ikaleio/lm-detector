@@ -18,7 +18,7 @@ icon: ShieldCheck
 
 ### OPTIONS 预检返回 401
 
-浏览器发送带 API Key 的跨域 `POST` 前，会先自动发送 `OPTIONS` 预检。预检通过 `Access-Control-Request-Headers` 声明正式请求需要的请求头名称，但不携带 API Key。Chat Completions 和 Responses 的正式请求携带 `Authorization: Bearer <API Key>`，Messages 携带 `x-api-key`。
+浏览器发送带 API Key 的跨域 `POST` 前，会先自动发送 `OPTIONS` 预检。预检通过 `Access-Control-Request-Headers` 声明正式请求需要的请求头名称，但不携带 API Key。Chat Completions 和 Responses 的正式请求携带 `Authorization: Bearer <API Key>`，Messages 携带 `x-api-key`，Gemini API 携带 `x-goog-api-key`。
 
 如果服务端要求预检也携带 Key，`OPTIONS` 就会返回 401，浏览器不会发送正式 `POST`。这不代表网页漏传了 Key。网页脚本无法给浏览器的预检添加 Key，也无法绕过失败的预检。
 
@@ -26,7 +26,7 @@ icon: ShieldCheck
 
 1. 在 API Key 鉴权之前处理 `OPTIONS`，对允许的来源返回 200 或 204。
 2. 用 `Access-Control-Allow-Origin` 允许实际网页来源，例如 `https://lm.ikale.io`。本地部署时填写网页实际的协议、主机和端口。
-3. 用 `Access-Control-Allow-Methods` 允许 `POST`，用 `Access-Control-Allow-Headers` 允许预检声明的请求头。Chat Completions 和 Responses 需要 `authorization, content-type`。Messages 还需要 `x-api-key, anthropic-version, anthropic-dangerous-direct-browser-access`；启用快速服务等级时还需要 `anthropic-beta`。
+3. 用 `Access-Control-Allow-Methods` 允许 `POST`，用 `Access-Control-Allow-Headers` 允许预检声明的请求头。Chat Completions 和 Responses 需要 `authorization, content-type`。Gemini API 需要 `x-goog-api-key, content-type`。Messages 还需要 `x-api-key, anthropic-version, anthropic-dangerous-direct-browser-access`；启用快速服务等级时还需要 `anthropic-beta`。
 4. 对正式 `POST` 继续校验 API Key，并在成功和错误响应中都返回允许该网页来源的 CORS 响应头。
 
 如果不能调整本地服务，可使用 [CLI](../cli/detect.mdx)。CLI 请求不受浏览器 CORS 限制。仅将网页部署到本地不一定解决预检问题：网页与 API 的端口不同，仍然属于跨域请求。

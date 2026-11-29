@@ -3,6 +3,8 @@ package lmfpd
 import (
 	"errors"
 	"net/url"
+	"regexp"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -11,6 +13,7 @@ const (
 	formatResponses = "responses"
 	formatOpenAI    = "openai"
 	formatAnthropic = "anthropic"
+	formatGemini    = "gemini"
 	// speedBeta is the Anthropic beta header that enables the `speed` field.
 	speedBeta = "fast-mode-2026-02-01"
 )
@@ -29,6 +32,10 @@ type options struct {
 var (
 	errInvalidURL = errors.New("Base URL must be a valid HTTP or HTTPS URL.")
 	errURLParts   = errors.New("Base URL must use HTTP or HTTPS without credentials, a query, or a fragment.")
+	geminiModel   = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_.-]*$`)
+	geminiMethod  = regexp.MustCompile(`:(generateContent|streamGenerateContent)$`)
+	geminiURL     = regexp.MustCompile(`^(.*?/models/)([^/]+):(generateContent|streamGenerateContent)$`)
+	geminiBudget  = regexp.MustCompile(`^(-1|[0-9]+)$`)
 )
 
 // detectOptions validates a config in the TypeScript SDK's order and fills the defaults.
@@ -48,8 +55,10 @@ func detectOptions(c DetectConfig) (*options, error) {
 		o.format = formatOpenAI
 	case APIMessages:
 		o.format = formatAnthropic
+	case APIGemini:
+		o.format = formatGemini
 	default:
-		return nil, errors.New("api must be responses, chat_completions, or messages.")
+		return nil, errors.New("api must be responses, chat_completions, messages, or gemini.")
 	}
 	switch o.serviceTier {
 	case "":
@@ -84,7 +93,7 @@ func detectOptions(c DetectConfig) (*options, error) {
 	if o.strict && o.count != 3 {
 		return nil, errors.New("strict requires count 3.")
 	}
-	if _, err := requestEndpoint(o.baseURL, o.format); err != nil {
+	if _, err := o.endpoint(); err != nil {
 		return nil, err
 	}
 	o.parallel = min(o.parallel, o.count)
@@ -92,29 +101,32 @@ func detectOptions(c DetectConfig) (*options, error) {
 	return o, nil
 }
 
-// requestEndpoint ports shared/detect-request.ts requestEndpoint.
-func requestEndpoint(baseURL, format string) (string, error) {
-	u, err := url.Parse(baseURL)
+// endpoint ports shared/detect-request.ts requestEndpoint.
+func (o *options) endpoint() (string, error) {
+	u, err := url.Parse(o.baseURL)
 	if err != nil || u.Scheme == "" || u.Host == "" {
 		return "", errInvalidURL
 	}
-	if (u.Scheme != "http" && u.Scheme != "https") || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
+	if (u.Scheme != "http" && u.Scheme != "https") || u.User != nil || u.Fragment != "" || (u.RawQuery != "" && o.format != formatGemini) {
 		return "", errURLParts
 	}
+	path := strings.TrimRight(u.EscapedPath(), "/")
 	suffix := "/chat/completions"
-	switch format {
+	switch o.format {
 	case formatResponses:
 		suffix = "/responses"
 	case formatAnthropic:
 		suffix = "/messages"
 	}
-	path := strings.TrimRight(u.EscapedPath(), "/")
-	if !strings.HasSuffix(path, suffix) {
-		for _, endpoint := range [...]string{"/responses", "/messages", "/chat/completions"} {
-			if strings.HasSuffix(path, endpoint) {
-				return "", errors.New("The endpoint in --baseurl does not match --api.")
-			}
+	otherEndpoint := strings.HasSuffix(path, "/responses") || strings.HasSuffix(path, "/messages") || strings.HasSuffix(path, "/chat/completions")
+	if o.format == formatGemini {
+		path, u.RawQuery, err = o.geminiEndpoint(path, u.RawQuery, otherEndpoint)
+		if err != nil {
+			return "", err
 		}
+	} else if geminiMethod.MatchString(path) || (otherEndpoint && !strings.HasSuffix(path, suffix)) {
+		return "", errors.New("The endpoint in --baseurl does not match --api.")
+	} else if !strings.HasSuffix(path, suffix) {
 		if path == "" {
 			path = "/v1"
 		}
@@ -127,13 +139,86 @@ func requestEndpoint(baseURL, format string) (string, error) {
 	return u.String(), nil
 }
 
+func (o *options) geminiEndpoint(path, query string, otherEndpoint bool) (string, string, error) {
+	model := strings.TrimPrefix(o.model, "models/")
+	if !geminiModel.MatchString(model) {
+		return "", "", errors.New("Use a Gemini model ID, optionally prefixed with models/.")
+	}
+	full := geminiURL.FindStringSubmatch(path)
+	if query != "" && !(full != nil && full[3] == "streamGenerateContent" && query == "alt=sse") {
+		return "", "", errors.New("Gemini streaming endpoints only accept the query ?alt=sse.")
+	}
+	if full != nil {
+		if full[2] != model {
+			return "", "", errors.New("The Gemini endpoint model does not match the configured model.")
+		}
+		path = strings.TrimSuffix(full[1], "/")
+	} else if geminiMethod.MatchString(path) || otherEndpoint {
+		return "", "", errors.New("The endpoint does not match the Gemini API.")
+	}
+	if path == "" {
+		path = "/v1beta"
+	}
+	if !strings.HasSuffix(path, "/models") {
+		path += "/models"
+	}
+	if o.stream {
+		return path + "/" + model + ":streamGenerateContent", "alt=sse", nil
+	}
+	return path + "/" + model + ":generateContent", "", nil
+}
+
+func (o *options) geminiBody(prompt string) (map[string]any, error) {
+	body := map[string]any{"contents": []map[string]any{
+		{"role": "user", "parts": []map[string]string{{"text": prompt}}},
+	}}
+	effort := strings.ToLower(strings.TrimSpace(o.effort))
+	if effort != "" && effort != "default" {
+		var thinking map[string]any
+		switch effort {
+		case "minimal", "low", "medium", "high", "xhigh":
+			thinking = map[string]any{"thinkingLevel": strings.ToUpper(effort)}
+		case "none":
+			thinking = map[string]any{"thinkingBudget": 0}
+		default:
+			budget, err := strconv.ParseInt(effort, 10, 32)
+			if err != nil || !geminiBudget.MatchString(effort) {
+				return nil, errors.New("Use a Gemini thinking level (minimal, low, medium, high, xhigh) or a numeric thinking budget.")
+			}
+			thinking = map[string]any{"thinkingBudget": budget}
+		}
+		body["generationConfig"] = map[string]any{"thinkingConfig": thinking}
+	}
+	switch o.serviceTier {
+	case "flex":
+		body["service_tier"] = "flex"
+	case "fast":
+		body["service_tier"] = "priority"
+	case "ultrafast":
+		return nil, errors.New("Gemini API service tiers are default, flex, and priority (fast).")
+	}
+	return body, nil
+}
+
 // buildRequest ports shared/detect-request.ts buildDetectRequest with shared/completion-request.ts completionBody.
-func buildRequest(o *options, prompt string) *Request {
+func buildRequest(o *options, prompt string) (*Request, error) {
+	endpoint, err := o.endpoint()
+	if err != nil {
+		return nil, err
+	}
 	accept := "application/json"
 	if o.stream {
 		accept = "text/event-stream"
 	}
 	headers := map[string]string{"Content-Type": "application/json", "Accept": accept}
+	if o.format == formatGemini {
+		headers["x-goog-api-key"] = o.apiKey
+		body, err := o.geminiBody(prompt)
+		if err != nil {
+			return nil, err
+		}
+		return &Request{URL: endpoint, Headers: headers, Body: body}, nil
+	}
 	sendsTier := o.serviceTier != "default"
 	if o.format == formatAnthropic {
 		headers["x-api-key"] = o.apiKey
@@ -181,6 +266,5 @@ func buildRequest(o *options, prompt string) *Request {
 			body["stream_options"] = map[string]any{"include_usage": true}
 		}
 	}
-	endpoint, _ := requestEndpoint(o.baseURL, o.format)
-	return &Request{URL: endpoint, Headers: headers, Body: body}
+	return &Request{URL: endpoint, Headers: headers, Body: body}, nil
 }

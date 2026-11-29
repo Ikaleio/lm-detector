@@ -1,9 +1,9 @@
-import type { CodedError, ErrorCode } from './types'
+import type { ApiFormat, CodedError, ErrorCode } from './types'
 import type { Completion } from './reference'
 import { parseNumbers } from './fingerprint-core.js'
 import { readBefore, USAGE_GRACE_MS, type ThroughputMeter } from './throughput'
 
-export type Format = 'openai' | 'responses' | 'anthropic'
+export type Format = ApiFormat
 export interface CompletionResult {
   text: string
   responseModel?: string
@@ -26,6 +26,26 @@ function array(value: unknown): Record<string, unknown>[] {
 }
 function string(value: unknown): string { return typeof value === 'string' ? value : '' }
 const outputText = (response: Record<string, unknown>): string => array(response.output).filter(x => x.type === 'message').flatMap(x => array(x.content)).filter(x => x.type === 'output_text').map(x => string(x.text)).join('')
+const GEMINI_BLOCK_REASONS = ['SAFETY', 'RECITATION', 'BLOCKLIST', 'PROHIBITED_CONTENT', 'SPII', 'MODEL_ARMOR',
+  'IMAGE_SAFETY', 'IMAGE_PROHIBITED_CONTENT', 'IMAGE_RECITATION']
+
+/** Gemini uses the same response object for JSON and for each SSE event. */
+export function geminiContent(response: Record<string, unknown>) {
+  const candidates = array(response.candidates)
+  const candidate = candidates.find(item => item.index === 0) ?? candidates.find(item => item.index === undefined)
+  const parts = array(object(candidate?.content).parts)
+  const blocked = string(object(response.promptFeedback).blockReason)
+  let finish = string(candidate?.finishReason)
+  if ((blocked && blocked !== 'BLOCK_REASON_UNSPECIFIED') || GEMINI_BLOCK_REASONS.includes(finish)) finish = 'content_filter'
+  else if (finish === 'STOP') finish = 'stop'
+  else if (finish === 'MAX_TOKENS') finish = 'length'
+  else if (finish === 'FINISH_REASON_UNSPECIFIED') finish = ''
+  return {
+    text: parts.filter(part => part.thought !== true).map(part => string(part.text)).join(''),
+    thinking: parts.some(part => part.thought === true),
+    finish,
+  }
+}
 
 /** A meter also keeps reading for USAGE_GRACE_MS after the cap so that the usage report can arrive; the accepted text does not change. */
 export async function readCompletion(response: Response, format: Format, onText?: (text: string) => void, onProgress?: (result: CompletionResult) => void, maxNumbers?: number, meter?: ThroughputMeter): Promise<CompletionResult> {
@@ -36,15 +56,18 @@ export async function readCompletion(response: Response, format: Format, onText?
   const report = () => onProgress?.(snapshot())
   const metadata = (value: unknown) => {
     const d = object(value)
-    if (typeof d.model === 'string') responseModel = d.model
-    if (typeof d.id === 'string') responseId = d.id
+    const model = format === 'gemini' ? d.modelVersion : d.model
+    const id = format === 'gemini' ? d.responseId : d.id
+    if (typeof model === 'string') responseModel = model
+    if (typeof id === 'string') responseId = id
     if (typeof d.provider === 'string') providerReported = d.provider
     else if (format === 'responses' && !providerReported) {
       const endpoints = object(object(d.openrouter_metadata).endpoints)
       const selected = array(endpoints.available).find(endpoint => endpoint.selected === true)
       if (typeof selected?.provider === 'string') providerReported = selected.provider
     }
-    if (d.usage) usage = d.usage
+    if (format === 'gemini' && d.usageMetadata) usage = { ...object(usage), ...object(d.usageMetadata) }
+    else if (d.usage) usage = d.usage
   }
   const emit = (part: string) => {
     raw += part
@@ -76,6 +99,11 @@ export async function readCompletion(response: Response, format: Format, onText?
       metadata(d)
       if (format === 'responses') { text = outputText(d); finish = string(d.status); terminal = d.status === 'completed' }
       else if (format === 'anthropic') { text = array(d.content).filter(x => x.type === 'text').map(x => string(x.text)).join(''); finish = string(d.stop_reason); terminal = true }
+      else if (format === 'gemini') {
+        if (d.error) throw coded(string(object(d.error).message) || '上游调用失败', 'http')
+        const content = geminiContent(d)
+        text = content.text; finish = content.finish; terminal = !!finish
+      }
       else { const c = array(d.choices)[0] ?? {}, message = object(c.message); text = string(message.content); finish = message.refusal ? 'refusal' : string(c.finish_reason); terminal = true }
       onText?.(text); report()
     } else {
@@ -105,6 +133,11 @@ export async function readCompletion(response: Response, format: Format, onText?
           if (d.type === 'content_block_delta' && delta.type === 'text_delta') emit(string(delta.text))
           if (d.type === 'message_delta') { finish = string(delta.stop_reason) || finish; usage = { ...object(previousUsage), ...object(d.usage) } }
           if (d.type === 'message_stop') terminal = true
+        } else if (format === 'gemini') {
+          const content = geminiContent(d)
+          if (content.thinking) meter?.reasoning()
+          if (content.finish) { finish = content.finish; terminal = true }
+          if (content.text && finish !== 'content_filter') emit(content.text)
         } else {
           if (string(d.type).startsWith('response.reasoning')) meter?.reasoning()
           if (d.type === 'response.output_text.delta') emit(string(d.delta))

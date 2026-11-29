@@ -271,6 +271,7 @@ export const fr: Messages = {
     effort: 'Effort de raisonnement',
     effortDefault: 'Par défaut',
     effortHelp: 'Laissez vide ou saisissez une valeur reasoning_effort prise en charge par l’amont.',
+    geminiEffortHelp: 'Laissez ce champ vide ou saisissez un niveau de raisonnement accepté par le modèle. Pour Gemini 2.5, saisissez un budget numérique.',
     stream: 'Streaming',
     streamHelp: 'Afficher la sortie au fil de la génération',
     parallel: 'Requêtes parallèles',

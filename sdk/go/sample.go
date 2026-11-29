@@ -159,12 +159,55 @@ func (s *sampler) appendText(part string) {
 }
 
 func (s *sampler) metadata(data payload) {
-	if model, ok := data["model"].(string); ok {
+	modelField, idField := "model", "id"
+	if s.opts.format == formatGemini {
+		modelField, idField = "modelVersion", "responseId"
+	}
+	if model, ok := data[modelField].(string); ok {
 		s.sample.ResponseModel = ptr(model)
 	}
-	if id, ok := data["id"].(string); ok {
+	if id, ok := data[idField].(string); ok {
 		s.sample.ResponseID = ptr(id)
 	}
+}
+
+func (s *sampler) geminiText(data payload) string {
+	var candidate payload
+	for _, item := range items(data["candidates"]) {
+		if index, ok := item["index"].(float64); ok && index == 0 {
+			candidate = item
+			break
+		}
+		if _, hasIndex := item["index"]; !hasIndex && candidate == nil {
+			candidate = item
+		}
+	}
+	reason := str(candidate["finishReason"])
+	blocked := str(record(data["promptFeedback"])["blockReason"])
+	if blocked != "" && blocked != "BLOCK_REASON_UNSPECIFIED" {
+		reason = "content_filter"
+	}
+	switch reason {
+	case "SAFETY", "RECITATION", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII", "MODEL_ARMOR",
+		"IMAGE_SAFETY", "IMAGE_PROHIBITED_CONTENT", "IMAGE_RECITATION":
+		reason = "content_filter"
+	case "STOP":
+		reason = "stop"
+	case "MAX_TOKENS":
+		reason = "length"
+	case "FINISH_REASON_UNSPECIFIED":
+		reason = ""
+	}
+	if reason != "" {
+		s.finish, s.terminal = reason, true
+	}
+	var text strings.Builder
+	for _, part := range items(record(candidate["content"])["parts"]) {
+		if part["thought"] != true {
+			text.WriteString(str(part["text"]))
+		}
+	}
+	return text.String()
 }
 
 func upstreamError(data payload) error {
@@ -245,6 +288,10 @@ func (s *sampler) event(frame string) error {
 			}
 		case "message_stop":
 			s.terminal = true
+		}
+	case formatGemini:
+		if content := s.geminiText(data); content != "" && s.finish != "content_filter" {
+			s.appendText(content)
 		}
 	default:
 		switch kind {
@@ -369,6 +416,8 @@ func (s *sampler) readJSON(body io.Reader, done func()) error {
 			}
 		}
 		text, s.finish, s.terminal = b.String(), str(data["stop_reason"]), true
+	case formatGemini:
+		text = s.geminiText(data)
 	default:
 		var choice payload
 		if choices := items(data["choices"]); len(choices) > 0 {
@@ -417,7 +466,10 @@ func httpError(resp *http.Response) error {
 
 // run sends the request and checks the reply. The returned error becomes Sample.Error.
 func (s *sampler) run(ctx context.Context, prompt string, stopTimer func() bool) error {
-	request := buildRequest(s.opts, prompt)
+	request, err := buildRequest(s.opts, prompt)
+	if err != nil {
+		return err
+	}
 	body, err := json.Marshal(request.Body)
 	if err != nil {
 		return err

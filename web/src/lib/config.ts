@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { isServiceTier, type ServiceTier } from '@fingerpoint/shared/completion-request'
-import type { ApiConfig } from '@fingerpoint/shared/types'
+import { isApiFormat, type ApiConfig } from '@fingerpoint/shared/types'
 
 export interface WebApiConfig extends ApiConfig {
   serviceTier: ServiceTier
@@ -70,7 +70,7 @@ function readSnapshot(raw: unknown): ProfileSnapshot | null {
   for (const field of ['baseUrl', 'apiKey', 'model', 'effort']) {
     if (typeof value[field] !== 'string') return null
   }
-  if (value.format !== 'openai' && value.format !== 'responses' && value.format !== 'anthropic') return null
+  if (!isApiFormat(value.format)) return null
   if (value.serviceTier !== undefined && !isServiceTier(value.serviceTier)) return null
   for (const field of ['stream', 'parallel', 'autoVerify']) {
     if (typeof value[field] !== 'boolean') return null
@@ -119,7 +119,7 @@ function sanitizeProfile(raw: unknown, fallbackId: string): ApiProfile {
     for (const field of ['baseUrl', 'apiKey', 'model', 'effort'] as const) {
       if (typeof obj[field] === 'string') profile[field] = obj[field] as string
     }
-    if (obj.format === 'openai' || obj.format === 'responses' || obj.format === 'anthropic') {
+    if (isApiFormat(obj.format)) {
       profile.format = obj.format
     }
     if (isServiceTier(obj.serviceTier)) profile.serviceTier = obj.serviceTier

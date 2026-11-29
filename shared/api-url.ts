@@ -1,3 +1,25 @@
+export const geminiMethod = /:(?:generateContent|streamGenerateContent)$/
+
+/** Resolves a Gemini API base, models collection, or full generation URL. */
+export function geminiEndpoint(url: URL, model: string, stream = true): string {
+  const id = model.replace(/^models\//, '')
+  if (!/^[a-z0-9][a-z0-9_.-]*$/i.test(id)) throw new Error('Use a Gemini model ID, optionally prefixed with models/.')
+  const path = url.pathname.replace(/\/+$/, '')
+  const full = /^(.*\/models\/)([^/]+):(generateContent|streamGenerateContent)$/.exec(path)
+  if (url.search && !(full?.[3] === 'streamGenerateContent' && url.search === '?alt=sse')) {
+    throw new Error('Gemini streaming endpoints only accept the query ?alt=sse.')
+  }
+  if (full && full[2] !== id) throw new Error('The Gemini endpoint model does not match the configured model.')
+  if (!full && (geminiMethod.test(path) || /\/(responses|messages|chat\/completions)$/.test(path))) {
+    throw new Error('The endpoint does not match the Gemini API.')
+  }
+  const base = path || '/v1beta'
+  const models = full?.[1] ?? (base.endsWith('/models') ? base + '/' : base + '/models/')
+  url.pathname = models + id + (stream ? ':streamGenerateContent' : ':generateContent')
+  url.search = stream ? '?alt=sse' : ''
+  return url.href
+}
+
 /** Local API targets must be reached from the user's browser rather than a cloud relay. */
 export function isLocalApiUrl(url: URL): boolean {
   const hostname = url.hostname.replace(/\.$/, '')

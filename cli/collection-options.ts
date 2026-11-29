@@ -1,6 +1,7 @@
 import { parseArgs } from 'node:util'
 import { validateChannel } from '@fingerpoint/shared/reference'
 import type { ApiConfig } from '@fingerpoint/shared/types'
+import { cliApiFormat, parseApi, type CliApi } from './detect-options'
 
 export interface CollectionOptions {
   command: 'sample' | 'enroll'
@@ -12,7 +13,7 @@ export interface CollectionOptions {
   familyName: string
   channel: string
   responseModels: string[]
-  api: 'responses' | 'chatcompletion' | 'message'
+  api: CliApi
   effort: string
   stream: boolean
   count: number
@@ -43,16 +44,9 @@ export function integer(value: string, name: string, maximum = Number.MAX_SAFE_I
   return number
 }
 
-export function collectionApi(value: string): CollectionOptions['api'] {
-  const input = value.toLowerCase()
-  const api = input === 'cc' ? 'chatcompletion' : (['responses', 'chatcompletion', 'message'] as const).find(name => input && name.startsWith(input))
-  if (!api) throw new Error('--api must be responses, chatcompletion, or message (or cc).')
-  return api
-}
-
 export function collectionConfig(options: CollectionOptions): ApiConfig {
   return { model: options.model, apiKey: options.apiKey, baseUrl: options.baseUrl,
-    format: options.api === 'message' ? 'anthropic' : options.api === 'chatcompletion' ? 'openai' : 'responses',
+    format: cliApiFormat(options.api),
     effort: options.effort === 'default' ? '' : options.effort, stream: options.stream }
 }
 
@@ -76,7 +70,7 @@ export function parseCollectionOptions(command: 'sample' | 'enroll', args: strin
     command, model: text(values.model ?? env.MODEL), apiKey: text(values.apikey ?? values['api-key'] ?? env.API_KEY),
     baseUrl: text(values.baseurl ?? values['base-url'] ?? env.BASE_URL), label: text(values.label), family: text(values.family),
     familyName: text(values['family-name']), channel: text(values.channel), responseModels: (values['response-model'] ?? []).map(text),
-    api: collectionApi(values.api ?? 'responses'), effort: text(values.effort ?? env.REASONING_EFFORT ?? 'default'), stream: !values['no-stream'],
+    api: parseApi(values.api ?? 'responses'), effort: text(values.effort ?? env.REASONING_EFFORT ?? 'default'), stream: !values['no-stream'],
     count: integer(values.count ?? '36', '--count', 36), parallel: integer(values.parallel ?? '3', '--parallel', 36),
     maxAttempts: integer(values['max-attempts'] ?? '3', '--max-attempts', 20),
     outputDir: values['output-dir'], resume: values.resume ?? positionals[0], dataDir: values['data-dir'],
@@ -136,7 +130,7 @@ Missing setup fields open a focused wizard in an interactive terminal.
   --model, -m MODEL       Requested model (or MODEL)
   --baseurl, -b URL       API endpoint (or BASE_URL)
   --apikey, -k KEY        API key (prefer API_KEY; never saved)
-  --api, -a FORMAT        responses (default), chatcompletion/cc, message
+  --api, -a FORMAT        responses (default), chatcompletion/cc, message, gemini
   --label LABEL          Reference model label
   --family ID            Model family ID
   --family-name NAME     Model family display name

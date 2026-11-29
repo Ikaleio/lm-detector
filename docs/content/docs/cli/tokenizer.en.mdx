@@ -30,7 +30,7 @@ From `projects/`, run `bun run fpd tokenizer [options]`. Connection settings als
 | `--json` | Write JSON to stdout for scripts |
 | `--input FILE` | Recompute saved counts without an API or credentials |
 
-Responses, Chat Completions, and Messages use the same connection options and aliases as [detection](./detect.mdx#options). SSE is the default; `-ns` requests JSON. Messages limits output to 16 tokens; other protocols set no output limit. A run usually sends about 12 requests, with a default maximum of 22. Per-request billing applies.
+Responses, Chat Completions, Messages, and Gemini API use the same connection options and aliases as [detection](./detect.mdx#options). SSE is the default; `-ns` requests JSON. Messages limits output to 16 tokens; other protocols set no output limit. A run usually sends about 12 requests, with a default maximum of 22. Per-request billing applies.
 
 The terminal shows live progress. Once the probe finishes, it shows the first six tokenizer candidates with their exact-match probabilities, the unlisted probability, and each request's token count and difference from the first baseline. Press `q` or `Ctrl+C` to stop; `--output` saves the counts received so far. Redirected output includes a static report, with progress on stderr. With `--json`, stdout contains a single complete JSON report.
 

@@ -1,5 +1,7 @@
 import { stripVTControlCharacters } from 'node:util'
-import { completionBody, sendsSpeed, SPEED_BETA, type ImagePrompt, type PromptRenderer } from './completion-request'
+import { completionBody, completionHeaders, type ImagePrompt, type PromptRenderer } from './completion-request'
+import { geminiEndpoint, geminiMethod } from './api-url'
+import { geminiContent } from './completion'
 import { parseNumbers } from './fingerprint-core.js'
 import type { ApiConfig, Challenge } from './types'
 import { readBefore, throughputMeter, USAGE_GRACE_MS, type Throughput, type ThroughputMeter } from './throughput'
@@ -22,12 +24,14 @@ export interface DetectionOptions {
 export function requestEndpoint(config: ApiConfig): string {
   let url: URL
   try { url = new URL(config.baseUrl) } catch { throw new Error('Base URL must be a valid HTTP or HTTPS URL.') }
-  if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) {
+  if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.hash) {
     throw new Error('Base URL must use HTTP or HTTPS without credentials, a query, or a fragment.')
   }
+  if (config.format === 'gemini') return geminiEndpoint(url, config.model, config.stream)
+  if (url.search) throw new Error('Base URL must use HTTP or HTTPS without credentials, a query, or a fragment.')
   const suffix = config.format === 'responses' ? '/responses' : config.format === 'anthropic' ? '/messages' : '/chat/completions'
   const path = url.pathname.replace(/\/+$/, '')
-  if (/\/(responses|messages|chat\/completions)$/.test(path) && !path.endsWith(suffix)) {
+  if (geminiMethod.test(path) || (/\/(responses|messages|chat\/completions)$/.test(path) && !path.endsWith(suffix))) {
     throw new Error('The endpoint in --baseurl does not match --api.')
   }
   url.pathname = path.endsWith(suffix) ? path : (path || '/v1') + suffix
@@ -66,14 +70,7 @@ const responseText = (data: Payload) => items(data.output).filter(item => item.t
 
 /** The URL, headers, and body of one detection request. Throws when the base URL is invalid for the API. */
 export function buildDetectRequest(config: ApiConfig, prompt: string | ImagePrompt) {
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json', Accept: config.stream ? 'text/event-stream' : 'application/json',
-  }
-  if (config.format === 'anthropic') {
-    headers['x-api-key'] = config.apiKey
-    headers['anthropic-version'] = '2023-06-01'
-    if (sendsSpeed(config)) headers['anthropic-beta'] = SPEED_BETA
-  } else headers.Authorization = `Bearer ${config.apiKey}`
+  const headers = completionHeaders(config, config.apiKey, config.stream ?? true)
   const body = completionBody(config, prompt)
   if (config.format === 'responses') delete body.max_output_tokens
   else if (config.format === 'openai') {
@@ -101,10 +98,13 @@ export async function requestSample(
   let meter: ThroughputMeter | undefined
   const report = () => update({ ...sample })
   const metadata = (data: Payload) => {
-    if (typeof data.model === 'string') sample.responseModel = data.model
-    if (typeof data.id === 'string') sample.responseId = data.id
+    const model = config.format === 'gemini' ? data.modelVersion : data.model
+    const id = config.format === 'gemini' ? data.responseId : data.id
+    if (typeof model === 'string') sample.responseModel = model
+    if (typeof id === 'string') sample.responseId = id
     // Messages streams split usage between message_start and message_delta.
-    if (data.usage) usage = { ...usage, ...record(data.usage) }
+    const counts = config.format === 'gemini' ? data.usageMetadata : data.usage
+    if (counts) usage = { ...usage, ...record(counts) }
   }
   const acceptText = (text: string, final = false) => {
     sample.rawText = text
@@ -152,6 +152,11 @@ export async function requestSample(
       if (data.type === 'content_block_delta' && data.delta?.type === 'text_delta') appendText(string(data.delta.text))
       if (data.type === 'message_delta') finish = string(data.delta?.stop_reason) || finish
       if (data.type === 'message_stop') terminal = true
+    } else if (config.format === 'gemini') {
+      const content = geminiContent(data)
+      if (content.thinking) meter?.reasoning()
+      if (content.finish) { finish = content.finish; terminal = true }
+      if (content.text && finish !== 'content_filter') appendText(content.text)
     } else {
       if (data.type === 'response.created' || data.type === 'response.in_progress') metadata(record(data.response))
       if (string(data.type).startsWith('response.reasoning')) meter?.reasoning()
@@ -238,6 +243,9 @@ export async function requestSample(
       } else if (config.format === 'anthropic') {
         text = items(data.content).filter(part => part.type === 'text').map(part => string(part.text)).join('')
         finish = string(data.stop_reason); terminal = true
+      } else if (config.format === 'gemini') {
+        const content = geminiContent(data)
+        text = content.text; finish = content.finish; terminal = !!finish
       } else {
         const choice = items(data.choices)[0]
         if (choice?.message?.refusal) throw new Error('The model refused the request.')

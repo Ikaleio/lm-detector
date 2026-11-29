@@ -39,7 +39,7 @@ npx lmfpd@latest -a cc --tokenizer
 | `-b, --baseurl URL` | Base URL 或完整端点；未写端点路径时自动补全 | `$BASE_URL` |
 | `-k, --apikey KEY` | API Key | `$API_KEY` |
 | `-m, --model MODEL` | 请求的模型名 | `$MODEL` |
-| `-a, --api TYPE` | `responses`、`chatcompletion`（或 `cc`）、`message`，可只写前缀 | `responses` |
+| `-a, --api TYPE` | `responses`、`chatcompletion`（或 `cc`）、`message` 或 `gemini`，可只写前缀 | `responses` |
 | `-e, --effort LEVEL` | 推理强度，例如 `low`、`high`，也可填供应商自定义值 | 不发送 |
 | `-t, --service-tier TIER` | 服务等级：`flex`、`default`、`fast`、`ultrafast`，可只写前缀；别名 `slow`（flex）、`f`（fast）、`uf`（ultrafast）、`priority`（fast）、`standard`（default） | `default`，不发送 |
 | `-ns, --no-stream` | 使用普通 JSON 响应代替 SSE | SSE |
@@ -61,7 +61,9 @@ npx lmfpd@latest -a cc --tokenizer
 
 只写到主机名的地址（如 `https://api.example.com`）使用 `/v1`；带路径的 Base URL 保留该路径并追加所选端点。Messages 请求使用 `x-api-key` 与 `anthropic-version` 头。服务等级在 Messages 中作为 `speed` 发送，并附加 `anthropic-beta: fast-mode-2026-02-01` 头；在 Responses 与 Chat Completions 中作为 `service_tier` 发送。Responses 与 Chat Completions 的检测请求不设可选的输出上限；Messages 按该 API 的要求保留 `max_tokens: 8192`。
 
-`--image` 把每道提示词画成一张灰度 PNG，宽度、字号、行距、边距和深浅每次随机。Chat Completions 以 `image_url`、Responses 以 `input_image`（`detail: "auto"`）发送，Messages 以 base64 的 `image` 内容块发送；图片之后只附一句从多种语言的通用说明里随机抽取的话。参考库用文字提示词采集，图片模式的结果可能偏离文字模式。字体只覆盖内置挑战的字符，`--challenges` 里出现其他字符时，该样本在请求前失败。分词器探测仍发送文字。报告请求设置里的 `image` 记录是否开启；`--input` 不发送请求，不能与 `--image` 一起使用。
+Gemini API 使用 `--api gemini --baseurl https://generativelanguage.googleapis.com/v1beta`。模型 ID 可带 `models/` 前缀。默认调用 `streamGenerateContent?alt=sse`，`--no-stream` 调用 `generateContent`。密钥通过 `x-goog-api-key` 发送。`--effort` 接受模型支持的思考级别，Gemini 2.5 可填数字预算。`--service-tier` 支持 `default`、`flex` 和 `priority`（别名 `fast`）。
+
+`--image` 把每道提示词画成一张灰度 PNG，宽度、字号、行距、边距和深浅每次随机。Chat Completions 以 `image_url`、Responses 以 `input_image`（`detail: "auto"`）发送，Messages 以 base64 的 `image` 内容块发送，Gemini API 使用 `inlineData`；图片之后只附一句从多种语言的通用说明里随机抽取的话。参考库用文字提示词采集，图片模式的结果可能偏离文字模式。字体只覆盖内置挑战的字符，`--challenges` 里出现其他字符时，该样本在请求前失败。分词器探测仍发送文字。报告请求设置里的 `image` 记录是否开启；`--input` 不发送请求，不能与 `--image` 一起使用。
 
 ## 取样行为
 

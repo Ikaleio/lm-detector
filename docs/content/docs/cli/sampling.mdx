@@ -47,6 +47,8 @@ fpd sample \
 
 仓库内默认保存到 `runs/<批次>/`；其他目录默认保存到 `./fpd-runs/<批次>/`。`--output-dir` 始终优先，新批次不会覆盖已有目录。
 
+使用原生 Gemini API 采样时，传入 `--api gemini` 和 Gemini API 地址。`--response-model` 填上游返回的 `modelVersion`。
+
 ## 渠道
 
 渠道表示具体采集路径，不是模型家族或计费信息：

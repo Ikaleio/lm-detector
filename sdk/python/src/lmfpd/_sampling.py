@@ -17,16 +17,20 @@ import httpx
 from ._features import parse_numbers
 from ._types import Challenge, LmfpdError, Sample
 
-_FORMATS = {"responses": "responses", "chat_completions": "openai", "messages": "anthropic"}
+_FORMATS = {"responses": "responses", "chat_completions": "openai", "messages": "anthropic", "gemini": "gemini"}
 _SERVICE_TIERS = ("flex", "default", "fast", "ultrafast")
 _SPEED_BETA = "fast-mode-2026-02-01"
 _FINISHED = ("stop", "end_turn", "completed")
 _REFUSED = ("refusal", "content_filter")
+_GEMINI_BLOCKED = ("SAFETY", "RECITATION", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII",
+                   "MODEL_ARMOR", "IMAGE_SAFETY", "IMAGE_PROHIBITED_CONTENT", "IMAGE_RECITATION")
 _MAX_SAFE_INTEGER = 2 ** 53 - 1
 
 _INVALID_URL = "Base URL must be a valid HTTP or HTTPS URL."
 _URL_PARTS = "Base URL must use HTTP or HTTPS without credentials, a query, or a fragment."
 _ENDPOINT = re.compile(r"/(responses|messages|chat/completions)\Z")
+_GEMINI_METHOD = re.compile(r":(?:generateContent|streamGenerateContent)\Z")
+_GEMINI_ENDPOINT = re.compile(r"(.*?/models/)([^/]+):(generateContent|streamGenerateContent)\Z")
 _TRAILING_SLASHES = re.compile(r"/+\Z")
 _TRAILING_DIGITS = re.compile(r"[0-9]+\Z")
 _SSE_DELIMITER = re.compile(rb"\r\n\r\n|\n\n|\r\r")
@@ -70,7 +74,7 @@ def detect_options(config: Mapping[str, Any]) -> Options:
         raise LmfpdError("base_url, api_key, and model are required.")
     api = _option(config, "api", "responses")
     if not isinstance(api, str) or api not in _FORMATS:
-        raise LmfpdError("api must be responses, chat_completions, or messages.")
+        raise LmfpdError("api must be responses, chat_completions, messages, or gemini.")
     service_tier = _option(config, "service_tier", "default")
     if not isinstance(service_tier, str) or service_tier not in _SERVICE_TIERS:
         raise LmfpdError("service_tier must be flex, default, fast, or ultrafast.")
@@ -87,13 +91,14 @@ def detect_options(config: Mapping[str, Any]) -> Options:
     if strict and count != 3:
         raise LmfpdError("strict requires count 3.")
     fmt = _FORMATS[api]
+    stream = bool(_option(config, "stream", True))
     return Options(base_url=base_url, api_key=api_key, model=model, format=fmt, service_tier=service_tier,
-                   stream=bool(_option(config, "stream", True)), effort=str(_option(config, "effort", "")),
+                   stream=stream, effort=str(_option(config, "effort", "")),
                    strict=strict, count=count, parallel=min(parallel, count),
-                   timeout_ms=math.floor(timeout * 1000 + 0.5), url=_endpoint(base_url, fmt))
+                   timeout_ms=math.floor(timeout * 1000 + 0.5), url=_endpoint(base_url, fmt, model, stream))
 
 
-def _endpoint(base_url: str, fmt: str) -> str:
+def _endpoint(base_url: str, fmt: str, model: str, stream: bool) -> str:
     try:
         parts = urlsplit(base_url)
         scheme = parts.scheme.lower()
@@ -103,16 +108,19 @@ def _endpoint(base_url: str, fmt: str) -> str:
         raise LmfpdError(_INVALID_URL) from None
     if not scheme:
         raise LmfpdError(_INVALID_URL)
-    if scheme not in ("http", "https") or parts.username or parts.password or parts.query or parts.fragment:
+    if scheme not in ("http", "https") or parts.username or parts.password or parts.fragment or (parts.query and fmt != "gemini"):
         raise LmfpdError(_URL_PARTS)
     if not host:
         raise LmfpdError(_INVALID_URL)
-    suffix = "/responses" if fmt == "responses" else "/messages" if fmt == "anthropic" else "/chat/completions"
     path = _TRAILING_SLASHES.sub("", quote(parts.path, safe=_PATH_SAFE))
-    if _ENDPOINT.search(path) and not path.endswith(suffix):
-        raise LmfpdError("The endpoint in --baseurl does not match --api.")
-    if not path.endswith(suffix):
-        path = (path or "/v1") + suffix
+    if fmt == "gemini":
+        path = _gemini_path(path, parts.query, model, stream)
+    else:
+        suffix = "/responses" if fmt == "responses" else "/messages" if fmt == "anthropic" else "/chat/completions"
+        if _GEMINI_METHOD.search(path) or (_ENDPOINT.search(path) and not path.endswith(suffix)):
+            raise LmfpdError("The endpoint in --baseurl does not match --api.")
+        if not path.endswith(suffix):
+            path = (path or "/v1") + suffix
     if ":" in host:
         host = f"[{host}]"
     if port is not None and port != (443 if scheme == "https" else 80):
@@ -120,10 +128,54 @@ def _endpoint(base_url: str, fmt: str) -> str:
     return f"{scheme}://{host}{path}"
 
 
+def _gemini_path(path: str, query: str, model: str, stream: bool) -> str:
+    model = model.removeprefix("models/")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", model):
+        raise LmfpdError("Use a Gemini model ID, optionally prefixed with models/.")
+    full = _GEMINI_ENDPOINT.fullmatch(path)
+    if query and not (full and full[3] == "streamGenerateContent" and query == "alt=sse"):
+        raise LmfpdError("Gemini streaming endpoints only accept the query ?alt=sse.")
+    if full:
+        if full[2] != model:
+            raise LmfpdError("The Gemini endpoint model does not match the configured model.")
+        models = full[1]
+    else:
+        if _GEMINI_METHOD.search(path) or _ENDPOINT.search(path):
+            raise LmfpdError("The endpoint does not match the Gemini API.")
+        base = path or "/v1beta"
+        models = base + ("/" if base.endswith("/models") else "/models/")
+    method = ":streamGenerateContent?alt=sse" if stream else ":generateContent"
+    return models + model + method
+
+
+def _gemini_body(prompt: str, effort: str, tier: str) -> dict[str, Any]:
+    body: dict[str, Any] = {"contents": [{"role": "user", "parts": [{"text": prompt}]}]}
+    effort = effort.strip().lower()
+    if effort and effort != "default":
+        budget = effort.lstrip("0") or "0"
+        if effort in ("minimal", "low", "medium", "high", "xhigh"):
+            thinking = {"thinkingLevel": effort.upper()}
+        elif effort == "none":
+            thinking = {"thinkingBudget": 0}
+        elif re.fullmatch(r"-1|[0-9]+", effort) and len(budget) <= 10 and int(budget) <= 2_147_483_647:
+            thinking = {"thinkingBudget": int(budget)}
+        else:
+            raise LmfpdError("Use a Gemini thinking level (minimal, low, medium, high, xhigh) or a numeric thinking budget.")
+        body["generationConfig"] = {"thinkingConfig": thinking}
+    if tier == "ultrafast":
+        raise LmfpdError("Gemini API service tiers are default, flex, and priority (fast).")
+    if tier != "default":
+        body["service_tier"] = "priority" if tier == "fast" else tier
+    return body
+
+
 def request_parts(options: Options, prompt: str) -> dict[str, Any]:
     """The URL, headers, and JSON body of one detection request."""
     headers = {"Content-Type": "application/json",
                "Accept": "text/event-stream" if options.stream else "application/json"}
+    if options.format == "gemini":
+        headers["x-goog-api-key"] = options.api_key
+        return {"url": options.url, "headers": headers, "body": _gemini_body(prompt, options.effort, options.service_tier)}
     messages = [{"role": "user", "content": prompt}]
     effort = options.effort
     tier = options.service_tier
@@ -290,10 +342,29 @@ class _Sampler:
         self.first_byte_ms = int((time.monotonic() - self.started) * 1000)
 
     def metadata(self, data: dict[str, Any]) -> None:
-        if isinstance(data.get("model"), str):
-            self.response_model = data["model"]
-        if isinstance(data.get("id"), str):
-            self.response_id = data["id"]
+        gemini = self.options.format == "gemini"
+        model = data.get("modelVersion" if gemini else "model")
+        response_id = data.get("responseId" if gemini else "id")
+        if isinstance(model, str):
+            self.response_model = model
+        if isinstance(response_id, str):
+            self.response_id = response_id
+
+    def gemini_text(self, data: dict[str, Any]) -> str:
+        candidates = _items(data.get("candidates"))
+        candidate = next((c for c in candidates if _is_zero(c.get("index"))), None)
+        if candidate is None:
+            candidate = next((c for c in candidates if "index" not in c), {})
+        reason = _string(candidate.get("finishReason"))
+        blocked = _string(_get(data.get("promptFeedback"), "blockReason"))
+        if (blocked and blocked != "BLOCK_REASON_UNSPECIFIED") or reason in _GEMINI_BLOCKED:
+            reason = "content_filter"
+        else:
+            reason = {"STOP": "stop", "MAX_TOKENS": "length", "FINISH_REASON_UNSPECIFIED": ""}.get(reason, reason)
+        if reason:
+            self.finish, self.terminal = reason, True
+        return "".join(_string(part.get("text")) for part in _items(_get(candidate.get("content"), "parts"))
+                       if part.get("thought") is not True)
 
     def accept_text(self, text: str, final: bool = False) -> None:
         self.raw_text = text
@@ -357,6 +428,10 @@ class _Sampler:
                 self.finish = _string(_get(data.get("delta"), "stop_reason")) or self.finish
             if kind == "message_stop":
                 self.terminal = True
+        elif self.options.format == "gemini":
+            content = self.gemini_text(data)
+            if content and self.finish != "content_filter":
+                self.append_text(content)
         else:
             if kind in ("response.created", "response.in_progress"):
                 self.metadata(_record(data.get("response")))
@@ -426,6 +501,8 @@ class _Sampler:
                            if part.get("type") == "text")
             self.finish = _string(data.get("stop_reason"))
             self.terminal = True
+        elif fmt == "gemini":
+            text = self.gemini_text(data)
         else:
             choices = _items(data.get("choices"))
             message = choices[0].get("message") if choices else None

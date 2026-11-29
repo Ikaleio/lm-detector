@@ -29,8 +29,10 @@ Before any reply is filled in, "New prompts" in the action bar replaces all thre
 | Model | The model name in the request |
 | API key | Hidden by default. You can toggle it visible |
 | Reasoning effort | Can be left blank, or set to any `reasoning_effort` value that the upstream supports |
-| Protocol | Chat Completions, Responses, or Messages |
+| Protocol | Chat Completions, Responses, Messages, or Gemini API |
 | Service tier | Flex, Default, Fast, or Ultrafast. Default sends no parameter. Messages sends `speed` with the `anthropic-beta: fast-mode-2026-02-01` header; Chat Completions and Responses send `service_tier` |
+
+For Gemini API, enter `https://generativelanguage.googleapis.com/v1beta` as the Base URL and enter a Gemini model ID. Streaming uses `streamGenerateContent`. Turning it off uses `generateContent`. Set a thinking level supported by the model, or a numeric thinking budget for Gemini 2.5. The available service tiers are Default, Flex, and Priority.
 
 Switches below the configuration, all on by default except "Tokenizer probe" and "Image mode":
 

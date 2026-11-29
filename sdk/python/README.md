@@ -1,7 +1,7 @@
 # lmfpd (Python)
 
 Language-model fingerprint detection: score saved replies against the lmfpd reference bank, generate challenge
-prompts, and run one live detection round against an OpenAI- or Anthropic-compatible API.
+prompts, and run one live detection round against an OpenAI, Anthropic, or Gemini API.
 
 Documentation: https://lm.ikale.io/docs/en/sdk
 

@@ -30,7 +30,7 @@ npx lmfpd@latest tokenizer --input tokenizer.json --json
 | `--json` | 向标准输出写入 JSON，供脚本读取 |
 | `--input FILE` | 用保存的计数重新计算，无需接口或凭据 |
 
-支持 Responses、Chat Completions 和 Messages，协议参数和别名与[检测命令](./detect.mdx#options)相同。默认使用 SSE，`-ns` 改为 JSON。Messages 限制输出为 16 个 token，其他协议不设置输出上限。每次通常约 12 个请求，默认最多 22 个，按次计费的接口会计入这些请求。
+支持 Responses、Chat Completions、Messages 和 Gemini API，协议参数和别名与[检测命令](./detect.mdx#options)相同。默认使用 SSE，`-ns` 改为 JSON。Messages 限制输出为 16 个 token，其他协议不设置输出上限。每次通常约 12 个请求，默认最多 22 个，按次计费的接口会计入这些请求。
 
 终端显示实时进度。探测结束后显示前 6 个候选分词器的精确匹配概率和“未收录”概率，下方列出每个请求的 token 数及其相对首次对照请求的差值。按 `q` 或 `Ctrl+C` 停止时，`--output` 保存已经收到的计数。输出重定向时保留静态详情，进度写入标准错误输出；`--json` 的标准输出保持为一份完整 JSON。
 

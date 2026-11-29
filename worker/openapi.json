@@ -21,7 +21,7 @@
         "operationId": "checkProxy",
         "tags": ["proxy"],
         "summary": "Health check",
-        "description": "Identifies a Fingerprint proxy. The web app calls it from Check proxy; it takes no key and sends nothing upstream.",
+        "description": "Identifies a Fingerprint proxy and lists its supported upstream formats. The web app calls it from Check proxy. It takes no key and sends nothing upstream.",
         "responses": {
           "200": { "description": "The proxy is available.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Health" } } } },
           "403": { "$ref": "#/components/responses/Forbidden" }
@@ -31,7 +31,7 @@
         "operationId": "relayRequest",
         "tags": ["proxy"],
         "summary": "Relay an API request",
-        "description": "Sends `body` to the upstream endpoint `url` with the caller's key and streams the JSON or SSE response back unchanged, including the upstream status. For `anthropic`, the key goes upstream as `x-api-key` with `anthropic-version: 2023-06-01`, plus `anthropic-beta: fast-mode-2026-02-01` when `body` contains `speed`; otherwise as `Authorization`. Redirects are not followed and cookies are not forwarded. The upstream request times out after 250 seconds, and cancelling the call cancels it.",
+        "description": "Sends `body` to the upstream endpoint `url` and relays the JSON or SSE response, including its status. The proxy sends the caller's key as `x-goog-api-key` for Gemini and `x-api-key` for Messages. Messages also receives `anthropic-version: 2023-06-01` and, when `body` contains `speed`, `anthropic-beta: fast-mode-2026-02-01`. Chat Completions and Responses receive `Authorization`. The proxy blocks redirects, omits cookies and applies a 250-second timeout. Cancelling the call cancels the upstream request.",
         "security": [{ "upstreamKey": [] }],
         "requestBody": {
           "required": true,
@@ -45,7 +45,7 @@
               "text/event-stream": { "schema": { "type": "string", "description": "The upstream SSE stream." } }
             }
           },
-          "400": { "$ref": "#/components/responses/Error", "description": "The body is not a JSON object, the protocol is unsupported, the model is missing, or the upstream URL is not a public HTTPS endpoint of the protocol." },
+          "400": { "$ref": "#/components/responses/Error", "description": "The protocol, body or public HTTPS endpoint is invalid for the selected format." },
           "401": { "$ref": "#/components/responses/Error", "description": "The `Authorization: Bearer` header is missing." },
           "403": { "$ref": "#/components/responses/Forbidden" },
           "413": { "$ref": "#/components/responses/Error", "description": "The request body exceeds 128 KiB." },
@@ -85,28 +85,31 @@
           "url": {
             "type": "string",
             "format": "uri",
-            "description": "The complete upstream endpoint: HTTPS on port 443, a public host name, no credentials, query or fragment, ending in `/chat/completions`, `/responses` or `/messages` for the chosen format.",
+            "description": "The complete public HTTPS endpoint on port 443. Use `/chat/completions`, `/responses`, `/messages`, or a Gemini `/models/{model}:generateContent` endpoint. For Gemini SSE, use `:streamGenerateContent`; the proxy supplies `?alt=sse`. URLs must omit credentials and fragments. The only allowed query is `?alt=sse` on Gemini streaming endpoints.",
             "examples": ["https://api.example.com/v1/chat/completions"]
           },
-          "format": { "type": "string", "enum": ["openai", "responses", "anthropic"], "description": "Chat Completions, Responses or Messages." },
+          "format": { "type": "string", "enum": ["openai", "responses", "anthropic", "gemini"], "description": "Chat Completions, Responses, Messages or Gemini API." },
           "body": {
             "type": "object",
-            "required": ["model"],
             "properties": {
               "model": { "type": "string", "minLength": 1 },
-              "stream": { "type": "boolean", "description": "Selects the SSE `Accept` header upstream." }
+              "stream": { "type": "boolean", "description": "Selects SSE for Chat Completions, Responses and Messages." },
+              "contents": { "type": "array", "minItems": 1, "items": { "type": "object" }, "description": "Gemini conversation turns." }
             },
             "additionalProperties": true,
-            "description": "The request body for the upstream API, sent as it is."
+            "description": "The upstream request body, forwarded as supplied. Gemini requires `contents` and selects the model and streaming mode from the endpoint URL. The other formats require `model`."
           }
-        }
+        },
+        "if": { "properties": { "format": { "const": "gemini" } } },
+        "then": { "properties": { "body": { "required": ["contents"] } } },
+        "else": { "properties": { "body": { "required": ["model"] } } }
       },
       "Health": {
         "type": "object",
         "required": ["service", "formats"],
         "properties": {
           "service": { "type": "string", "const": "fingerpoint-api-proxy" },
-          "formats": { "type": "array", "items": { "type": "string", "enum": ["openai", "responses", "anthropic"] } }
+          "formats": { "type": "array", "items": { "type": "string", "enum": ["openai", "responses", "anthropic", "gemini"] } }
         }
       },
       "Error": {

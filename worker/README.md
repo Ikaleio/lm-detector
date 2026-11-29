@@ -24,7 +24,7 @@ This fits anyone who already has a checkout of this repository, or who wants to 
 
 ## After deploying
 
-Open the Worker address in a browser. A working Worker answers `{"service":"fingerpoint-api-proxy","formats":["openai","responses","anthropic"]}`. Choose Connection → Own Worker in the web app, enter the address, and select Check proxy. Sampling and the tokenizer probe then go through that Worker.
+Open the Worker address in a browser. A working Worker answers `{"service":"fingerpoint-api-proxy","formats":["openai","responses","anthropic","gemini"]}`. Choose Connection → Own Worker in the web app, enter the address, and select Check proxy. Sampling and the tokenizer probe then go through that Worker.
 
 ## Configuration
 
@@ -48,7 +48,7 @@ The Worker forwards no cookies and stores no keys, and cancelling a request in t
 | --- | --- |
 | HTTPS on port 443 only | Use the command line, which connects to the API directly and also accepts `http://` addresses. |
 | Public domain names only, with no IP addresses, `localhost`, `.local`, or `.internal` names | Use the command line. |
-| No credentials, query string, or fragment in the URL | Enter the key in the API Key field. If the API needs a query string, use the command line. |
+| URLs omit credentials and fragments. Gemini streaming endpoints may include `?alt=sse` | Enter the key in the API Key field. The proxy adds `?alt=sse` to Gemini streaming requests. |
 | Request bodies up to 128 KiB | Fingerprint's own requests stay far below the limit. |
 | Redirects are not followed | Use the API's final address. |
 | Requests to the API time out after 250 seconds | Retry, or choose a faster model or a lower reasoning effort. |
@@ -62,6 +62,9 @@ Clients other than the web app can call the Worker too. `GET` returns the health
 | Chat Completions | `openai` | `/chat/completions` | `chatcompletion` (or `cc`) |
 | Responses | `responses` | `/responses` | `responses` |
 | Messages | `anthropic` | `/messages` | `message` |
+| Gemini API | `gemini` | `/models/{model}:generateContent` or `/models/{model}:streamGenerateContent` | `gemini` |
+
+For Gemini, send the native request with `contents`. The Worker sends the key in `x-goog-api-key` and adds `?alt=sse` to streaming endpoints.
 
 ## For maintainers
 

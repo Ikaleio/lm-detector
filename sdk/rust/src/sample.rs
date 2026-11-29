@@ -200,12 +200,46 @@ impl Sampler<'_> {
     }
 
     fn metadata(&mut self, data: &Value) {
-        if let Some(model) = data.get("model").and_then(Value::as_str) {
+        let (model_field, id_field) = if self.options.api == Api::Gemini {
+            ("modelVersion", "responseId")
+        } else {
+            ("model", "id")
+        };
+        if let Some(model) = data.get(model_field).and_then(Value::as_str) {
             self.sample.response_model = Some(model.into());
         }
-        if let Some(id) = data.get("id").and_then(Value::as_str) {
+        if let Some(id) = data.get(id_field).and_then(Value::as_str) {
             self.sample.response_id = Some(id.into());
         }
+    }
+
+    fn gemini_text(&mut self, data: &Value) -> String {
+        let candidates = items(get(data, "candidates"));
+        let candidate = candidates.iter().find(|c| get(c, "index").as_f64() == Some(0.0))
+            .or_else(|| candidates.iter().find(|c| c.get("index").is_none()))
+            .unwrap_or(&NULL);
+        let blocked = text(get(get(data, "promptFeedback"), "blockReason"));
+        let reason = if !blocked.is_empty() && blocked != "BLOCK_REASON_UNSPECIFIED" {
+            "content_filter"
+        } else {
+            match text(get(candidate, "finishReason")) {
+                "SAFETY" | "RECITATION" | "BLOCKLIST" | "PROHIBITED_CONTENT" | "SPII" | "MODEL_ARMOR"
+                | "IMAGE_SAFETY" | "IMAGE_PROHIBITED_CONTENT" | "IMAGE_RECITATION" => "content_filter",
+                "STOP" => "stop",
+                "MAX_TOKENS" => "length",
+                "FINISH_REASON_UNSPECIFIED" => "",
+                reason => reason,
+            }
+        };
+        if !reason.is_empty() {
+            self.finish = reason.into();
+            self.terminal = true;
+        }
+        items(get(get(candidate, "content"), "parts"))
+            .iter()
+            .filter(|part| get(part, "thought").as_bool() != Some(true))
+            .map(|part| text(get(part, "text")))
+            .collect()
     }
 
     fn check_refusal(&self) -> Result<(), Failure> {
@@ -277,6 +311,12 @@ impl Sampler<'_> {
                 }
                 if kind == "message_stop" {
                     self.terminal = true;
+                }
+            }
+            Api::Gemini => {
+                let content = self.gemini_text(&data);
+                if !content.is_empty() && self.finish != "content_filter" {
+                    self.append_text(&content);
                 }
             }
             Api::Responses => {
@@ -380,6 +420,7 @@ impl Sampler<'_> {
                     .map(|part| text(get(part, "text")))
                     .collect()
             }
+            Api::Gemini => self.gemini_text(&data),
             Api::ChatCompletions => {
                 let choice = items(get(&data, "choices")).first().unwrap_or(&NULL);
                 let message = get(choice, "message");

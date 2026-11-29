@@ -1,4 +1,5 @@
 import { isServiceTier } from '@fingerpoint/shared/completion-request'
+import { isApiFormat } from '@fingerpoint/shared/types'
 import type { ApiProfile, WebApiConfig } from '@/lib/config'
 
 const fileKind = 'fingerpoint-api-profile'
@@ -31,7 +32,7 @@ export async function readProfileFile(file: File): Promise<{ name: string; confi
   for (const field of ['baseUrl', 'apiKey', 'model', 'effort']) {
     if (typeof value[field] !== 'string') throw new Error('Invalid profile file')
   }
-  if (value.format !== 'openai' && value.format !== 'responses' && value.format !== 'anthropic') {
+  if (!isApiFormat(value.format)) {
     throw new Error('Invalid profile file')
   }
   if (value.serviceTier !== undefined && !isServiceTier(value.serviceTier)) throw new Error('Invalid profile file')

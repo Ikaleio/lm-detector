@@ -1,6 +1,6 @@
 # lmfpd (Go)
 
-Go SDK for lmfpd, which identifies the language model behind a reply from the numbers it picks. It scores saved replies the same way as `fpd --input --json`, generates challenges, and runs one live detection round against an OpenAI- or Anthropic-compatible API.
+Go SDK for lmfpd, which identifies the language model behind a reply from the numbers it picks. It scores saved replies the same way as `fpd --input --json`, generates challenges, and runs one live detection round against an OpenAI, Anthropic, or Gemini API.
 
 Documentation: https://lm.ikale.io/docs/en/sdk
 

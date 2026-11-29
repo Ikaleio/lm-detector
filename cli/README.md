@@ -45,7 +45,7 @@ Explicit flags override environment variables. Credentials do not appear in the 
 | `-m`, `--model` | Requested model. Reads `MODEL` if omitted. |
 | `-k`, `--apikey` | API key. Reads `API_KEY` if omitted. |
 | `-b`, `--baseurl` | HTTP or HTTPS base URL, or the complete endpoint. Reads `BASE_URL` if omitted. |
-| `-a`, `--api` | `responses` (default), `chatcompletion`, or `message`. Any prefix works (for example `resp` or `chat`); `cc` also selects `chatcompletion`. |
+| `-a`, `--api` | `responses` (default), `chatcompletion`, `message`, or `gemini`. Any prefix works (for example `resp` or `chat`); `cc` also selects `chatcompletion`. |
 | `--count` | Samples requested per round. Integer from 1 to 3. Default: 3. One or two samples produce rankings without confidence scores. |
 | `-p`, `--parallel` | Concurrent samples within a round. Integer from 1 to 3. Default: 3, capped at `--count`. Does not change the number of requests. |
 | `-n`, `--repeat` | Number of detection rounds. Positive integer. Default: 1. |
@@ -65,6 +65,8 @@ Explicit flags override environment variables. Credentials do not appear in the 
 | `--json` | Write machine-readable JSON to stdout. Disable the TUI. |
 | `--no-update-check` | Disable background update checks. Also accepts `FPD_NO_UPDATE_CHECK=1` or `NO_UPDATE_NOTIFIER=1`. |
 | `-h`, `--help` | Show help. |
+
+For the Gemini API, use `--api gemini --baseurl https://generativelanguage.googleapis.com/v1beta` and pass the model ID with `--model`.
 
 `--base-url` and `--api-key` are accepted as aliases. An origin such as `https://api.example.com` uses `/v1`. A base URL with a path preserves that path and appends the selected endpoint. Messages requests use `x-api-key` and `anthropic-version` headers. Messages sends the service tier as `speed` with the `anthropic-beta: fast-mode-2026-02-01` header; Responses and Chat Completions send it as `service_tier`.
 

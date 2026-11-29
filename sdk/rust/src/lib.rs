@@ -47,6 +47,7 @@ pub enum Api {
     Responses,
     ChatCompletions,
     Messages,
+    Gemini,
 }
 
 /// Settings for live detection. [`DetectConfig::new`] fills the defaults.

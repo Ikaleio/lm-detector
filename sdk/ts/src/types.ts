@@ -3,7 +3,7 @@ export interface Output { text: string; expected_count: number }
 
 export interface Challenge { id: string; expected_count: number; prompt: string }
 
-export type Api = 'responses' | 'chat_completions' | 'messages'
+export type Api = 'responses' | 'chat_completions' | 'messages' | 'gemini'
 export type ServiceTier = 'flex' | 'default' | 'fast' | 'ultrafast'
 
 export interface DetectConfig {

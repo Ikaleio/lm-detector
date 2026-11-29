@@ -3,7 +3,8 @@ import { dirname, join, resolve } from 'node:path'
 import { requestEndpoint } from '@fingerpoint/shared/detect-request'
 import { validateChannel } from '@fingerpoint/shared/reference'
 import { CODEX_ENDPOINT } from './codex'
-import { collectionApi, collectionConfig, collectionHelp, integer, parseCollectionOptions } from './collection-options'
+import { collectionConfig, collectionHelp, integer, parseCollectionOptions } from './collection-options'
+import { parseApi } from './detect-options'
 import type { CollectionOptions } from './collection-options'
 import { askCollectionField, CollectionCancelled, confirmCollection, createCollectionDisplay, printCollectionHelp, printCollectionReport, terminalText } from './collection-ui'
 import type { CollectionProgress, CollectionReport } from './collection-ui'
@@ -49,7 +50,7 @@ async function setup(options: CollectionOptions, repository: string | null, inte
     options.stream = true
   } else if (missing) {
     if (!options.supplied.has('api') && options.channel !== 'codex-subscription') {
-      options.api = collectionApi(await askCollectionField({ title: 'Setup', label: 'API format', hint: 'responses, chatcompletion (cc), or message', defaultValue: options.api, validate: value => { collectionApi(value) } }))
+      options.api = parseApi(await askCollectionField({ title: 'Setup', label: 'API format', hint: 'responses, chatcompletion (cc), message, or gemini', defaultValue: options.api, validate: parseApi }))
     }
     if (!options.baseUrl) options.baseUrl = await askCollectionField({ title: 'Setup', label: 'API endpoint', hint: 'Base URL or full endpoint (or set BASE_URL).',
       validate: value => { requireValue(value); requestEndpoint({ ...collectionConfig(options), baseUrl: value }) } })

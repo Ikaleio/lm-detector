@@ -84,7 +84,8 @@ function browserBody(config:ApiConfig,body:Record<string,unknown>){
 }
 /** Sends the request to the site proxy or a self-deployed Worker, which both run `worker/main.js`. */
 const proxyTransport = (proxy:string):CompletionTransport => (url,config,body,signal) => {
-  const headers={'Content-Type':'application/json',Authorization:`Bearer ${config.apiKey}`,Accept:body.stream?'text/event-stream':'application/json'}
+  const stream=config.format==='gemini'?config.stream??true:Boolean(body.stream)
+  const headers={'Content-Type':'application/json',Authorization:`Bearer ${config.apiKey}`,Accept:stream?'text/event-stream':'application/json'}
   return fetch(proxy,{method:'POST',headers,body:JSON.stringify({url,format:config.format,body:browserBody(config,body)}),signal,redirect:'error',credentials:'omit',cache:'no-store'})
 }
 /**
@@ -92,7 +93,7 @@ const proxyTransport = (proxy:string):CompletionTransport => (url,config,body,si
  * does not allow browser CORS; the browser cannot tell them apart, so it gets its own code.
  */
 const directTransport:CompletionTransport = (url,config,body,signal) =>
-  fetch(url,{...directInit,method:'POST',headers:directHeaders(config,config.apiKey,Boolean(body.stream)),body:JSON.stringify(browserBody(config,body)),signal})
+  fetch(url,{...directInit,method:'POST',headers:directHeaders(config,config.apiKey,config.format==='gemini'?config.stream??true:Boolean(body.stream)),body:JSON.stringify(browserBody(config,body)),signal})
     .catch(error => {
       if (!(error instanceof TypeError)) throw error
       const code = isLocalApiUrl(new URL(url)) ? 'local_direct_network' : 'direct_network'

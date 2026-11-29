@@ -5,7 +5,7 @@
  * `api/proxy.ts` and the Vite dev server import `proxyRequest`, so every deployment runs the same code.
  *
  * Request: POST with `Authorization: Bearer <upstream key>` and a JSON body `{ url, format, body }`, where `url` is the
- * complete upstream endpoint and `format` is `openai`, `responses` or `anthropic`. JSON and SSE responses stream back
+ * complete upstream endpoint and `format` is `openai`, `responses`, `anthropic` or `gemini`. JSON and SSE responses stream back
  * unchanged. The proxy follows no redirects, forwards no cookies and stores no keys.
  *
  * Cross-origin callers must be listed in `ALLOWED_ORIGINS` (comma-separated origins, or `*`). Same-origin calls, as
@@ -24,9 +24,10 @@ const SPEED_BETA = 'fast-mode-2026-02-01'
 
 const MAX_BODY_BYTES = 128 * 1024
 const ENDPOINT_SUFFIXES = { openai: '/chat/completions', responses: '/responses', anthropic: '/messages' }
+const FORMATS = [...Object.keys(ENDPOINT_SUFFIXES), 'gemini']
 const PREFLIGHT_MAX_AGE = '7200'
 
-/** @typedef {keyof typeof ENDPOINT_SUFFIXES} Format */
+/** @typedef {(keyof typeof ENDPOINT_SUFFIXES) | 'gemini'} Format */
 /** @typedef {{ allowedOrigins?: readonly string[] }} ProxyOptions */
 /** @typedef {Error & { status: number }} ProxyFailure */
 
@@ -106,9 +107,18 @@ function upstreamUrl(value, format) {
     if (typeof value !== 'string') throw new Error('not a string')
     url = new URL(value)
   } catch { throw rejection(400, 'The upstream URL is invalid.') }
-  if (url.protocol !== 'https:' || url.port || url.username || url.password || url.search || url.hash
-    || !url.pathname.endsWith(ENDPOINT_SUFFIXES[format])) {
-    throw rejection(400, 'Use an HTTPS API endpoint on port 443 without credentials, query parameters or fragments.')
+  if (url.protocol !== 'https:' || url.port || url.username || url.password || url.hash) {
+    throw rejection(400, 'Use an HTTPS API endpoint on port 443 without credentials or fragments.')
+  }
+  if (format === 'gemini') {
+    const method = /\/models\/[a-zA-Z0-9][a-zA-Z0-9_.-]*:(generateContent|streamGenerateContent)$/.exec(url.pathname)?.[1]
+    const stream = method === 'streamGenerateContent'
+    if (!method || (url.search && (!stream || url.search !== '?alt=sse'))) {
+      throw rejection(400, 'Use a Gemini generation endpoint, with only ?alt=sse allowed for streaming.')
+    }
+    if (stream) url.search = '?alt=sse'
+  } else if (url.search || !url.pathname.endsWith(ENDPOINT_SUFFIXES[format])) {
+    throw rejection(400, 'Use the matching API endpoint without query parameters.')
   }
   if (!/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(url.hostname)
     || /(?:^|\.)(?:localhost|local|internal)$/.test(url.hostname)) {
@@ -136,7 +146,7 @@ export async function proxyRequest(request, options = {}) {
   }
   if (origin === null) return failure(403, 'This origin is not allowed to use the proxy.', 'same')
   if (request.method === 'GET') {
-    return Response.json({ service: 'fingerpoint-api-proxy', formats: Object.keys(ENDPOINT_SUFFIXES) }, { headers: { 'Cache-Control': 'no-store', ...corsHeaders(origin) } })
+    return Response.json({ service: 'fingerpoint-api-proxy', formats: FORMATS }, { headers: { 'Cache-Control': 'no-store', ...corsHeaders(origin) } })
   }
   if (request.method !== 'POST') return failure(405, 'Use POST for API requests.', origin)
   // Fetch metadata catches cross-site calls from browsers that omit Origin; allowed cross-origin callers are expected.
@@ -152,20 +162,24 @@ export async function proxyRequest(request, options = {}) {
   try {
     const payload = await readPayload(request)
     const { format, body } = payload
-    if (format !== 'openai' && format !== 'responses' && format !== 'anthropic') {
+    if (format !== 'openai' && format !== 'responses' && format !== 'anthropic' && format !== 'gemini') {
       throw rejection(400, 'The API protocol is not supported.')
     }
-    if (!isObject(body) || typeof body.model !== 'string' || !body.model.trim()
-      || (body.stream !== undefined && typeof body.stream !== 'boolean')) {
+    if (!isObject(body)) throw rejection(400, 'The API request body must be an object.')
+    if (format === 'gemini') {
+      if (!Array.isArray(body.contents) || !body.contents.length) throw rejection(400, 'The Gemini request must contain contents.')
+    } else if (typeof body.model !== 'string' || !body.model.trim() || (body.stream !== undefined && typeof body.stream !== 'boolean')) {
       throw rejection(400, 'The API request must contain a model and valid streaming option.')
     }
     const url = upstreamUrl(payload.url, format)
-    const headers = new Headers({ 'Content-Type': 'application/json', Accept: body.stream ? 'text/event-stream' : 'application/json' })
+    const stream = format === 'gemini' ? url.pathname.endsWith(':streamGenerateContent') : body.stream
+    const headers = new Headers({ 'Content-Type': 'application/json', Accept: stream ? 'text/event-stream' : 'application/json' })
     if (format === 'anthropic') {
       headers.set('x-api-key', authorization.slice(7))
       headers.set('anthropic-version', '2023-06-01')
       if (body.speed !== undefined) headers.set('anthropic-beta', SPEED_BETA)
-    } else headers.set('Authorization', authorization)
+    } else if (format === 'gemini') headers.set('x-goog-api-key', authorization.slice(7))
+    else headers.set('Authorization', authorization)
 
     const upstream = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal, redirect: 'manual' })
     if (upstream.status >= 300 && upstream.status < 400) {
