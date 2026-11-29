@@ -52,6 +52,13 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 ## Change log
 
 <Accordions type="multiple">
+  <Accordion title="2026-11-29 Add Qwen4-Max" id="2026-11-29-qwen4-max">
+    Qwen4-Max joins the Qwen family as `qwen4-max` with 36 naturally completed fixed-challenge reference answers. The reference bank contains 78 fingerprint identities and 2,884 answers.
+
+    Reference collection and the two independent fixed evaluation groups used streaming Chat Completions with `qwen/qwen4-max` and `minimal` reasoning effort. OpenRouter routed both to `alibaba` with provider fallback disabled. Responses reported Alibaba and `qwen/qwen4-max`. The reference requests, raw responses, and enrollment receipt are stored in `data/collections/qwen4-max-openrouter-alibaba-minimal-20261129/`.
+
+    After retraining, Qwen4-Max ranked first in both independent fixed evaluation groups of three answers each. Replaying the same 154 previous complete groups yielded 138 top-1 hits and 151 top-3 hits in each run. Evaluation covers 156 of 158 groups and 468 of 474 answers.
+  </Accordion>
   <Accordion title="2026-11-25 Add SWE-2.1" id="2026-11-25-swe-2-1">
     SWE-2.1 joins the bank under `swe-2.1` with 36 fixed-challenge reference answers. The bank now contains 77 fingerprint identities and 2,848 answers. Reference sampling and independent evaluation both used the Devin CLI subscription channel `devin-cli-subscription` with `Max` reasoning effort. The sessions recorded `swe-2-1-max` as the generation model.
 

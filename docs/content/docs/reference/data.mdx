@@ -52,6 +52,13 @@ data
 ## 变更记录
 
 <Accordions type="multiple">
+  <Accordion title="2026-11-29 新增 Qwen4-Max" id="2026-11-29-qwen4-max">
+    `qwen4-max` 归入 Qwen 家族，新增 36 条自然结束的固定挑战参考回答。参考库共有 78 个指纹身份、2,884 条回答。
+
+    参考采样与两组独立固定评估均使用流式 Chat Completions，请求 `qwen/qwen4-max`，推理档位为 `minimal`。OpenRouter 固定 `alibaba` 路由并关闭供应商回退，回包报告 Alibaba 和 `qwen/qwen4-max`。参考请求、原始响应和入库收据保存在 `data/collections/qwen4-max-openrouter-alibaba-minimal-20261129/`。
+
+    重训后，Qwen4-Max 在两组各三条回答的独立固定评估中均排第一。对相同的 154 个旧完整组复跑，Top-1 前后各命中 138 组，Top-3 各命中 151 组。全库评估覆盖 156/158 组、468/474 条回答。
+  </Accordion>
   <Accordion title="2026-11-25 新增 SWE-2.1" id="2026-11-25-swe-2-1">
     SWE-2.1 以 `swe-2.1` 入库，新增 36 条固定挑战参考回答。参考库现有 77 个指纹身份、2,848 条回答。参考采样和独立评估均通过 Devin CLI 订阅渠道 `devin-cli-subscription`，推理档位为 `Max`，采集记录中的生成型号为 `swe-2-1-max`。
 
