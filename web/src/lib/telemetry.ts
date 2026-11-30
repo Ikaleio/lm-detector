@@ -4,8 +4,15 @@ import { canonicalModel, isModelMatch } from '@/lib/use-model-match-celebration'
 
 declare global {
   interface Window {
-    /** Koitoyu (Umami) tracker, injected only by the production build. */
-    umami?: { track(event: string, data?: Record<string, string | number | boolean>): void }
+    /** Rybbit tracker, injected only by the production build. */
+    rybbit?: { event(name: string, properties: Record<string, string>): void }
+  }
+}
+
+export function trackEvent(name: string, properties: Record<string, string>) {
+  if (window.rybbit) window.rybbit.event(name, properties)
+  else if (import.meta.env.PROD && document.readyState !== 'complete') {
+    window.addEventListener('load', () => window.rybbit?.event(name, properties), { once: true })
   }
 }
 
@@ -27,6 +34,6 @@ export function trackDetection(requested: string, analysis: Analysis) {
     : genuine ? 'match'
       : confidence === null || !Number.isFinite(confidence) || confidence < NORMAL_CONFIDENCE_THRESHOLD ? 'low'
         : 'mismatch'
-  window.umami?.track('detect', { model, top: first ? canonicalModel(first.model) : empty, outcome })
-  if (genuine) window.umami?.track('detect-genuine', { model })
+  trackEvent('detect', { model, top: first ? canonicalModel(first.model) : empty, outcome })
+  if (genuine) trackEvent('detect-genuine', { model })
 }

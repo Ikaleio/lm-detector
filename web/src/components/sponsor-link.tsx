@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { trackEvent } from '@/lib/telemetry'
 
 /** Sponsor copy stays as the sponsor wrote it, in every interface language. */
 const SPONSOR = {
@@ -7,14 +8,6 @@ const SPONSOR = {
 }
 
 type SponsorSlot = 'promo' | 'result'
-
-function trackSponsor(event: 'sponsor-view' | 'sponsor-click', slot: SponsorSlot) {
-  if (window.umami) window.umami.track(event, { slot })
-  else if (import.meta.env.PROD && document.readyState !== 'complete') {
-    // The deferred tracker can finish loading after the app starts rendering.
-    window.addEventListener('load', () => window.umami?.track(event, { slot }), { once: true })
-  }
-}
 
 /**
  * A plain-text ad in the sponsor color, sized like the text around it, linking to the sponsor's site.
@@ -26,13 +19,13 @@ export function SponsorLink({ slot }: { slot: SponsorSlot }) {
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.intersectionRatio >= 0.5)) return
-      trackSponsor('sponsor-view', slot)
+      trackEvent('sponsor-view', { slot })
       observer.disconnect()
     }, { threshold: 0.5 })
     observer.observe(link.current!)
     return () => observer.disconnect()
   }, [slot])
-  const trackClick = () => trackSponsor('sponsor-click', slot)
+  const trackClick = () => trackEvent('sponsor-click', { slot })
   return (
     <a
       ref={link}

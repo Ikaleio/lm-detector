@@ -35,15 +35,15 @@ export default defineConfig({
     {
       name: 'telemetry',
       apply: 'build',
-      transformIndexHtml: () => telemetry.scripts.map(script => ({
+      transformIndexHtml: () => [{
         tag: 'script',
         attrs: {
           defer: true,
-          src: `${telemetry.origin}/${script}`,
-          'data-website-id': telemetry.websiteId,
+          src: telemetry.scriptUrl,
+          'data-site-id': telemetry.siteId,
         },
-        injectTo: 'head' as const,
-      })),
+        injectTo: 'head',
+      }],
     },
     {
       // index.html is Chinese, so link previews use the Chinese title and description.
