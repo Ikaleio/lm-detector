@@ -55,6 +55,11 @@ data
 ## 变更记录
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-01 重新拟合指纹色图参数" id="2026-12-01-fingerprint-palette-refit">
+    `fingerprint_palette.json` 在当前 78 个指纹身份、3,385 条参考回答上重新拟合，所有型号的色图随之改变。拟合方法和文件格式不变。
+
+    重新拟合的原因是色图的输入变了：参考回答和检测回答现在都只取前 N 个整数，原参数是在全长参考回答上拟合的。同一型号的型号页色图与检测结果色图由此使用同一段数字。色图仍只用于展示，不参与评分。
+  </Accordion>
   <Accordion title="2026-12-01 Gemini 4 四个型号各补入 108 条参考回答" id="2026-12-01-gemini-4-route-resample">
     `gemini-4-argon`、`gemini-4-carbon`、`gemini-4-hydrogen` 和 `gemini-4-neon` 各补入 108 条参考回答，每个型号的参考由 36 条增至 144 条。参考库为 78 个指纹身份、3,385 条回答。
 

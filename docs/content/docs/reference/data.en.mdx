@@ -55,6 +55,11 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 ## Change log
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-01 Refit the fingerprint palette parameters" id="2026-12-01-fingerprint-palette-refit">
+    `fingerprint_palette.json` was refitted on the current 78 fingerprint identities and 3,385 reference answers, so the palette of every model changes. The fitting method and the file format are unchanged.
+
+    The refit follows a change of the palette's input: reference and detected answers now both contribute only their first N integers, while the previous parameters were fitted on whole reference answers. The palette on a model page and the palette of a detection of that model now read the same stretch of numbers. The palette is still for display only and is not used for scoring.
+  </Accordion>
   <Accordion title="2026-12-01 Add 108 reference answers to each Gemini 4 model" id="2026-12-01-gemini-4-route-resample">
     `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-hydrogen`, and `gemini-4-neon` each gain 108 reference answers, going from 36 to 144. The bank contains 78 fingerprint identities and 3,385 answers.
 
