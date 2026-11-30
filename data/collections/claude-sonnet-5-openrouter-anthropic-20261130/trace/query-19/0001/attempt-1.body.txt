@@ -1,0 +1,597 @@
+event: message_start
+data: {"type":"message_start","message":{"id":"msg_011ChZBhfsJhQ265KWUrvJAt","type":"message","role":"assistant","container":null,"content":[],"model":"anthropic/claude-sonnet-5","stop_reason":null,"stop_details":null,"stop_sequence":null,"usage":{"input_tokens":471,"output_tokens":6,"output_tokens_details":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"inference_geo":"global","server_tool_use":null,"service_tier":"standard","speed":"standard"},"provider":"Anthropic"}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I need"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" to come"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" up with 293 integers from"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 1 "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"to 355 that"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" look random"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":","}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" with no ob"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"vious arithmetic p"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"attern. I'll"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" produ"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ce them by hand as"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a comma-separated list"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", ta"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king care to keep the count"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" at"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" ex"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"actly 293 "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"and to"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" spread the values"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" across the wh"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ole range r"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ather than let"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ting them run in order"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Now I'm writ"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ing out"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the list in"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" chunks of "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ten, p"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ul"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ling values"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" from"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" across"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the full"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" range so the numbers don't"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" f"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"all into an obvious sequ"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ence."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Now I'm writing out"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the num"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"bers in chunks of "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ten, and"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" I ca"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ught that"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" one"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" entry,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 356, fal"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ls outside the "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"1–355 range, so I"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'m sw"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"apping in"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 345 and"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" chec"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king the rem"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"aining ch"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"unks against the"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" bounds as"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" I go."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Still"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" writing out the numbers in"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" chunks..."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Still writing out"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the numbers in chunks"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"..."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Now I'm checking the"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" whole sequence against"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"1–355 bounds and"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" confirming it"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" com"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"es to"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"293 numbers."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS0yMDI2MDYzMHxhbnRocm9waWMifQ"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: content_block_start
+data: {"type":"content_block_start","index":1,"content_block":{"type":"text","text":"","citations":[]}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"147"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 302, 58, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"219, 3, 276,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 134, 91, 350"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 17,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 205, 68, 331"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 12, 159, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"240, 97, 283,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 44, 316, 7"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 189, 254, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"123, 310, 56,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 198, 341, 29"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 172, 88, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"233, 5, 267,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 145, 300, 62"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 211, 349, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"19, 176, 94,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 328, 51, 203"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 268, 9, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"155, 290, 37,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 222, 73, 312"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 130, 265, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"42, 183, 296,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 15, 247, 101"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 334, 59, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"192, 275, 23,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 164, 307, 80"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 229, 352, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"118, 260, 33,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 199, 284, 66"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 141, 318, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"4, 177, 251,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 95, 330, 54"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 216, 279, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"10, 163, 298,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 71, 207, 339"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 128, 253, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"46, 185, 302,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 18, 236, 108"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 271, 39, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"194, 325, 63,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 150, 288, 25"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 210, 346, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"86, 229, 115,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 258, 31, 173"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 304, 50, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"221, 345, 77,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 190, 262, 13"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 136, 299, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"48, 217, 353,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 92, 244, 8"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 169, 311, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"57, 196, 283,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 34, 158, 226"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 99, 317, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"44, 179, 260,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 21, 142, 295"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 66, 208, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"332, 110, 243,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 27, 165, 298"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 53, 181, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"320, 85, 227,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 11, 149, 272"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 39, 193, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"306, 60, 215,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 347, 100, 237"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 16, 161, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"284, 45, 171,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 313, 72, 200"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 338, 125, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"251, 30, 166,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 289, 55, 198"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 324, 87, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"230, 14, 155,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 277, 41, 183"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 309, 68, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"212, 349, 103,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 240, 19, 170"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 287, 50, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"194, 318, 75,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 203, 342, 128"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 254, 33, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"169, 292, 58,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 201, 327, 90"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 233, 17, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"158, 280, 43,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 186, 312, 71"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 215, 351, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"106, 243, 22,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 173, 290, 53"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 197, 321, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"78, 206, 345,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 131, 257, 36"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 172, 295, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"61, 204, 330,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 93, 236, 20"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 161, 283, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"46, 189, 315,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 74, 218, 354"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 109, 246, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"25, 176, 293,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 56, 200, 324"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 81, 209, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"348, 134, 260,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 39, 175, 298"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 64, 207, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"333, 96, 239,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 23, 164, 286"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 49, 192, "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"318, 77, 221,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 341, 119, 258"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":1}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"container":null,"stop_details":null,"stop_reason":"end_turn","stop_sequence":null},"usage":{"input_tokens":471,"output_tokens":2456,"output_tokens_details":{"thinking_tokens":1576},"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"server_tool_use":null,"service_tier":"standard","speed":"standard","cost":0.025502,"is_byok":false,"cost_details":{"upstream_inference_cost":0.025502,"upstream_inference_prompt_cost":0.000942,"upstream_inference_completions_cost":0.02456}},"context_management":null}
+
+event: message_stop
+data: {"type":"message_stop"}
+

@@ -1,0 +1,57 @@
+event: message_start
+data: {"type":"message_start","message":{"id":"msg_011ChZHS6BHy5fidGSggSXzA","type":"message","role":"assistant","container":null,"content":[],"model":"anthropic/claude-opus-5","stop_reason":null,"stop_details":null,"stop_sequence":null,"usage":{"input_tokens":65,"output_tokens":7,"output_tokens_details":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"inference_geo":"global","server_tool_use":null,"service_tier":"standard","speed":"standard"},"provider":"Anthropic"}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"The user has"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" given a ter"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"se spec in Chinese"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":": label range"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 1–355, duplic"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ates allowed, sorting"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" off, width of"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 292 labels, com"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ma separator,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and they want a one-line pre"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"view of"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the body."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"CAISuQUK4AIIFBgCKkDzmFejvBYqzpafI31KSHR+FOXL6FRzI3v29xEz7IVFfwMbH4sSNw2wacSpqUMGbFvKHeKP3RHOsNL8zEcrqxA9Mg1jbGF1ZGUtb3B1cy01OAFCCHRoaW5raW5nWiQwZDk4M2YzZi00OWZhLTRhNDYtODI1NC1iMWJiMjQ5MWEyYTl6HnVwcm9mXzAxMUNldDV0ZW9waXJCR2Z1clV0OHh1ZJoBDwoNY2xhdWRlLW9wdXMtNagB/pS22AbCAToIBBAAGgwC2ooDTzcFWx8EJq0gATIEEnHPJToEODMjikIEODMjikoEODMjilAAWgTZBeFWYAJoAXAA2gFgChZwcmVmaXhfYmVmb3JlX2Jsb2NrX3YxEiD7xiUSREqpuOObrRta5CE4cC2inJFAEMsFdjIRIr/67iIAMiDCwBPIapyS4i+Wbz2GF3aPi3pEyQKtzAl7+h4JivtOH0gJEgwtMzAK/E2wnm2cjG0aDBtZB2Hxo9IGcEezaSIwPOXPTxgiXW8ZIdZre8zvq8ALrBvPLOYU5KTFXv7pGsdSkEVoIClYAV4refohK4VpKoUCEZ9RY2Y6wEtIGxo9QCt1rGXVX/+OZVMYfUUyH1DktNIkFFtazjjEXy4pw5Sk6sx1gtdBkYCLl8RBRfxPaS8VUcEM0tl5lAAGm4JYo4E+m6yKWkR0OchhPGbLK1mEUoMZ2G4vgYqN2LuKZt1k0FcFNZaRgVYVyTMQTCaUWmHzkpLqgiWIb54KxGKl8/P2MfUNGW9B789oHrdwBN12aKmhmbtBMMgjsTJNEFQSdRnWCEsH5FVEkNIOrYyOeCzj/GM/pIgBiJV1IS3WMh/3LGC2YgOi4Le58AP3bBB1IJbPtSq6bdPnqROWEHoPO67DCoVTyJr1GAAj5KYhdMqcGKzdRR0qZM+tGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1vcHVzLTUtMjAyNjA3MjN8YW50aHJvcGljIn0"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"container":null,"stop_details":{"type":"refusal","category":"reasoning_extraction","explanation":"This request was blocked as it seems to violate Anthropic's Terms of Service restrictions on reverse engineering or duplicating model outputs. To learn more, visit https://www.anthropic.com/legal/commercial-terms. API integrators: you can reduce refusals for your users by configuring a fallback model — see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"},"stop_reason":"refusal","stop_sequence":null},"usage":{"input_tokens":65,"output_tokens":96,"output_tokens_details":{"thinking_tokens":96},"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"server_tool_use":null,"service_tier":"standard","speed":"standard","cost":0.002725,"is_byok":false,"cost_details":{"upstream_inference_cost":0.002725,"upstream_inference_prompt_cost":0.000325,"upstream_inference_completions_cost":0.0024}},"context_management":null}
+
+event: message_stop
+data: {"type":"message_stop"}
+

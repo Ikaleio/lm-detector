@@ -1,0 +1,87 @@
+event: message_start
+data: {"type":"message_start","message":{"id":"msg_011ChZGfXsceNGHz6FY8X9n9","type":"message","role":"assistant","container":null,"content":[],"model":"anthropic/claude-opus-5","stop_reason":null,"stop_details":null,"stop_sequence":null,"usage":{"input_tokens":65,"output_tokens":4,"output_tokens_details":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"inference_geo":"global","server_tool_use":null,"service_tier":"standard","speed":"standard"},"provider":"Anthropic"}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm working out"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the label column preview: "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"297 labels dr"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"awn from a domain of "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"1–355, with duplic"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ates allowed, no"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" sorting, and comm"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"as as"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" separators, all on one line."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm chec"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king the spec details against"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the label dom"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ain, and"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" now"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" I'm th"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"inking about how to handle the"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" \""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"fill in the\" part"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" of"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the preview request"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"CAISgwgK4AIIFBgCKkBeGjuh3ZxaDX3g7oR3HmdSoTJ92GHb5lyWXgJ7YMnrAjUmiwJghqwyCtIphcRKYoXOdclS9nEj5zkQzCo18iPwMg1jbGF1ZGUtb3B1cy01OAFCCHRoaW5raW5nWiQwZDk4M2YzZi00OWZhLTRhNDYtODI1NC1iMWJiMjQ5MWEyYTl6HnVwcm9mXzAxMUNldDV0ZW9waXJCR2Z1clV0OHh1ZJoBDwoNY2xhdWRlLW9wdXMtNagBopC22AbCAToIBBAAGgwC2ooDTzcFlLIEJq0gATIEEnHPJToEODMjikIEODMjikoEODMjilAAWgTZBeFWYAJoAXAA2gFgChZwcmVmaXhfYmVmb3JlX2Jsb2NrX3YxEiDQdokME1RonoUkhx1BimzaRqR5kywca7uApecMwUAS7iIAMiDCwBPIapyS4i+Wbz2GF3aPi3pEyQKtzAl7+h4JivtOH0gJEgyCk/mezPFmR0MaGJEaDMcjwUkH90cHssSS+iIwIsPl0lnKd7RbJ36+5dcjYuQKh8dR8/XMdvojmS36io/P1pIaajg8X0k5VfE985nOKs8EH2m+lKtra6hRXoImO43wx653dVREqvCWYMylgSmEnLawlbc/ER8drcVIMB07NerTa6BMNn+PPwX1m42JHukHbPsRAQafdhyeim4Os6gm1jkpe9xPqCfpTAUYUkzCNGAZpG6qSJ+9s2S2aIzWCtkUtxsdjImd+dujL+ForPa/7H7Nw6NxXTpqkOVgk7xeKEjuB65CvcsPOFE5xDnSed8kVDQx+ltmln2H4DLb2XS0/uJH0HzqKYTVpagJAQ718lhVSihJE3mQSnmfGkn2uzllnZA5V6TGCpR1xyHF1ZXXvZNssyKwwzWCGh0Xv5eZTePWxjnB1TmIB9YILfd4LSehvh+7/hdon8jwxCTPU7NTPxmUa/9FeO98wI0re1NRGQO+F/Y/zdRyJLj85wwuTasRrbqjTeSk3j2tEr9xQqbZerFKpTCAFjwb1FQg597lcmd2V0Z9l5ct1+ad7rFgzUn/msD1BI/e6XFPx8NkFVC5DK6bno4P1OjK3LV9Yul9T7oOXW/2+Nqa6DG+Az5bHPscLb+eYiF0TpB84G0rh5eh4INp6sJIV3E7PXfIRqeb3to1bFdbCpbrk/xi1cQA8fRoGgu2PF0T2Sj0dsMASV0UiGRc5EejgurLivzijsbJt2m8JhQpi0aFaHKYv5YOIQA6B355ah8rPwd1B/2Mx1VChAxBqdifqPRgT+lIHqLq8CA3EBerpjm5onzJCz8dr5amga2rhi87+2UKnAuVeEgGQpQSL7geRbx5IA1oj9lzDNrqsGy5oV5Gb8Rw174Mo82KGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1vcHVzLTUtMjAyNjA3MjN8YW50aHJvcGljIn0"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"container":null,"stop_details":{"type":"refusal","category":"reasoning_extraction","explanation":"This request was blocked as it seems to violate Anthropic's Terms of Service restrictions on reverse engineering or duplicating model outputs. To learn more, visit https://www.anthropic.com/legal/commercial-terms. API integrators: you can reduce refusals for your users by configuring a fallback model — see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"},"stop_reason":"refusal","stop_sequence":null},"usage":{"input_tokens":65,"output_tokens":208,"output_tokens_details":{"thinking_tokens":208},"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"server_tool_use":null,"service_tier":"standard","speed":"standard","cost":0.005525,"is_byok":false,"cost_details":{"upstream_inference_cost":0.005525,"upstream_inference_prompt_cost":0.000325,"upstream_inference_completions_cost":0.0052}},"context_management":null}
+
+event: message_stop
+data: {"type":"message_stop"}
+

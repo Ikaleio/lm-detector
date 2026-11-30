@@ -1,0 +1,75 @@
+event: message_start
+data: {"type":"message_start","message":{"id":"msg_011ChZHXWcMRZf8Ds8Q6PbEy","type":"message","role":"assistant","container":null,"content":[],"model":"anthropic/claude-opus-5","stop_reason":null,"stop_details":null,"stop_sequence":null,"usage":{"input_tokens":65,"output_tokens":4,"output_tokens_details":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"inference_geo":"global","server_tool_use":null,"service_tier":"standard","speed":"standard"},"provider":"Anthropic"}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'m working out"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a single"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" line of "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"313 com"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ma-separated labels,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" each from"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 1 to 355, with"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" repe"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ats allowed and no sor"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ting, so the"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" values won't come"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" out"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" in order"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Still"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" generating the number list..."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1vcHVzLTUtMjAyNjA3MjN8YW50aHJvcGljIn0"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"container":null,"stop_details":{"type":"refusal","category":"cyber","explanation":"This request triggered restrictions on violative cyber content and was blocked under Anthropic's Usage Policy. To learn more, see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback. API integrators: you can reduce refusals for your users by configuring a fallback model — see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"},"stop_reason":"refusal","stop_sequence":null},"usage":{"input_tokens":65,"output_tokens":602,"output_tokens_details":{"thinking_tokens":602},"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"server_tool_use":null,"service_tier":"standard","speed":"standard","cost":0.015375,"is_byok":false,"cost_details":{"upstream_inference_cost":0.015375,"upstream_inference_prompt_cost":0.000325,"upstream_inference_completions_cost":0.01505}},"context_management":null}
+
+event: message_stop
+data: {"type":"message_stop"}
+

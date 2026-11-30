@@ -52,6 +52,17 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 ## Change log
 
 <Accordions type="multiple">
+  <Accordion title="2026-11-30 Expand the Claude 5 reference sets" id="2026-11-30-claude-5">
+    Opus 5 adds 33 answers and Sonnet 5 adds 36 answers to their existing references. The bank contains 78 identities and 2,953 answers, including 94 Opus 5 references and 72 Sonnet 5 references.
+
+    Both collections used streaming Messages with default reasoning through OpenRouter, pinned to Anthropic with provider fallback disabled. For Opus 5, 31 answers use a label-column preview prompt with the original requested counts and are combined with two previously collected answers. Prompt revisions clarify the label count, reorder the specification fields, and remove the original system prompts for some challenges. Original attempts and revisions are archived under `data/collections/claude-opus-5-openrouter-anthropic-label-preview-20261130/`.
+
+    Of these Opus 5 answers, 32 completed naturally. One had already produced all 332 requested integers when it was marked as a refusal during the following specification commentary. Its adoption record preserves the original text and `refusal` marker. Three challenges requesting 301, 330, and 324 labels still lack usable answers. All 36 Sonnet 5 references completed naturally. Their evidence is under `data/collections/claude-sonnet-5-openrouter-anthropic-20261130/`.
+
+    With both reference sets added, all four attachments in [issue #48](https://github.com/Ikaleio/lm-detector/issues/48) rank their declared models first. Both models also pass their two independent Messages groups of three answers each. Both Sonnet 5 Chat Completions control groups pass, as do all four Opus 4.7 / 4.8 controls from issue #39.
+
+    Every first-ranked model is identical across the same 156 previously complete holdout groups. Top-1 remains 140/156 and top-3 remains 153/156. With the new fixed answers for both models, evaluation covers 156 of 158 groups and 468 of 474 answers, with top-1 improving from 137/156 to 140/156.
+  </Accordion>
   <Accordion title="2026-11-29 Add Qwen4-Max" id="2026-11-29-qwen4-max">
     Qwen4-Max joins the Qwen family as `qwen4-max` with 36 naturally completed fixed-challenge reference answers. The reference bank contains 78 fingerprint identities and 2,884 answers.
 

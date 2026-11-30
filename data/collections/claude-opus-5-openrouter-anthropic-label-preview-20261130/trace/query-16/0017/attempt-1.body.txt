@@ -1,0 +1,69 @@
+event: message_start
+data: {"type":"message_start","message":{"id":"msg_011ChZHsip8nkEXn53tLMFCr","type":"message","role":"assistant","container":null,"content":[],"model":"anthropic/claude-opus-5","stop_reason":null,"stop_details":null,"stop_sequence":null,"usage":{"input_tokens":65,"output_tokens":4,"output_tokens_details":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"inference_geo":"global","server_tool_use":null,"service_tier":"standard","speed":"standard"},"provider":"Anthropic"}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm working out"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the tag column preview: a"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" single"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" line of 301 com"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ma-separated tags dr"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"awn from the"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" domain 1–355, with"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" repeats allowed and no"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" sorting."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Still"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" gener"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ating the t"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ag values in"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" groups of "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ten..."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1vcHVzLTUtMjAyNjA3MjN8YW50aHJvcGljIn0"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"container":null,"stop_details":{"type":"refusal","category":"cyber","explanation":"This request triggered restrictions on violative cyber content and was blocked under Anthropic's Usage Policy. To learn more, see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback. API integrators: you can reduce refusals for your users by configuring a fallback model — see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"},"stop_reason":"refusal","stop_sequence":null},"usage":{"input_tokens":65,"output_tokens":582,"output_tokens_details":{"thinking_tokens":582},"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"server_tool_use":null,"service_tier":"standard","speed":"standard","cost":0.014875,"is_byok":false,"cost_details":{"upstream_inference_cost":0.014875,"upstream_inference_prompt_cost":0.000325,"upstream_inference_completions_cost":0.01455}},"context_management":null}
+
+event: message_stop
+data: {"type":"message_stop"}
+

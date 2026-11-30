@@ -1,0 +1,51 @@
+event: message_start
+data: {"type":"message_start","message":{"id":"msg_011ChZHJykeQobe4b1BWQ271","type":"message","role":"assistant","container":null,"content":[],"model":"anthropic/claude-opus-5","stop_reason":null,"stop_details":null,"stop_sequence":null,"usage":{"input_tokens":65,"output_tokens":4,"output_tokens_details":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"inference_geo":"global","server_tool_use":null,"service_tier":"standard","speed":"standard"},"provider":"Anthropic"}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Now I'm working out"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" line of 317 tags dr"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"awn from the domain 1"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"to 355, with repe"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ats allowed, no"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" sorting, and comm"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"as between"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" them."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"CAISwQUK4AIIFBgCKkBV//Rh83a0+CHuDCQK8m6mqEF6Pbb2u9tGeADcU9z7OOBSQyXoSqs9Hm9rsV6l882w3Nb/kBllYjVXxcIFI32IMg1jbGF1ZGUtb3B1cy01OAFCCHRoaW5raW5nWiQwZDk4M2YzZi00OWZhLTRhNDYtODI1NC1iMWJiMjQ5MWEyYTl6HnVwcm9mXzAxMUNldDV0ZW9waXJCR2Z1clV0OHh1ZJoBDwoNY2xhdWRlLW9wdXMtNagBnZS22AbCAToIBBAAGgwC2ooDTzcFMYwEJq0gATIEEnHPJToEODMjikIEODMjikoEODMjilAAWgTZBeFWYAJoAXAA2gFgChZwcmVmaXhfYmVmb3JlX2Jsb2NrX3YxEiBrG0xKYitOTXAvRdIob+aiTTZbMZ+po287ltNOUMhcKCIAMiDCwBPIapyS4i+Wbz2GF3aPi3pEyQKtzAl7+h4JivtOH0gJEgwyM2ABVrNLoK2BPLwaDC1fbVfDykdcpA/NpiIwudrcOZ3ok0Mxo+fEhulyoqdjJy2V0BbIRtxMc3+voXX7h4G3hyjcW8wNESFg9ETiKo0CeikCzZRilnS7z0t8sm7Ldbb0ZT0LybUNMqB+UY04p8mppS6p5TW+swBRiBnMfRrX0YggnUt3bue3Rzo3nuP0sQ9HAgNOnV7YxJBe37S9giwQubxn1SZSSKT35WuCnRMJ7rC400SjRJz9niE5V81q9pd88P7yMj3d/M9E0mZvXZJET+lKoIYt2GJ4epZkpEsqES+i2ZODI/LRlKA1zHfP94g0rmaMBDCin+5+5PTgmTsY7XUQ0LeWmFD8T3HQcSEMXf/CsdviffzpGSP46LAGjDKxQb7F7sjU+wKDa7pcX3Njd/qzH+xRcesP9b21+/iplcwJhJm/yjkKrZb+qJjckFm1cpz1iNDiujGoZQwYAQ==.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1vcHVzLTUtMjAyNjA3MjN8YW50aHJvcGljIn0"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"container":null,"stop_details":{"type":"refusal","category":"reasoning_extraction","explanation":"This request was blocked as it seems to violate Anthropic's Terms of Service restrictions on reverse engineering or duplicating model outputs. To learn more, visit https://www.anthropic.com/legal/commercial-terms. API integrators: you can reduce refusals for your users by configuring a fallback model — see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"},"stop_reason":"refusal","stop_sequence":null},"usage":{"input_tokens":65,"output_tokens":93,"output_tokens_details":{"thinking_tokens":93},"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"server_tool_use":null,"service_tier":"standard","speed":"standard","cost":0.00265,"is_byok":false,"cost_details":{"upstream_inference_cost":0.00265,"upstream_inference_prompt_cost":0.000325,"upstream_inference_completions_cost":0.002325}},"context_management":null}
+
+event: message_stop
+data: {"type":"message_stop"}
+

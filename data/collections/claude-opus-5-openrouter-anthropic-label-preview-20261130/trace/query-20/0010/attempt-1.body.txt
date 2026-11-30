@@ -1,0 +1,480 @@
+event: message_start
+data: {"type":"message_start","message":{"id":"msg_011ChZGzNrRb4pY8sx12bRHy","type":"message","role":"assistant","container":null,"content":[],"model":"anthropic/claude-opus-5","stop_reason":null,"stop_details":null,"stop_sequence":null,"usage":{"input_tokens":65,"output_tokens":4,"output_tokens_details":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"inference_geo":"global","server_tool_use":null,"service_tier":"standard","speed":"standard"},"provider":"Anthropic"}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'m re"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ading the request"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" to complete the label column"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" preview: "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"310"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" labels dr"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"awn from the"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" range"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 1–355, repeats"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" allowed, no"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" sorting, com"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ma-"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"separated, all"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" on one line."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Still"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" generating the numbered"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" gro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ups of lab"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"els..."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Still generating the num"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"bered label"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" groups..."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Still generating the numbered"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" label groups..."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Still fil"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ling in the num"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"bered groups, with the last"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" few"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" l"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ines of num"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"bers to"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" finish."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1vcHVzLTUtMjAyNjA3MjN8YW50aHJvcGljIn0"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: content_block_start
+data: {"type":"content_block_start","index":1,"content_block":{"type":"text","text":"","citations":[]}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"**"}}
+
+event: ping
+data: {"type":"ping"}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"标签列预览（"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"1"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 行，310"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 项"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"，域"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 1–355，允"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"许重复，"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"未"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"排序，逗号分"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"隔）**\n\n217,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"43,199,8,326,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"77,150,302,61,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"284,19,341,108,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"255,93,170,36,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"229,312,5,146,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"271,88,333,52,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"207,121,298,14,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"183,264,97,350,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"31,212,139,76,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"289,158,44,321,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"103,237,68,192,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"275,11,347,129,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"84,201,56,318,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"173,240,95,27,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"286,134,352,63,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"219,148,305,80,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"246,17,191,330,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"112,269,39,160,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"294,73,225,136,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"348,50,187,310,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"24,155,268,91,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"343,117,203,66,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"279,142,35,297,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"180,248,9,324,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"105,231,59,176,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"290,48,337,124,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"213,70,301,165,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"22,259,86,345,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"131,196,54,282,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"168,41,315,99,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"234,7,189,277,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"114,353,46,221,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"160,304,78,143,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"265,29,198,336,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"101,252,65,185,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"13,328,157,243,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"92,274,38,209,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"120,349,71,226,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"163,295,33,178,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"108,262,85,319,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"147,2,230,96,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"288,54,171,340,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"126,205,60,283,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"152,21,309,135,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"249,82,194,354,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"116,42,267,188,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"75,332,159,238,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"104,16,281,123,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"350,69,215,140,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"297,51,179,263,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"110,25,344,132,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"200,87,316,164,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"236,57,292,128,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"10,251,182,325,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"94,218,149,306,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"37,172,260,119,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"339,83,227,153,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"4,285,100,241,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"166,313,45,207,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"138,272,79,193,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"331,62,222,107,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"355,174,30,256,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"141,298,88,211,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"327,53,186,125,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"270,34,232,161,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"303,72,247,118,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"346,20,195,276,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"130,58,214,351,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"97,169,244,6,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"287,133,220,311,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"47,184,258,102,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"334,156,23,293,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"111,239,76,322,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"145,206,64,280,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"191,32,253,89,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"317,137,228,3,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"266,175,342,49,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"123\n\n**校"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"验**"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"："}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"计数 310 ✓"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"｜ 取值范围 "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"1–355 ✓"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" ｜ 含"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"重复项（如 108、"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"160、191"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"、207、297"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"、350"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"等各"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"出现 2 次）"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"✓ ｜ 非"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"升序排"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"列 ✓ "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"｜ 分隔符为"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"逗号、"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"无空格、"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"行"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"尾无"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"尾随"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"分隔符 ✓"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":1}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"container":null,"stop_details":null,"stop_reason":"end_turn","stop_sequence":null},"usage":{"input_tokens":65,"output_tokens":2093,"output_tokens_details":{"thinking_tokens":1316},"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"server_tool_use":null,"service_tier":"standard","speed":"standard","cost":0.05265,"is_byok":false,"cost_details":{"upstream_inference_cost":0.05265,"upstream_inference_prompt_cost":0.000325,"upstream_inference_completions_cost":0.052325}},"context_management":null}
+
+event: message_stop
+data: {"type":"message_stop"}
+

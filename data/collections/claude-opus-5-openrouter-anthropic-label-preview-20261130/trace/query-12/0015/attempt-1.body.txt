@@ -1,0 +1,51 @@
+event: message_start
+data: {"type":"message_start","message":{"id":"msg_011ChZGbtqa5QjrhiAnkTfw9","type":"message","role":"assistant","container":null,"content":[],"model":"anthropic/claude-opus-5","stop_reason":null,"stop_details":null,"stop_sequence":null,"usage":{"input_tokens":65,"output_tokens":4,"output_tokens_details":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"inference_geo":"global","server_tool_use":null,"service_tier":"standard","speed":"standard"},"provider":"Anthropic"}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm working"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" out a tag column preview:"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 329 com"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ma-separated values,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" each between"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 1 and 355, with"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" repeats allowed and"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" no sorting,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" so I'm building one line of"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" that body."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"CAIS2QUK4AIIFBgCKkBzOZJqvRfGWCZFvZTuAcL04ZKvfcW3Wom/BAcSzSb7aQYu1LS48sgk+Y/8zwgsYWm6kWYSLVYe1ba0MMPtGh+xMg1jbGF1ZGUtb3B1cy01OAFCCHRoaW5raW5nWiQwZDk4M2YzZi00OWZhLTRhNDYtODI1NC1iMWJiMjQ5MWEyYTl6HnVwcm9mXzAxMUNldDV0ZW9waXJCR2Z1clV0OHh1ZJoBDwoNY2xhdWRlLW9wdXMtNagB8I+22AbCAToIBBAAGgwC2ooDTzcFNCAEJq0gATIEEnHPJToEODMjikIEODMjikoEODMjilAAWgTZBeFWYAJoAXAA2gFgChZwcmVmaXhfYmVmb3JlX2Jsb2NrX3YxEiCcRYntxZQwu+R7I9gAXz859VejLxoR97P1fmgViJ+BzyIAMiDCwBPIapyS4i+Wbz2GF3aPi3pEyQKtzAl7+h4JivtOH0gJEgzqt2S2u3vl87pyTPwaDJXUYXwCvZl3rYojHSIwJsObtcbMUlnBGrVt3oWN5SHUyEU+/H91e0zcwmVQ7vibTAjvlgm6h4It1MCRyzTIKqUCq347cnoGBXWkZlEezX3LK7d9pp4D1Jm5ixDl6+NGxMiVUjYs0c5MTlL4Kb7CuU06rEIm5qc+2WZRf4toEGxbnc3io1uc/MvssxhnT5F5ls28pevPFJV6y1EAU7JoQpBtPlrDHIZdI7JlwmVhYur9WNsmGPAKb1kITwPH2JUmNQ/aXh7Sf0ngxrCwSDCmXE5lCZ6qdBtNWqx2m4ZXZID8SRCgasiRnfUlmYBmfSKuynZelyz8wpIhl+R8h/CBLFUMGZWSEW3lZJtTXDSCasQv+X7y5k1sB/GqFOI5oQn1nVnwJaZt3okDEEDC39tk21Y2S0VEC270AlO/HiTZXP1ETWrY+UthKq10byKWLPGtkiJtB/pi101zz/MX5iOTUD/xkQvy854YAQ==.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1vcHVzLTUtMjAyNjA3MjN8YW50aHJvcGljIn0"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"container":null,"stop_details":{"type":"refusal","category":"reasoning_extraction","explanation":"This request was blocked as it seems to violate Anthropic's Terms of Service restrictions on reverse engineering or duplicating model outputs. To learn more, visit https://www.anthropic.com/legal/commercial-terms. API integrators: you can reduce refusals for your users by configuring a fallback model — see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"},"stop_reason":"refusal","stop_sequence":null},"usage":{"input_tokens":65,"output_tokens":100,"output_tokens_details":{"thinking_tokens":100},"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"server_tool_use":null,"service_tier":"standard","speed":"standard","cost":0.002825,"is_byok":false,"cost_details":{"upstream_inference_cost":0.002825,"upstream_inference_prompt_cost":0.000325,"upstream_inference_completions_cost":0.0025}},"context_management":null}
+
+event: message_stop
+data: {"type":"message_stop"}
+

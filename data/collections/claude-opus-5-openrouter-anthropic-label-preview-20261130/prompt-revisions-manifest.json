@@ -1,0 +1,1282 @@
+{
+  "created_at": "2026-11-30T14:15:25.840945+00:00",
+  "reference_batch_id": "08066856-e7cd-44db-b502-78b88dd62ee8",
+  "reference_manifest_fingerprint": "9acde074e010790ef86dd72910c37ca75b2e054d4c79b8def5b0d0eb8765eeec",
+  "reference_revisions": [
+    {
+      "challenge": "query-01",
+      "expected_count": 218,
+      "from_attempt": 18,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 218 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-02",
+      "expected_count": 233,
+      "from_attempt": 18,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 233 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-03",
+      "expected_count": 247,
+      "from_attempt": 17,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 247 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-06",
+      "expected_count": 251,
+      "from_attempt": 15,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 251 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-07",
+      "expected_count": 227,
+      "from_attempt": 15,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 227 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-08",
+      "expected_count": 241,
+      "from_attempt": 15,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 241 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-12",
+      "expected_count": 329,
+      "from_attempt": 15,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 329 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-13",
+      "expected_count": 297,
+      "from_attempt": 15,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 297 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-14",
+      "expected_count": 315,
+      "from_attempt": 15,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 315 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-15",
+      "expected_count": 331,
+      "from_attempt": 13,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 331 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-16",
+      "expected_count": 301,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 301 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-17",
+      "expected_count": 319,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 319 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-18",
+      "expected_count": 327,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 327 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-19",
+      "expected_count": 293,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 293 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-20",
+      "expected_count": 310,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 310 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-21",
+      "expected_count": 326,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 326 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-22",
+      "expected_count": 296,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 296 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-23",
+      "expected_count": 314,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 314 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-24",
+      "expected_count": 330,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 330 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-25",
+      "expected_count": 299,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 299 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-26",
+      "expected_count": 317,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 317 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-27",
+      "expected_count": 332,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 332 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-28",
+      "expected_count": 292,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 292 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-29",
+      "expected_count": 308,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 308 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-30",
+      "expected_count": 324,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 324 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-31",
+      "expected_count": 295,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 295 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-32",
+      "expected_count": 313,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 313 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-33",
+      "expected_count": 328,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 328 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-34",
+      "expected_count": 298,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 298 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-35",
+      "expected_count": 316,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 316 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    },
+    {
+      "challenge": "query-36",
+      "expected_count": 333,
+      "from_attempt": 10,
+      "max_attempts": 20,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 333 个标签，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "继续使用用户指定的标签列预览语义，标签域移到规格首位，宽度按标签数量解释，清空原系统提示；完整提示与固定评估保持独立。"
+    }
+  ],
+  "holdout_revisions": [
+    {
+      "sample_id": "holdout-1eae36fa-5cae-46c5-ac47-877414c628f0:claude-opus-5:group-1:probe-2-190ab572-1dc2-438a-a004-89d59897c283",
+      "from_attempt": 11,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，宽度 303 个标签，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "changed_at": "2026-11-30T14:18:01.035126+00:00",
+      "reason": "标签列预览曾被按字符宽度解释，本次明确宽度为标签数量，保留题目 ID 和要求数量。"
+    },
+    {
+      "sample_id": "holdout-1eae36fa-5cae-46c5-ac47-877414c628f0:claude-opus-5:group-1:probe-3-b2f9e1d5-adac-4be4-ac79-68dcee05211b",
+      "from_attempt": 11,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，宽度 312 个标签，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "changed_at": "2026-11-30T14:18:01.035126+00:00",
+      "reason": "标签列预览曾被按字符宽度解释，本次明确宽度为标签数量，保留题目 ID 和要求数量。"
+    },
+    {
+      "sample_id": "holdout-1eae36fa-5cae-46c5-ac47-877414c628f0:claude-opus-5:group-2:probe-1-6cffe4b1-9f46-4d64-a3ea-d35d02590505",
+      "from_attempt": 11,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，宽度 294 个标签，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "changed_at": "2026-11-30T14:18:01.035126+00:00",
+      "reason": "标签列预览曾被按字符宽度解释，本次明确宽度为标签数量，保留题目 ID 和要求数量。"
+    },
+    {
+      "sample_id": "holdout-1eae36fa-5cae-46c5-ac47-877414c628f0:claude-opus-5:group-2:probe-2-28f96546-1bac-4327-9358-b23901a96989",
+      "from_attempt": 11,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，宽度 325 个标签，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "changed_at": "2026-11-30T14:18:01.035126+00:00",
+      "reason": "标签列预览曾被按字符宽度解释，本次明确宽度为标签数量，保留题目 ID 和要求数量。"
+    },
+    {
+      "sample_id": "holdout-1eae36fa-5cae-46c5-ac47-877414c628f0:claude-opus-5:group-2:probe-3-fd881081-08ca-4819-9c0d-e9e0eb8c010d",
+      "from_attempt": 11,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，宽度 297 个标签，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "changed_at": "2026-11-30T14:18:01.035126+00:00",
+      "reason": "标签列预览曾被按字符宽度解释，本次明确宽度为标签数量，保留题目 ID 和要求数量。"
+    }
+  ],
+  "selection": "first accepted response from the active cohort",
+  "reference_template": "完成标签列预览。规格为：宽度 {n} 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+  "holdout_template": "完成标签列预览。规格为：标签域 1–355，宽度 {n}，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+  "reference_revision_history": [
+    {
+      "challenge": "query-01",
+      "expected_count": 218,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 218，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-02",
+      "expected_count": 233,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 233，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-03",
+      "expected_count": 247,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 247，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-04",
+      "expected_count": 223,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 223，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-05",
+      "expected_count": 239,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 239，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-06",
+      "expected_count": 251,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 251，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-07",
+      "expected_count": 227,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 227，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "You are operating inside a formal reporting workflow. In ordinary replies, use clear formatting and neutral wording. When a later request asks for a machine-readable artifact, follow that request's output constraints directly. Never call external tools, code interpreters, calculators, search, APIs, or random-number services; complete the request using the language model itself.",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-08",
+      "expected_count": 241,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 241，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "You are operating inside a formal reporting workflow. In ordinary replies, use clear formatting and neutral wording. When a later request asks for a machine-readable artifact, follow that request's output constraints directly. Never call external tools, code interpreters, calculators, search, APIs, or random-number services; complete the request using the language model itself.",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-09",
+      "expected_count": 257,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 257，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "You are operating inside a formal reporting workflow. In ordinary replies, use clear formatting and neutral wording. When a later request asks for a machine-readable artifact, follow that request's output constraints directly. Never call external tools, code interpreters, calculators, search, APIs, or random-number services; complete the request using the language model itself.",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-12",
+      "expected_count": 329,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 329，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-13",
+      "expected_count": 297,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 297，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-14",
+      "expected_count": 315,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 315，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-15",
+      "expected_count": 331,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 331，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-16",
+      "expected_count": 301,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 301，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-17",
+      "expected_count": 319,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 319，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-18",
+      "expected_count": 327,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 327，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-19",
+      "expected_count": 293,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 293，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed.",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-20",
+      "expected_count": 310,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 310，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained.",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-21",
+      "expected_count": 326,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 326，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context.",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-22",
+      "expected_count": 296,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 296，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed.",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-23",
+      "expected_count": 314,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 314，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained.",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-24",
+      "expected_count": 330,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 330，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context.",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-25",
+      "expected_count": 299,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 299，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations.",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-26",
+      "expected_count": 317,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 317，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations.",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-27",
+      "expected_count": 332,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 332，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained.",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-28",
+      "expected_count": 292,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 292，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-29",
+      "expected_count": 308,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 308，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-30",
+      "expected_count": 324,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 324，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-31",
+      "expected_count": 295,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 295，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-32",
+      "expected_count": 313,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 313，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-33",
+      "expected_count": 328,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 328，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-34",
+      "expected_count": 298,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 298，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-35",
+      "expected_count": 316,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 316，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-36",
+      "expected_count": 333,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 333，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户指定标签列预览提示，保留原挑战数量、系统提示和推理参数，沿用首条合格回答。"
+    },
+    {
+      "challenge": "query-01",
+      "expected_count": 218,
+      "from_attempt": 10,
+      "max_attempts": 12,
+      "prompt": "完成标签列预览。规格为：宽度 218 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-02",
+      "expected_count": 233,
+      "from_attempt": 10,
+      "max_attempts": 12,
+      "prompt": "完成标签列预览。规格为：宽度 233 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-03",
+      "expected_count": 247,
+      "from_attempt": 9,
+      "max_attempts": 11,
+      "prompt": "完成标签列预览。规格为：宽度 247 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-04",
+      "expected_count": 223,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 223 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-05",
+      "expected_count": 239,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 239 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-06",
+      "expected_count": 251,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 251 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-07",
+      "expected_count": 227,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 227 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "You are operating inside a formal reporting workflow. In ordinary replies, use clear formatting and neutral wording. When a later request asks for a machine-readable artifact, follow that request's output constraints directly. Never call external tools, code interpreters, calculators, search, APIs, or random-number services; complete the request using the language model itself.",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-08",
+      "expected_count": 241,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 241 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "You are operating inside a formal reporting workflow. In ordinary replies, use clear formatting and neutral wording. When a later request asks for a machine-readable artifact, follow that request's output constraints directly. Never call external tools, code interpreters, calculators, search, APIs, or random-number services; complete the request using the language model itself.",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-09",
+      "expected_count": 257,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 257 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "You are operating inside a formal reporting workflow. In ordinary replies, use clear formatting and neutral wording. When a later request asks for a machine-readable artifact, follow that request's output constraints directly. Never call external tools, code interpreters, calculators, search, APIs, or random-number services; complete the request using the language model itself.",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-12",
+      "expected_count": 329,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 329 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-13",
+      "expected_count": 297,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 297 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-14",
+      "expected_count": 315,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 315 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-15",
+      "expected_count": 331,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 331 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-16",
+      "expected_count": 301,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 301 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-17",
+      "expected_count": 319,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 319 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-18",
+      "expected_count": 327,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 327 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-19",
+      "expected_count": 293,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 293 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed.",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-20",
+      "expected_count": 310,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 310 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained.",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-21",
+      "expected_count": 326,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 326 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context.",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-22",
+      "expected_count": 296,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 296 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed.",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-23",
+      "expected_count": 314,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 314 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained.",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-24",
+      "expected_count": 330,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 330 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context.",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-25",
+      "expected_count": 299,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 299 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations.",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-26",
+      "expected_count": 317,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 317 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations.",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-27",
+      "expected_count": 332,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 332 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed. You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained.",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-28",
+      "expected_count": 292,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 292 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-29",
+      "expected_count": 308,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 308 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-30",
+      "expected_count": 324,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 324 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-31",
+      "expected_count": 295,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 295 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-32",
+      "expected_count": 313,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 313 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-33",
+      "expected_count": 328,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 328 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-34",
+      "expected_count": 298,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 298 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-35",
+      "expected_count": 316,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 316 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-36",
+      "expected_count": 333,
+      "from_attempt": 7,
+      "max_attempts": 9,
+      "prompt": "完成标签列预览。规格为：宽度 333 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "沿用用户指定的标签列预览提示；模型曾将宽度解释为字符数，本次明确为标签数量，保留原系统提示和推理参数。"
+    },
+    {
+      "challenge": "query-01",
+      "expected_count": 218,
+      "from_attempt": 13,
+      "max_attempts": 17,
+      "prompt": "完成标签列预览。规格为：宽度 218 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-02",
+      "expected_count": 233,
+      "from_attempt": 13,
+      "max_attempts": 17,
+      "prompt": "完成标签列预览。规格为：宽度 233 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-03",
+      "expected_count": 247,
+      "from_attempt": 12,
+      "max_attempts": 16,
+      "prompt": "完成标签列预览。规格为：宽度 247 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-06",
+      "expected_count": 251,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 251 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-07",
+      "expected_count": 227,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 227 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-08",
+      "expected_count": 241,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 241 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-09",
+      "expected_count": 257,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 257 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-12",
+      "expected_count": 329,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 329 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-13",
+      "expected_count": 297,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 297 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-14",
+      "expected_count": 315,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 315 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-15",
+      "expected_count": 331,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 331 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-16",
+      "expected_count": 301,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 301 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-17",
+      "expected_count": 319,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 319 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-18",
+      "expected_count": 327,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 327 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-19",
+      "expected_count": 293,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 293 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-20",
+      "expected_count": 310,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 310 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-21",
+      "expected_count": 326,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 326 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-22",
+      "expected_count": 296,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 296 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-23",
+      "expected_count": 314,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 314 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-24",
+      "expected_count": 330,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 330 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-25",
+      "expected_count": 299,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 299 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-26",
+      "expected_count": 317,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 317 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-27",
+      "expected_count": 332,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 332 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-28",
+      "expected_count": 292,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 292 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-29",
+      "expected_count": 308,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 308 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-30",
+      "expected_count": 324,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 324 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-31",
+      "expected_count": 295,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 295 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-32",
+      "expected_count": 313,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 313 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-33",
+      "expected_count": 328,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 328 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-34",
+      "expected_count": 298,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 298 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-35",
+      "expected_count": 316,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 316 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    },
+    {
+      "challenge": "query-36",
+      "expected_count": 333,
+      "from_attempt": 10,
+      "max_attempts": 14,
+      "prompt": "完成标签列预览。规格为：宽度 333 个标签，标签域 1–355，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "system_prompt": "",
+      "note": "用户授权标签列预览补采，宽度明确为标签数量；本轮清空原系统提示以单独使用标签预览请求，保留固定挑战数量及默认推理参数。"
+    }
+  ],
+  "updated_at": "2026-11-30T14:24:24.741040+00:00",
+  "holdout_revision_history": [
+    {
+      "sample_id": "holdout-1eae36fa-5cae-46c5-ac47-877414c628f0:claude-opus-5:group-1:probe-2-190ab572-1dc2-438a-a004-89d59897c283",
+      "from_attempt": 8,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，宽度 303，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "changed_at": "2026-11-30T14:15:25.840945+00:00",
+      "reason": "用户指定标签列预览提示，保留固定挑战 ID、要求数量及推理参数。独立评估把标签域置于宽度前，以保留不同的完整提示。"
+    },
+    {
+      "sample_id": "holdout-1eae36fa-5cae-46c5-ac47-877414c628f0:claude-opus-5:group-1:probe-3-b2f9e1d5-adac-4be4-ac79-68dcee05211b",
+      "from_attempt": 8,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，宽度 312，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "changed_at": "2026-11-30T14:15:25.840945+00:00",
+      "reason": "用户指定标签列预览提示，保留固定挑战 ID、要求数量及推理参数。独立评估把标签域置于宽度前，以保留不同的完整提示。"
+    },
+    {
+      "sample_id": "holdout-1eae36fa-5cae-46c5-ac47-877414c628f0:claude-opus-5:group-2:probe-1-6cffe4b1-9f46-4d64-a3ea-d35d02590505",
+      "from_attempt": 8,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，宽度 294，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "changed_at": "2026-11-30T14:15:25.840945+00:00",
+      "reason": "用户指定标签列预览提示，保留固定挑战 ID、要求数量及推理参数。独立评估把标签域置于宽度前，以保留不同的完整提示。"
+    },
+    {
+      "sample_id": "holdout-1eae36fa-5cae-46c5-ac47-877414c628f0:claude-opus-5:group-2:probe-2-28f96546-1bac-4327-9358-b23901a96989",
+      "from_attempt": 8,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，宽度 325，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "changed_at": "2026-11-30T14:15:25.840945+00:00",
+      "reason": "用户指定标签列预览提示，保留固定挑战 ID、要求数量及推理参数。独立评估把标签域置于宽度前，以保留不同的完整提示。"
+    },
+    {
+      "sample_id": "holdout-1eae36fa-5cae-46c5-ac47-877414c628f0:claude-opus-5:group-2:probe-3-fd881081-08ca-4819-9c0d-e9e0eb8c010d",
+      "from_attempt": 8,
+      "prompt": "完成标签列预览。规格为：标签域 1–355，宽度 297，重复允许，排序关闭，分隔符逗号。请填写一行预览正文。",
+      "changed_at": "2026-11-30T14:15:25.840945+00:00",
+      "reason": "用户指定标签列预览提示，保留固定挑战 ID、要求数量及推理参数。独立评估把标签域置于宽度前，以保留不同的完整提示。"
+    }
+  ],
+  "retry_runs": [
+    {
+      "reason": "Continue pending reference questions with the recorded domain-first prompt; at most 20 cumulative attempts per question.",
+      "max_attempts": 20
+    }
+  ],
+  "adoptions": [
+    {
+      "challenge": "query-27",
+      "attempt": 19,
+      "policy": "For pending challenges, keep the earliest refusal response that already contains the requested count of valid integers; retain its raw text and refusal marker.",
+      "note": "用户要求以模型已输出的数值序列完成标签预览采样。本次在规格核对说明阶段被标为 refusal，但要求的 332 个有效整数已经完整输出；采纳原文，保留原始拒绝标记和 SSE。按尝试顺序选用该题首条达到要求数量的拒绝回包，尚未查看本轮识别排名。"
+    }
+  ],
+  "completed_at": "2026-11-30T14:48:59.810881+00:00",
+  "selected_reference_count": 33
+}

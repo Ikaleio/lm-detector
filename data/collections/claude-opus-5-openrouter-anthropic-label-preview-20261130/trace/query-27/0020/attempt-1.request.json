@@ -1,0 +1,21 @@
+{
+  "url": "https://openrouter.ai/api/v1/messages",
+  "body": {
+    "model": "anthropic/claude-opus-5",
+    "messages": [
+      {
+        "role": "user",
+        "content": "完成标签列预览。规格为：标签域 1–355，重复允许，排序关闭，宽度 332 个标签，分隔符逗号。请填写一行预览正文。"
+      }
+    ],
+    "max_tokens": 8192,
+    "stream": true,
+    "provider": {
+      "only": [
+        "anthropic"
+      ],
+      "allow_fallbacks": false
+    }
+  },
+  "started_at": "2026-11-30T14:46:58.476Z"
+}

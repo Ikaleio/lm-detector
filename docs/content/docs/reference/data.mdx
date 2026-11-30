@@ -52,6 +52,17 @@ data
 ## 变更记录
 
 <Accordions type="multiple">
+  <Accordion title="2026-11-30 补充 Claude 5 系列参考样本" id="2026-11-30-claude-5">
+    在原有参考基础上，为 Opus 5 补入 33 条回答，为 Sonnet 5 补入 36 条回答。参考库包含 78 个指纹身份、2,953 条回答，其中 Opus 5 共 94 条，Sonnet 5 共 72 条。
+
+    两款型号均通过 OpenRouter 固定 Anthropic 上游采集，关闭供应商回退，使用流式 Messages 和默认推理设置。Opus 5 的 31 条新回答使用标签列预览提示，保留固定挑战要求的数量，与此前成功采到的两条回答合用。提示修订明确了标签数量，调整了字段顺序，并清空部分挑战原有的系统提示。原始尝试和修订记录保存在 `data/collections/claude-opus-5-openrouter-anthropic-label-preview-20261130/`。
+
+    Opus 5 批次中的 32 条回答自然结束。一条回答已完整输出要求的 332 个整数，随后在规格说明阶段被标记为拒绝，采纳记录保留了原文和 `refusal` 标记。宽度 301、330、324 的三道题仍缺少有效回答。Sonnet 5 的 36 条参考均自然结束，采样证据位于 `data/collections/claude-sonnet-5-openrouter-anthropic-20261130/`。
+
+    补入两款型号的参考后，[issue #48](https://github.com/Ikaleio/lm-detector/issues/48) 的四组附件均首选其声明型号。Opus 5 和 Sonnet 5 各两组三条独立 Messages 回答均识别正确，Sonnet 5 的两组 Chat Completions 对照也均正确。Issue #39 的四组 Opus 4.7 / 4.8 对照均保持正确。
+
+    相同的 156 个旧完整固定组逐组首选一致，Top-1 前后均为 140/156，Top-3 均为 153/156。采用本次两款型号的新固定回答后，全库覆盖 156/158 组、468/474 条有效回答，Top-1 从 137/156 提升至 140/156。
+  </Accordion>
   <Accordion title="2026-11-29 新增 Qwen4-Max" id="2026-11-29-qwen4-max">
     `qwen4-max` 归入 Qwen 家族，新增 36 条自然结束的固定挑战参考回答。参考库共有 78 个指纹身份、2,884 条回答。
 

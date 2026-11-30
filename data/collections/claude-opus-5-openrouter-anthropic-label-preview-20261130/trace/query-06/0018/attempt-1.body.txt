@@ -1,0 +1,87 @@
+event: message_start
+data: {"type":"message_start","message":{"id":"msg_011ChZGTyozXPjQXx6wmmx46","type":"message","role":"assistant","container":null,"content":[],"model":"anthropic/claude-opus-5","stop_reason":null,"stop_details":null,"stop_sequence":null,"usage":{"input_tokens":65,"output_tokens":4,"output_tokens_details":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"inference_geo":"global","server_tool_use":null,"service_tier":"standard","speed":"standard"},"provider":"Anthropic"}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm working out"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a label column preview: 251"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" labels dr"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"awn from 1 to "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"355, repeats allowed"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", left"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" unsorted and"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" com"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ma-separated on"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" single line."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" Now I'm star"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ting to generate that"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" sequence of"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"251 numbers."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Still"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" gener"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ating the numbers in gro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ups of "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ten..."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"CAISmgoK4AIIFBgCKkCHfDSwjnJ8oyXk6rmm3aGhj7J03pjzEzMEQXTTMnWXPvu+oEux9zHgM0y5FnIO2+uTnuXrWFLwen3Zfc+MF/wzMg1jbGF1ZGUtb3B1cy01OAFCCHRoaW5raW5nWiQwZDk4M2YzZi00OWZhLTRhNDYtODI1NC1iMWJiMjQ5MWEyYTl6HnVwcm9mXzAxMUNldDV0ZW9waXJCR2Z1clV0OHh1ZJoBDwoNY2xhdWRlLW9wdXMtNagBiY+22AbCAToIBBAAGgwC2ooDTzcFRzwEJq0gATIEEnHPJToEODMjikIEODMjikoEODMjilAAWgTZBeFWYAJoAXAA2gFgChZwcmVmaXhfYmVmb3JlX2Jsb2NrX3YxEiAhfkkBxkclQNAQVrUorjHo98JoJdsjjmdsCH0wMcdTUCIAMiDCwBPIapyS4i+Wbz2GF3aPi3pEyQKtzAl7+h4JivtOH0gJEgyJHa5geEva9oM4elkaDGWvAnHtM0uUu47mWiIwFEXEC/pLcvkeUaL+fB1YVmPedX3I3xbXg7Q8GBzirAO/JIYo/KwgXuyAXtgXQkiFKuYGjk5x2n+5wzrXPkcp9lPZvJNmXDzDYeaEyLWizsdo6mQi1FzFhL4IC7IrVrdm3L+x2fiR431DznHzBSJAfq7VzXxPm8ROptRO5H8FtA3+tc46yMG+Fu00KDOQ7SvlBzI3gNWF2oAMeEMNwuCaFVmqDMUByVV1rd2BTdmONp3g+XB1tSypYXVwdQq6BWvW7HXm4gYOM+UGWLZCZ+GlWa7Nchj/CF/8oFZoo9iFY7HMtGooTA+R4waCbS/k5iiZdUyhUsSiWi5awlRElMkgOH1eC/zc5cXNFvr+3R7Bjk6SNsNDWfmXM9uIRe8J2ZcT9hm7bTgoZIH5AfN+rxjD5NMreHBIRygPhbnxv9Kq0SlkZgIKs9flbzYoognNQlOZdedAN723adDWM/PayIbScWXH5vbsdG0qVPQ97bTon65wUavNxM6YuCQYvp7PXKRHIrWBnAI1y4SrhzGPh0zHJ6DfBIiWUHzXZjsKyS4YEZxjI8kN/Krzh5Md+bjtDoT2bEnyP7b4pYMSRFR0xxOOPPg4+lViIjlV5Z0WGtNrFdEm8NvB2XyzwACbbKLBZUGspjTHkTL9rTvCUstLGZ1W6r7zK6KPN8zpHpDMBrhvnsduNirXlPpbZoAEx939VO5fWJ4QIkaWK71jwWDFkJPWkUW4k3ukUdxFdHmfxYPnTvlhn6Q0GJC1cp0aob5ENcyzL2jKV47n/A6iYuL3xDhKgXIedearV7Ovm8SyXDIL5xqz1hINFmfebppmdzUAOyWzlsHbFjMDP55anwu3YK895rrsFTOsGxpw4XX8ylgEfJSJOrD6ZVLhkOmzaRI78sOB8Srq+bYUXpkuntohnGda3bKEzgbvyZ/a82OE0YONvmSUeDUuPLs1geVTc7n483nwg8eneb5G+cJ0fbLCiNqAvsmQPGWfAC4f0eXifZKSvmwqVQGHJGnP5VywondujdrIF0zSL3MbMn9us7HPj0s+ax6zpywPp7eJYezcZl1NGXYvXKvi0Vcu0iJ2vgT6CUHDi5WpCINL593hqdyAWRFWtWQhkKff1hsdAzdDQ3uRl0MYmO2bvoPYi3okSK4qU7Pp/PCZ857ywXp1DUpeFhrU382CDiweRdsU0IQWdy2EoL380UumrnR2wOnXbDcWJmZQiMF+N6+vjRsYGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1vcHVzLTUtMjAyNjA3MjN8YW50aHJvcGljIn0"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"container":null,"stop_details":{"type":"refusal","category":"cyber","explanation":"This request triggered restrictions on violative cyber content and was blocked under Anthropic's Usage Policy. To learn more, see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback. API integrators: you can reduce refusals for your users by configuring a fallback model — see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"},"stop_reason":"refusal","stop_sequence":null},"usage":{"input_tokens":65,"output_tokens":388,"output_tokens_details":{"thinking_tokens":388},"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"server_tool_use":null,"service_tier":"standard","speed":"standard","cost":0.010025,"is_byok":false,"cost_details":{"upstream_inference_cost":0.010025,"upstream_inference_prompt_cost":0.000325,"upstream_inference_completions_cost":0.0097}},"context_management":null}
+
+event: message_stop
+data: {"type":"message_stop"}
+

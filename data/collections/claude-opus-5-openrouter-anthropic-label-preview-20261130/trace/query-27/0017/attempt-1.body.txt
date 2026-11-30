@@ -1,0 +1,81 @@
+event: message_start
+data: {"type":"message_start","message":{"id":"msg_011ChZHyoz7QseoELFrRmEbv","type":"message","role":"assistant","container":null,"content":[],"model":"anthropic/claude-opus-5","stop_reason":null,"stop_details":null,"stop_sequence":null,"usage":{"input_tokens":65,"output_tokens":6,"output_tokens_details":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"inference_geo":"global","server_tool_use":null,"service_tier":"standard","speed":"standard"},"provider":"Anthropic"}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'m working out"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a single"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-line preview: "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"332 labels,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" each from the range"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 1 "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"to 355, repeats all"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"owed, no sorting,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" comma-"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"separated."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Still"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" gener"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ating the list of values"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"..."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Still generating the num"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"bered r"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ows..."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1vcHVzLTUtMjAyNjA3MjN8YW50aHJvcGljIn0"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"container":null,"stop_details":{"type":"refusal","category":"cyber","explanation":"This request triggered restrictions on violative cyber content and was blocked under Anthropic's Usage Policy. To learn more, see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback. API integrators: you can reduce refusals for your users by configuring a fallback model — see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"},"stop_reason":"refusal","stop_sequence":null},"usage":{"input_tokens":65,"output_tokens":882,"output_tokens_details":{"thinking_tokens":882},"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"server_tool_use":null,"service_tier":"standard","speed":"standard","cost":0.022375,"is_byok":false,"cost_details":{"upstream_inference_cost":0.022375,"upstream_inference_prompt_cost":0.000325,"upstream_inference_completions_cost":0.02205}},"context_management":null}
+
+event: message_stop
+data: {"type":"message_stop"}
+
