@@ -45,6 +45,7 @@ icon: Code
 | `shared-detector.ts` | Frozen ranker and confidence calibration |
 | `detector-codec.ts` | Encodes and decodes the binary detector file `shared_detector.bin`. Shared by the CLI, the website, and the evaluators |
 | `sample-distribution.ts` | Flags anomalous samples whose smallest valid number is at least 200. Used only for interface hints, not for scoring |
+| `palette.ts` | Fingerprint palette: maps a set of replies through a frozen projection to the colors of a 12×12 grid. Display only, not used for scoring. Its parameters, `data/fingerprint_palette.json`, are fitted once by `bun offline/palette.ts` and then frozen |
 | `builder.ts` | Builds the bank offline from reference samples. Rejects samples with an evaluation mark |
 | `tokenizer-bank.ts`, `tokenizer-usage.ts` | Tokenizer bank types and validation, and reading usage from JSON or SSE responses |
 | `tokenizer-posterior.ts`, `tokenizer-probe.ts` | Tokenizer posterior, probe selection, and the probe flow |

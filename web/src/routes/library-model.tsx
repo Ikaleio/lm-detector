@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { Link, useParams } from 'react-router'
 import { defaultRangeExtractor, useVirtualizer } from '@tanstack/react-virtual'
 import { ChevronLeft } from 'lucide-react'
@@ -6,6 +6,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import { FingerprintPalette } from '@/components/fingerprint-palette'
 import { PixelShader, PixelSpinner } from '@/components/pixel-shader'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ModelChip } from '@/components/model-chip'
@@ -29,30 +30,68 @@ export default function LibraryModelRoute() {
   const { modelId = '' } = useParams()
   const model = bank.models.find(m => m.id === modelId)
   const hideNearestModels = locale === 'zh' && ['openpangu-2.0-pro', 'openpangu-2.0-flash'].includes(modelId)
+  const textRef = useRef<HTMLDivElement>(null)
+  const slotRef = useRef<HTMLDivElement>(null)
+  const paletteSize = usePaletteSize(textRef, slotRef, model?.id)
 
   return (
     <div className="fp-page-wide fp-library-model">
-      <div className="flex min-w-0 shrink-0 flex-col gap-1">
-        <Link to="/library" className="inline-flex w-fit items-center gap-1 rounded-sm text-meta text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><ChevronLeft className="size-3.5" />{t('library.back')}</Link>
-        {model ? (
-          <>
-            <h1 className="text-h1 w-fit max-w-full [overflow-wrap:anywhere]">{model.display_name}</h1>
-            {model.display_name !== model.id && <p className="fp-mono text-meta text-muted-foreground [overflow-wrap:anywhere]">{model.id}</p>}
-            <p className="text-body text-muted-foreground [overflow-wrap:anywhere]">
-              {model.family_name} · {t('library.samplesCount', { n: model.response_count })} · {Object.keys(model.sources).join(' / ')}
-            </p>
-            {!hideNearestModels && model.nearest_models?.length ? <NearestModels neighbors={model.nearest_models} /> : null}
-          </>
-        ) : (
-          <>
-            <h1 className="text-h1">{t('library.notFound')}</h1>
-            <PixelShader effect="static" className="mt-3 h-24 w-full max-w-md rounded-xl text-muted-foreground/40" />
-          </>
+      <div className="fp-library-header">
+        <div ref={textRef} className="flex min-w-0 flex-col gap-1">
+          <div className="flex min-w-0 flex-col gap-1">
+            <Link to="/library" className="inline-flex w-fit items-center gap-1 rounded-sm text-meta text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><ChevronLeft className="size-3.5" />{t('library.back')}</Link>
+            {model ? (
+              <>
+                <h1 className="text-h1 w-fit max-w-full [overflow-wrap:anywhere]">{model.display_name}</h1>
+                {model.display_name !== model.id && <p className="fp-mono text-meta text-muted-foreground [overflow-wrap:anywhere]">{model.id}</p>}
+                <p className="text-body text-muted-foreground [overflow-wrap:anywhere]">
+                  {model.family_name} · {t('library.samplesCount', { n: model.response_count })} · {Object.keys(model.sources).join(' / ')}
+                </p>
+              </>
+            ) : <h1 className="text-h1">{t('library.notFound')}</h1>}
+          </div>
+          {model && !hideNearestModels && model.nearest_models?.length ? <NearestModels neighbors={model.nearest_models} /> : null}
+          {!model && <PixelShader effect="static" className="mt-3 h-24 w-full max-w-md rounded-xl text-muted-foreground/40" />}
+        </div>
+        {model?.palette && (
+          <div ref={slotRef} className="fp-library-palette">
+            <FingerprintPalette cells={model.palette} label={t('library.palette', { name: model.display_name })}
+              title={t('library.paletteHint')} className="bg-background" style={{ width: paletteSize, height: paletteSize }} />
+          </div>
         )}
       </div>
       {model && <ModelSamples key={model.id} modelId={model.id} />}
     </div>
   )
+}
+
+/**
+ * The palette's side: from the header's top to the bottom of the lowest line block that fits the slot's width.
+ * From 1024px the blocks span the whole header text; below that only the title block, so the palette stays beside
+ * the name. The slot's width is fixed in CSS, so the measured size never reflows the text.
+ */
+function usePaletteSize(text: RefObject<HTMLDivElement | null>, slot: RefObject<HTMLDivElement | null>, modelId: string | undefined) {
+  const [size, setSize] = useState(0)
+  useLayoutEffect(() => {
+    const header = text.current, box = slot.current
+    if (!header || !box) return
+    const measure = () => {
+      const top = header.getBoundingClientRect().top
+      const lines = matchMedia('(min-width: 1024px)').matches ? header.querySelectorAll(':scope > * > *') : header.firstElementChild!.children
+      let side = 0
+      for (const line of lines) {
+        const bottom = line.getBoundingClientRect().bottom - top
+        if (bottom <= box.clientWidth) side = bottom
+      }
+      setSize(side)
+    }
+    // The slot's width changes only at breakpoints, which also resize the text.
+    const observer = new ResizeObserver(measure)
+    observer.observe(header)
+    measure()
+    return () => observer.disconnect()
+  }, [text, slot, modelId])
+  return size
 }
 
 function NearestModels({ neighbors }: { neighbors: NonNullable<BankModel['nearest_models']> }) {

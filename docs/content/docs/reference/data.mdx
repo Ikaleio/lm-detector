@@ -13,6 +13,7 @@ data
 ├── shared_detector.bin
 ├── enrollment-suite.json
 ├── tokenizer_bank.json
+├── fingerprint_palette.json
 └── collections
 ```
 
@@ -23,6 +24,7 @@ data
 | `shared_detector.bin` | 冻结的排名器和校准参数，用 SHA-256 绑定参考数据。格式为 JSON 头加 float32 数值，由 `fpd retrain` 写入，通过 `shared/detector-codec.ts` 读取 |
 | `enrollment-suite.json` | 36 道固定采样挑战；它是采样输入，不是参考回答 |
 | `tokenizer_bank.json` | 分词器库：分词器探测用的测试文本、每一类分词器的计数和型号映射 |
+| `fingerprint_palette.json` | 指纹色图的冻结参数：位置特征的标准化、24 个判别坐标的投影与缩放，以及颜色和明暗场。由 `bun offline/palette.ts` 从参考数据拟合一次，记录拟合时的参考哈希和模型列表；只用于网站展示，不参与评分 |
 | `collections/` | 采样请求、尝试和来源核验记录 |
 
 `collections/` 不参与评分，也不复制到网站的公开数据。历史发布的参考行可以从 Git 历史找回。同名闭源模型出现可复现的指纹变化时，正式库采用最近验证的参考批次，旧参考和同期独立评估保存在本地研究归档，用于历史回放。批次与样本的字段见[采样与续采](../cli/sampling.mdx#batch-format)。
@@ -32,6 +34,7 @@ data
 - `fpd sample`、`fpd enroll DIR` 和 `fpd retrain --data-dir DIR` 都可以在仓库外运行。入库校验完整批次和原始证据，按模型、渠道、条件、题目与文本去重并重建派生库；重训从目标参考库离线拟合排名器与置信度校准，嵌套校准未通过时不替换 `shared_detector.bin`，训练证据保存在 `.training/`。
 - CLI 随包数据只读；维护目标必须显式指定，或在交互入库时识别本仓库后确认。
 - 固定评估集不能加入参考库、模型中心或校准。
+- 入库和重训不改动 `fingerprint_palette.json`：新模型沿用冻结投影计算色图，已有模型的颜色只在自己的参考回答变化时改变。重新拟合需要 `bun offline/palette.ts --refit`，会改变所有模型的颜色。
 - 网站构建把脱敏数据写入 `web/public/data/`。该目录是生成产物，不能作为另一份正式库维护。
 
 ## 分词器库
@@ -52,6 +55,9 @@ data
 ## 变更记录
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-01 新增指纹色图参数" id="2026-12-01-fingerprint-palette">
+    新增 `fingerprint_palette.json`，网站用它把一组回答画成 12×12 的指纹色图。参数从当前 77 个指纹身份的参考回答拟合一次：位置特征经收缩的 Fisher 判别得到 24 个坐标，其中 18 个决定 6 种颜色，其余 6 个决定明暗图案。文件冻结，入库和重训不改动。色图只用于展示，不参与评分，检测结果不变。
+  </Accordion>
   <Accordion title="2026-12-01 暂时移出 SWE-2.1" id="2026-12-01-remove-swe-2-1">
     按维护者要求，暂时从正式库删除 `swe-2.1` 的 1 个参考批次（36 条回答，渠道 `devin-cli-subscription`）。参考库变为 77 个指纹身份、2,917 条回答。该批次原样保存在 `data/collections/swe-2.1-devin-cli-max-20261125/SWE-2.1-reference-batch.jsonl`，与删除前的参考行逐字节相同，恢复时重新入库即可。
 

@@ -13,6 +13,7 @@ data
 ├── shared_detector.bin
 ├── enrollment-suite.json
 ├── tokenizer_bank.json
+├── fingerprint_palette.json
 └── collections
 ```
 
@@ -23,6 +24,7 @@ data
 | `shared_detector.bin` | Frozen ranker and calibration parameters, bound to the reference data by SHA-256. A JSON header plus float32 values, written by `fpd retrain` and read through `shared/detector-codec.ts` |
 | `enrollment-suite.json` | The 36 fixed sampling challenges. This file is sampling input, not reference answers |
 | `tokenizer_bank.json` | Tokenizer bank: probe texts, per-class counts, and model mappings for the tokenizer probe |
+| `fingerprint_palette.json` | Frozen parameters of the fingerprint palette: the standardization of the positional features, the projection and scaling of 24 discriminant coordinates, and the color and tone fields. Fitted once from the reference data by `bun offline/palette.ts`, which records the reference hash and model list it used. Display only on the website; not used for scoring |
 | `collections/` | Sampling requests, attempts, and provenance checks |
 
 `collections/` is not used for scoring and is not copied into the public data of the website. Earlier releases remain available in Git history. When a closed model shows a reproducible fingerprint change under the same name, the active bank uses the latest verified reference batch. The local research archive keeps the earlier references and their independent evaluation answers for historical replay. For the fields of batches and samples, see [Sampling and resuming](../cli/sampling.mdx#batch-format).
@@ -32,6 +34,7 @@ data
 - `fpd sample`, `fpd enroll DIR`, and `fpd retrain --data-dir DIR` can all run outside the repository. Enrollment validates complete batches and raw evidence, deduplicates by model, channel, condition, challenge, and text, and rebuilds the derived bank. Retraining fits the ranker and the confidence calibration offline from the target reference bank. If nested calibration fails, `shared_detector.bin` is not replaced. Training evidence is saved in `.training/`.
 - The data bundled with the CLI is read-only. The maintenance destination must be specified explicitly, or confirmed after the CLI detects this repository during interactive enrollment.
 - The fixed evaluation set must not be added to the reference bank, the model centroids, or the calibration.
+- Enrollment and retraining leave `fingerprint_palette.json` unchanged. New models get their palettes from the frozen projection, and an existing model's colors change only when its own reference answers change. Refitting requires `bun offline/palette.ts --refit` and changes the colors of every model.
 - The website build writes redacted data to `web/public/data/`. That directory is a build output and must not be maintained as a second official bank.
 
 ## Tokenizer bank
@@ -52,6 +55,9 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 ## Change log
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-01 Add the fingerprint palette parameters" id="2026-12-01-fingerprint-palette">
+    `fingerprint_palette.json` is new. The website uses it to draw a set of replies as a 12×12 fingerprint palette. The parameters were fitted once from the reference answers of the current 77 fingerprint identities: a shrunk Fisher discriminant over the positional features gives 24 coordinates, 18 of which set six colors while the other six set the light and dark pattern. The file is frozen; enrollment and retraining leave it unchanged. The palette is for display only and is not used for scoring, so detection results do not change.
+  </Accordion>
   <Accordion title="2026-12-01 Temporarily remove SWE-2.1" id="2026-12-01-remove-swe-2-1">
     At the maintainer's request, the one reference batch of `swe-2.1` (36 answers, channel `devin-cli-subscription`) was temporarily removed from the active bank. The bank now contains 77 fingerprint identities and 2,917 answers. The batch is kept unchanged in `data/collections/swe-2.1-devin-cli-max-20261125/SWE-2.1-reference-batch.jsonl`, byte for byte identical to the removed reference row; enrolling it again restores the model.
 

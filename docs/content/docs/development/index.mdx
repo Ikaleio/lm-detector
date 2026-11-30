@@ -45,6 +45,7 @@ icon: Code
 | `shared-detector.ts` | 冻结的排名器和置信度校准 |
 | `detector-codec.ts` | 编码和解码二进制检测器文件 `shared_detector.bin`；CLI、网站和评估器共用 |
 | `sample-distribution.ts` | 标记最小有效数字不低于 200 的异常样本；只用于界面提示，不参与评分 |
+| `palette.ts` | 指纹色图：把一组回答经冻结投影映射成 12×12 格的颜色；只用于展示，不参与评分。参数 `data/fingerprint_palette.json` 由 `bun offline/palette.ts` 拟合一次后冻结 |
 | `builder.ts` | 从参考样本离线建库；拒绝带评估标记的样本 |
 | `tokenizer-bank.ts`、`tokenizer-usage.ts` | 分词器库的类型与校验，以及从 JSON 或 SSE 响应读取用量 |
 | `tokenizer-posterior.ts`、`tokenizer-probe.ts` | 分词器的后验概率、测试文本选择与探测流程 |

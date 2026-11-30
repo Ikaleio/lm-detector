@@ -3,6 +3,7 @@ import { motion, useMotionValueEvent, useSpring } from 'framer-motion'
 import { Info, TriangleAlert } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
+import { FingerprintPalette } from '@/components/fingerprint-palette'
 import { PixelShader } from '@/components/pixel-shader'
 import { SponsorLink } from '@/components/sponsor-link'
 import type { Mode } from '@/components/sample-card'
@@ -37,7 +38,7 @@ export function ConfidenceBar({ value }: { value: number | null }) {
   )
 }
 
-export function ResultPanel({ result, anomalous, mode, onReplacePrompts }: { result: Analysis; anomalous: number[]; mode: Mode; onReplacePrompts: () => void }) {
+export function ResultPanel({ result, palette, anomalous, mode, onReplacePrompts }: { result: Analysis; palette: string[] | null; anomalous: number[]; mode: Mode; onReplacePrompts: () => void }) {
   const { t, percent } = useI18n()
   const [all, setAll] = useState(false)
   const { reduced } = useMotionPreset()
@@ -71,6 +72,7 @@ export function ResultPanel({ result, anomalous, mode, onReplacePrompts }: { res
               </div>
               {logo && <PixelShader effect="logo" image={logo} className="size-12 shrink-0 text-foreground sm:size-18" />}
             </div>
+            {palette && <FingerprintPalette cells={palette} label={t('detect.palette')} title={t('library.paletteHint')} className="fp-result-palette size-24 bg-card" />}
             <div className="fp-result-score flex flex-col items-end gap-1 text-right">
               {topConfidence === null
                 ? <span className="text-body text-muted-foreground">{t('detect.scoreUnavailable')}</span>

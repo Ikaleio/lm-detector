@@ -1,7 +1,7 @@
 ---
 name: fingerpoint-design
 description: 用于 Fingerprint Detector 的网页工具界面（多卡片工作台、数据长列表、主从浏览）、文档站长文页、浏览器导出的结果图片和链接预览图。读者是逐条核对数字、标识符和百分比的技术用户；目标是中性灰阶表面、单一蓝色强调、像素指纹装饰和无回弹弹簧动效，中英文混排，浅色与深色主题。
-version: 2026-11-23
+version: 2026-12-01
 ---
 
 ## 1. 范围与优先级
@@ -57,7 +57,7 @@ version: 2026-11-23
 - [SHOULD] 结果状态：卡片网格收为一行摘要条 `SampleStrip`；点击一项在摘要条下方展开它的详情，一次只展开一项；再次点击该项或点详情右上角的“收起”关闭。640px 以下摘要条隐藏计数，不缩小文字。
 - [MUST] 计算要等检测器下载时明确说明：计算状态行改为两行，上行依次为 `PixelSpinner`、`text-body` muted 的“正在等待检测器下载完成”、行尾 `text-meta` 已下载量；下行是整行 `ProgressCells`。主按钮文字改为“等待检测器”，后接 `percent` 格式的进度。下载完成后恢复为普通计算状态行。（来源：2026-10-11 用户要求检测器阻塞计算时明确显示，检测按钮也要显示。）
 - [SHOULD] 结果区 `ResultPanel` 自上而下：`text-section-title` 区块标题、摘要卡片、整行警告、`text-body` muted 说明（行尾为赞助文字）、候选列表、限制说明。区块间隔 24px。
-- [SHOULD] 摘要卡片分左右两栏。左栏依次为 `text-meta` 标签、`text-display` 名称（`overflow-wrap:anywhere`）、`text-body` muted 次级信息，名称旁放 `logo` 像素标识。右栏右对齐，依次为 `text-display-number` 主百分比、`text-meta` 标签和来源行，整组相对卡片垂直居中。窄屏保留两栏，名称和来源可以换行。
+- [SHOULD] 摘要卡片分左右两栏。左栏依次为 `text-meta` 标签、`text-display` 名称（`overflow-wrap:anywhere`）、`text-body` muted 次级信息，名称旁放 `logo` 像素标识。右栏右对齐，依次为 `text-display-number` 主百分比、`text-meta` 标签和来源行，整组相对卡片垂直居中。窄屏保留两栏，名称和来源可以换行。两栏之间放 96px 的本次样本色图 `fp-result-palette`，由已采纳的回答计算，结果出来后单独加载，加载失败时不显示；640px 以下隐藏。
 - [SHOULD] 候选列表放在一张 `fp-card` 里，每行用 `fp-result-row`：24px 序号列、名称列（font-medium）、120px 次要标签列（muted，单行省略）、`ConfidenceBar`、64px 右对齐百分比列，最小行高 48px，行间 1px 分隔线。默认显示前 8 行，末行用 ghost 小按钮展开全部。
 - [SHOULD] 768px 以下候选行改为序号、名称、百分比三列，置信度条移到第二行，隐藏次要标签列。
 - [MUST] 置信度不可用时显示破折号或“不可用”，不显示 0%，也不画空置信度条（该行加 `data-unscored`）。
@@ -97,6 +97,7 @@ version: 2026-11-23
 ### 主从浏览
 
 - [MUST] 样本库详情页「指纹最相近」的模型名和距离值共用一条文字基线，文字组在 `ModelChip` 内垂直居中。
+- [MUST] 样本库详情页头 `fp-library-header` 左侧为文字，右侧为固定宽度的色图槽 `fp-library-palette`（640px 以下 96px，640px 起 128px，1024px 起 240px），槽宽固定，色图尺寸变化不让文字重排。色图上缘与返回链接上缘对齐，右缘与下方卡片右缘对齐（1024px 起页头右侧留出与样本列表相同的 8px 滚动条内边距），下缘落在不超过槽宽的最低一个文字块底边：1024px 起从整段页头文字（含「指纹最相近」）中取，以下只从标题块中取。（来源：2026-12-01 用户指出色图没有与页面其他元素对齐。）
 - [SHOULD] 1024px 起页面锁定在视口可用高度内：左侧 288px 导航列表，右侧内容，两侧分别滚动。1024px 以下导航改为横向 `Tabs`，页面整体滚动。
 - [SHOULD] 导航列表使用虚拟滚动，只渲染可见项、预加载项和当前选中项；方向键、Home、End 切换选中项，焦点随选中项移动。
 - [SHOULD] 内容区的每条记录是一张 `fp-card`：标题行为 `text-meta` muted 的序号与元数据，右侧为状态徽标；原文用 `fp-reply` 原样显示；参考原文放在 `text-card-title` 的折叠项里。
@@ -225,6 +226,13 @@ version: 2026-11-23
 
 - [MUST] `logo` 效果画成像素画：24×24 网格，覆盖过半的格子画成实心像素并沿用品牌色，无抗锯齿，轮廓压暗，右下方一格半透明黑色阴影。黑色或白色的单色标识用 currentColor，随主题重绘。宽屏 72px，放在名称右侧；窄屏 48px，放在标签上方。`web/src/lib/brand-logos.ts` 没有对应 SVG 时不显示。
 
+### 指纹色图
+
+- [MUST] `FingerprintPalette` 是数据图，不是像素装饰：12×12 格，格色来自 `shared/palette.ts` 和冻结参数 `data/fingerprint_palette.json`，不取主题 token。设 `role="img"` 和 `aria-label`，`title` 说明颜色由数字指纹计算。（来源：2026-12-01 用户要求把指纹显示成方形调色盘，不同模型差异明显，同一模型颜色相近。）
+- [MUST] 用 Canvas 2D 按设备像素绘制，格边与抖动点落在整像素上，任意 CSS 尺寸都不出现半像素缝；不新建 WebGL 上下文。宿主决定尺寸。
+- [SHOULD] 首次进入视口过半时播放一次有序抖动揭示，共 1.8 秒：1 位扫描、4 阶、8 阶灰度，再过渡到彩色。灰度阶段墨色取宿主 `color`，纸色取宿主背景色。减少动效时直接画终帧；尺寸变化只重画当前帧，不重播。
+- [SHOULD] 宿主背景与所在表面相同：卡片内用 `bg-card`，页面上用 `bg-background`；圆角用 `--radius-badge`。
+
 ## 5. 可用原语
 
 | 角色 | 实现名称 | 路径 | 使用条件 | 状态 |
@@ -239,6 +247,7 @@ version: 2026-11-23
 | 控件 | `Button` `Input` `Textarea` `Field` `FieldError` `Switch` `ToggleGroup` `Segmented`（选项 `icon` `recommended`） `Tabs` `Collapsible` | `web/src/components/ui/`、`web/src/components/segmented.tsx` | 表单与操作 | 已实现 |
 | 品牌标识 | `BrandIcon` | `web/src/components/brand-icon.tsx` | `Segmented` 选项、`ModelChip` | 已实现 |
 | 模型链接 | `ModelChip`（`id` `title`） | `web/src/components/model-chip.tsx` | 指向样本库详情的模型小方块：新增模型列表、最相近的指纹 | 已实现 |
+| 指纹色图 | `FingerprintPalette`（`cells` `label`）；`fp-result-palette` `fp-library-header` `fp-library-palette` | `web/src/components/fingerprint-palette.tsx`、`web/src/index.css` | 结果摘要卡片、样本库详情页头 | 已实现 |
 | 网站标识 | 透明插画、`fp-brand-mark` | `web/public/branding/logo.png`、`web/src/assets/branding/` | 网站图标、工具页和文档页顶栏 | 已实现 |
 | 浮层 | `Dialog` `DropdownMenu` `Tooltip` `Sonner` `toastWithStar`（`fp-star-toast`） `DisclaimerDialog` | `web/src/components/ui/`、`web/src/components/star-prompt.tsx`、`web/src/components/disclaimer-dialog.tsx` | 详情、菜单、提示、toast、首次访问须知 | 已实现 |
 | 数据反馈 | `Table` `Badge` `Empty` `Skeleton` `Alert`（`default` `warning` `destructive`） `Separator` | `web/src/components/ui/` | 表格、状态、空状态、警告 | 已实现 |

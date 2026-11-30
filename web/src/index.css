@@ -124,8 +124,12 @@ html[data-page-direction]::view-transition-new(root) { animation-name: fp-page-i
 }
 
 .fp-result-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; }
+.fp-result-summary:has(> .fp-result-palette) { grid-template-columns: minmax(0, 1fr) auto auto; }
 .fp-result-score { justify-self: end; max-width: 100%; }
-@media (max-width: 639px) { .fp-result-summary { grid-template-columns: minmax(0, 1fr) minmax(8rem, 1fr); gap: 1rem; } }
+@media (max-width: 639px) {
+  .fp-result-summary, .fp-result-summary:has(> .fp-result-palette) { grid-template-columns: minmax(0, 1fr) minmax(8rem, 1fr); gap: 1rem; }
+  .fp-result-palette { display: none; }
+}
 .fp-result-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) 120px minmax(100px, 240px) 64px; gap: 1rem; align-items: center; min-height: 48px; padding-block: .5rem; border-top: 1px solid var(--border); }
 .fp-result-row:first-child { border-top: 0; }
 .fp-result-row[data-unscored] { grid-template-columns: 24px minmax(0, 1fr) 120px; }
@@ -173,7 +177,15 @@ html[data-page-direction]::view-transition-new(root) { animation-name: fp-page-i
 .fp-reply { max-height: 40vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .fp-reply:is(textarea, button) { height: 12rem; min-height: 12rem; max-height: 12rem; flex-shrink: 0; field-sizing: fixed; resize: none; }
 
+/* The palette slot has a fixed width so the measured palette size never reflows the header text. */
+.fp-library-header { display: flex; flex-shrink: 0; align-items: flex-start; justify-content: space-between; gap: 1.5rem; min-width: 0; }
+.fp-library-palette { display: flex; flex: none; justify-content: flex-end; width: 6rem; }
+@media (min-width: 640px) { .fp-library-palette { width: 8rem; } }
+
 @media (min-width: 1024px) {
+  /* Matches the sample list's scrollbar inset, so the palette ends where the cards do. */
+  .fp-library-header { padding-right: .5rem; }
+  .fp-library-palette { width: 15rem; }
   .fp-shell:has(.fp-library-model) { height: 100dvh; min-height: 0; }
   .fp-shell:has(.fp-library-model) > main { min-height: 0; }
   .fp-shell:has(.fp-library-model) > :is(header, footer) { flex-shrink: 0; }

@@ -6,6 +6,7 @@ import { probeTokenizer as probeTokenizerShared, tokenizerReport, type Tokenizer
 import { generateChallenges } from '@fingerpoint/shared/challenge-browser.js'
 import { parseNumbers } from '@fingerpoint/shared/fingerprint-core.js'
 import { analyzeSharedOutputs } from '@fingerpoint/shared/shared-detector'
+import { paletteCells, paletteCoordinates, type FingerprintPalette } from '@fingerpoint/shared/palette'
 import type { Analysis, ApiConfig, Bank, Challenge, CollectionProgress, Output } from '@fingerpoint/shared/types'
 import { parseReference, referenceSamples } from '@fingerpoint/shared/reference'
 import type { ReferenceBatch, ReferenceSample } from '@fingerpoint/shared/reference'
@@ -51,6 +52,19 @@ export async function loadBank():Promise<Bank>{
 }
 export async function loadReferences():Promise<ReferenceBatch[]>{await loadBank();if(!referenceCache)referenceCache=parseReference(await readStaticData('unified_reference.jsonl'));return referenceCache}
 export async function loadSamples(model:string):Promise<ReferenceEntry[]>{return [...referenceSamples((await loadReferences()).filter(batch=>batch.model.id===model))]}
+let paletteLoading:Promise<FingerprintPalette>|undefined
+/** The frozen palette mapping; small enough to fetch when a result needs it. */
+export function loadPalette():Promise<FingerprintPalette>{
+  return paletteLoading ??= readStaticData('fingerprint_palette.json').then(text=>JSON.parse(text) as FingerprintPalette)
+    .catch(error=>{paletteLoading=undefined;throw error})
+}
+/** Palette of the answers the analysis accepted, mapped like the library palettes; null when none was accepted. */
+export async function answerPalette(outputs:Output[],analysis:Analysis):Promise<string[]|null>{
+  const answers=outputs.filter((_,i)=>analysis.diagnostics[i]?.accepted).map(output=>parseNumbers(output.text))
+  if(!answers.length)return null
+  const palette=await loadPalette()
+  return paletteCells(paletteCoordinates(answers,palette),palette)
+}
 export async function analyze(outputs:Output[],bank:Bank):Promise<Analysis>{
   const detector=await loadDetector()
   const options={allowPartial:true}

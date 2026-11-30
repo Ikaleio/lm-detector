@@ -15,8 +15,10 @@ import * as client from '@/lib/client'
 import { describeError } from '@/lib/errors'
 import type { BankModel } from '@fingerpoint/shared/types'
 
-type Sort = 'samples' | 'name'
+type Sort = 'updated' | 'samples' | 'name'
 
+/** Most recently updated first; models without a timestamp go last. */
+const byUpdated = (a: BankModel, b: BankModel) => (Date.parse(b.updated_at ?? '') || 0) - (Date.parse(a.updated_at ?? '') || 0)
 
 export default function LibraryRoute() {
   const bank = useLoadedBank()
@@ -24,14 +26,15 @@ export default function LibraryRoute() {
   const { t, number, date } = i18n
   const [query, setQuery] = useState('')
   const [families, setFamilies] = useState<string[]>([])
-  const [sort, setSort] = useState<Sort>('samples')
+  const [sort, setSort] = useState<Sort>('updated')
 
   const allFamilies = useMemo(() => [...new Set(bank.models.map(m => m.family_name))].sort((a, b) => a.localeCompare(b)), [bank])
   const total = bank.models.reduce((s, m) => s + m.response_count, 0)
   const models = useMemo(() => {
     const q = query.trim().toLowerCase()
     const list = bank.models.filter(m => (!q || `${m.display_name} ${m.id} ${m.family_name}`.toLowerCase().includes(q)) && (!families.length || families.includes(m.family_name)))
-    return list.sort((a, b) => (sort === 'samples' ? b.response_count - a.response_count || a.display_name.localeCompare(b.display_name) : a.display_name.localeCompare(b.display_name)))
+    const order = sort === 'updated' ? byUpdated : sort === 'samples' ? (a: BankModel, b: BankModel) => b.response_count - a.response_count : () => 0
+    return list.sort((a, b) => order(a, b) || a.display_name.localeCompare(b.display_name))
   }, [bank, query, families, sort])
   const filtered = Boolean(query || families.length)
 
@@ -60,7 +63,7 @@ export default function LibraryRoute() {
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-        <Segmented label={t('library.sort')} value={sort} onChange={setSort} options={[{ value: 'samples', label: t('library.sortBySamples') }, { value: 'name', label: t('library.sortByName') }]} />
+        <Segmented label={t('library.sort')} value={sort} onChange={setSort} options={[{ value: 'updated', label: t('library.sortByUpdated') }, { value: 'samples', label: t('library.sortBySamples') }, { value: 'name', label: t('library.sortByName') }]} />
         <div className="ms-auto">
           <DropdownMenu>
             <DropdownMenuTrigger render={<Button variant="outline" className="h-9" />}>

@@ -21,8 +21,8 @@ export function fitTransform(blocks: number[][][], weights: number[]) {
   return { params, values }
 }
 
-/** Solve the regularized covariance system without forming its inverse. */
-export function fitDiscriminant(values: number[][], labels: number[], classes: number,
+/** Class centres and the within-class covariance shrunk toward its mean variance. */
+export function withinClassCovariance(values: number[][], labels: number[], classes: number,
   shrinkage: number, equalClassCovariance: boolean) {
   const dimension = values[0].length
   const centers = Array.from({ length: classes }, () => new Float64Array(dimension))
@@ -55,6 +55,13 @@ export function fitDiscriminant(values: number[][], labels: number[], classes: n
       covariance[j][i] = value
     }
   }
+  return { centers, covariance }
+}
+
+/** Solve the regularized covariance system without forming its inverse. */
+export function fitDiscriminant(values: number[][], labels: number[], classes: number,
+  shrinkage: number, equalClassCovariance: boolean) {
+  const { centers, covariance } = withinClassCovariance(values, labels, classes, shrinkage, equalClassCovariance)
   const centerMatrix = new Matrix(centers.map(row => Array.from(row)))
   const system = new CholeskyDecomposition(new Matrix(covariance.map(row => Array.from(row))))
   const weights = system.solve(centerMatrix.transpose()).transpose().to2DArray()
