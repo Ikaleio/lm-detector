@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "model": "gemini-4-carbon",
+  "route": "google-ai-studio",
+  "challenge": "query-08",
+  "expected_count": 241,
+  "attempt": 1,
+  "started": "2026-11-19T15:55:49.325Z",
+  "accepted": true,
+  "status": 200,
+  "retry_after": null,
+  "text": "[142,87,319,4,256,198,63,341,19,284,112,305,77,164,231,9,350,128,45,273,190,33,312,81,204,157,299,68,14,249,176,334,92,51,218,139,301,27,183,265,104,348,72,195,11,289,147,60,326,211,88,171,39,254,315,122,5,238,169,96,342,48,207,133,279,74,18,308,152,224,83,355,119,65,293,180,31,244,108,331,57,199,145,268,12,320,89,174,235,42,303,161,79,286,126,21,346,192,69,251,115,317,36,209,154,297,84,7,262,138,339,53,187,229,98,310,25,178,271,110,352,62,201,149,282,76,16,324,167,240,94,47,306,185,129,259,34,344,102,215,71,291,158,23,314,196,86,247,135,336,59,205,172,277,13,328,91,163,226,44,300,117,264,78,349,141,29,213,182,295,66,318,124,253,82,17,333,194,106,275,50,220,151,309,99,38,242,168,354,73,203,131,288,20,322,85,179,261,114,340,55,189,233,101,304,28,160,270,121,347,67,216,144,298,80,9,329,175,246,95,41,313,191,136,281,75,351,111,222,64,294,155,24,337,184,258,90,49,307,166,219]",
+  "responseModel": "google/gemini-4-carbon",
+  "responseId": "gen-1795103749-JfAXT6p9vcEULZaJtN3e",
+  "usage": {
+    "prompt_tokens": 248,
+    "completion_tokens": 888,
+    "total_tokens": 1136,
+    "cost": 0.009376,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.009376,
+      "upstream_inference_prompt_cost": 0.000496,
+      "upstream_inference_completions_cost": 0.00888
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "providerReported": "Google AI Studio",
+  "finishReason": "stop",
+  "capped": false,
+  "completion": "complete",
+  "count": 241,
+  "finished": "2026-11-19T15:56:04.606Z"
+}

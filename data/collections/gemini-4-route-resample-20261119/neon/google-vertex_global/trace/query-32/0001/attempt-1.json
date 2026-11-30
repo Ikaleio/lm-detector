@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "model": "gemini-4-neon",
+  "route": "google-vertex/global",
+  "challenge": "query-32",
+  "expected_count": 313,
+  "attempt": 1,
+  "started": "2026-11-19T16:35:17.141Z",
+  "accepted": true,
+  "status": 200,
+  "retry_after": null,
+  "text": "247 83 19 312 154 68 291 105 344 42\n179 263 14 328 91 206 351 57 132 284\n76 198 305 22 149 271 339 88 164 11\n235 318 63 187 294 49 121 347 95 213\n158 37 282 324 71 193 256 109 332 6\n219 143 301 84 267 175 29 341 116 248\n53 182 315 99 227 138 353 67 204 289\n126 336 45 169 274 81 309 191 17 252\n321 104 238 61 152 297 348 73 185 112\n261 33 314 146 218 89 335 58 173 286\n131 244 19 302 77 196 342 108 269 41\n162 293 329 85 211 124 350 64 189 277\n28 155 317 92 233 141 338 51 202 281\n119 306 74 259 178 13 345 97 224 136\n298 62 184 322 103 241 47 331 167 272\n86 215 354 39 148 288 122 311 69 195\n253 114 337 55 171 296 24 319 94 229\n139 266 346 79 208 127 304 43 165 283\n326 101 237 59 151 291 18 349 82 217\n134 275 313 66 192 249 106 333 48 176\n299 35 159 325 87 221 144 343 72 199\n264 118 308 52 181 287 9 339 96 232\n147 279 316 68 205 129 352 44 168 292\n111 327 78 246 163 26 340 93 214 137\n285 56 188 320 102 254 38 334 172 268\n83 209 347 31 153 295 125 310 65 194\n258 115 330 50 177 280 21 318 90 226\n142 273 344 75 203 128 303 46 161 290\n323 100 239 60 150 284 15 351 80 216\n133 270 312 63 190 251 107 336 49 174\n297 34 157 324 88 222 145 341 70 197\n262 117 307",
+  "responseModel": "google/gemini-4-neon",
+  "responseId": "gen-1795106117-oHmlrtR3vLV5qItyZzM5",
+  "usage": {
+    "prompt_tokens": 821,
+    "completion_tokens": 3091,
+    "total_tokens": 3912,
+    "cost": 0.048828,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.048828,
+      "upstream_inference_prompt_cost": 0.002463,
+      "upstream_inference_completions_cost": 0.046365
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1923,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "providerReported": "Google",
+  "finishReason": "stop",
+  "capped": false,
+  "completion": "complete",
+  "count": 313,
+  "finished": "2026-11-19T16:35:44.348Z"
+}

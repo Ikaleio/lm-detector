@@ -55,6 +55,15 @@ data
 ## 变更记录
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-01 Gemini 4 四个型号各补入 108 条参考回答" id="2026-12-01-gemini-4-route-resample">
+    `gemini-4-argon`、`gemini-4-carbon`、`gemini-4-hydrogen` 和 `gemini-4-neon` 各补入 108 条参考回答，每个型号的参考由 36 条增至 144 条。参考库为 78 个指纹身份、3,385 条回答。
+
+    新增回答来自 11 月 19 日的同一批采集：36 道固定挑战各经 OpenRouter 的 `google-ai-studio`、`google-vertex/global` 和 `google-vertex/us` 请求一次，使用流式 Chat Completions，推理档位为 `low`，关闭供应商回退。432 条回答全部自然结束。经维护者确认，参考中包含 AI Studio 路由的回答。这批采集没有使用 `fpd sample`，每道题的全部尝试原样保存在 `data/collections/gemini-4-route-resample-20261119/`。
+
+    补入是为了区分同族型号。在没有并入参考的 227 组 Gemini 4 回答上，Argon 与 Carbon 的首选命中从 84/124 升至 101/124，Hydrogen 与 Neon 从 90/103 升至 95/103，没有一组被判到四个 Gemini 4 型号之外。这 227 组包括同批采集的另一轮、固定评估题、此前归档的参考批次和固定评估集。其中与新参考不同日采集的归档回答，Argon 与 Carbon 从 15/24 升至 18/24，Hydrogen 的 12 组从 11 降至 10。
+
+    重训后嵌套留出 Top-1 为 873/936，此前为 871/936；温度 τ 为 5.030。相同的 156 个完整固定组 Top-1 从 143 升至 144，Top-3 前后均为 153：只有 `gemini-3.6-flash` 的一组首选发生变化，改判正确。第一候选置信度的二元 NLL 从 0.163 升至 0.171，ECE 从 0.047 降至 0.045。全库评估覆盖 156/158 组、468/474 条回答。
+  </Accordion>
   <Accordion title="2026-12-01 恢复 SWE-2.1" id="2026-12-01-restore-swe-2-1">
     参考回答与检测回答的口径统一后，`swe-2.1` 的参考批次放回正式库，参考文件与移出前逐字节相同。参考库为 78 个指纹身份、2,953 条回答。
 

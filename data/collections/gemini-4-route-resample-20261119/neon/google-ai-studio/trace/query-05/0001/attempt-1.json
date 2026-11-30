@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "model": "gemini-4-neon",
+  "route": "google-ai-studio",
+  "challenge": "query-05",
+  "expected_count": 239,
+  "attempt": 1,
+  "started": "2026-11-19T16:32:02.560Z",
+  "accepted": true,
+  "status": 200,
+  "retry_after": null,
+  "text": "[47,219,103,342,18,285,164,71,310,129,256,8,192,331,64,145,298,22,177,350,91,240,115,304,53,188,273,14,209,326,79,161,284,37,225,108,349,62,195,268,133,29,317,84,246,152,11,279,170,338,42,211,96,302,124,263,58,183,355,75,231,19,148,291,105,322,67,204,139,277,34,166,312,88,251,119,4,289,174,341,51,222,99,308,142,265,27,190,334,72,243,112,16,281,158,319,60,207,131,295,45,180,346,82,238,101,23,271,162,328,69,214,127,300,39,254,146,352,93,198,286,12,171,315,56,229,114,261,31,185,339,77,248,135,6,293,155,324,49,216,107,275,19,193,344,86,234,121,306,65,201,140,282,25,168,330,74,259,110,318,41,227,94,297,150,9,187,351,54,241,126,269,36,176,313,81,218,102,336,63,252,144,15,288,165,321,48,205,117,299,28,191,347,70,236,132,274,59,182,309,89,245,104,333,21,264,153,354,66,212,138,280,44,179,316,97,224,118,340,32,257,149,7,292,163,325,52,208,128,270,85,233,111,348,38,196,262,76,159]",
+  "responseModel": "google/gemini-4-neon",
+  "responseId": "gen-1795105922-20amjlqOPuFXBZMunrCT",
+  "usage": {
+    "prompt_tokens": 170,
+    "completion_tokens": 3824,
+    "total_tokens": 3994,
+    "cost": 0.05787,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.05787,
+      "upstream_inference_prompt_cost": 0.00051,
+      "upstream_inference_completions_cost": 0.05736
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2938,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "providerReported": "Google AI Studio",
+  "finishReason": "stop",
+  "capped": false,
+  "completion": "complete",
+  "count": 239,
+  "finished": "2026-11-19T16:32:32.461Z"
+}

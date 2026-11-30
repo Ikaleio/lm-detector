@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "model": "gemini-4-neon",
+  "route": "google-ai-studio",
+  "challenge": "query-32",
+  "expected_count": 313,
+  "attempt": 1,
+  "started": "2026-11-19T16:35:14.961Z",
+  "accepted": true,
+  "status": 200,
+  "retry_after": null,
+  "text": "247 83 192 314 56 129 341 18 275 104\n62 308 145 219 9 351 176 284 43 230\n117 332 74 261 188 25 309 152 293 67\n204 138 349 81 226 14 270 163 318 95\n48 253 112 337 199 71 286 32 140 215\n324 89 171 264 53 345 122 208 19 297\n156 64 311 239 103 278 41 185 330 77\n212 134 290 58 352 169 246 85 119 304\n27 221 148 316 92 267 174 39 343 108\n255 69 196 328 15 282 131 240 84 162\n305 46 218 127 339 73 260 183 22 294\n142 319 88 235 61 348 115 272 194 37\n251 106 326 168 49 287 136 210 79 354\n124 263 31 189 312 97 244 158 66 301\n207 113 335 54 279 172 16 291 144 228\n82 346 197 63 258 121 315 40 233 165\n289 94 139 322 75 214 350 109 266 28\n181 307 52 242 154 333 87 201 126 274\n44 317 160 285 99 223 11 342 177 68\n250 132 303 78 216 147 329 35 269 118\n193 347 60 237 102 281 166 24 313 86\n229 151 336 47 262 120 298 184 72 353\n111 248 33 175 320 91 205 141 276 59\n340 128 213 80 295 161 42 308 190 257\n65 224 135 325 105 271 17 187 344 96\n238 149 302 51 265 114 331 179 70 217\n288 38 155 310 123 245 83 349 198 62\n273 107 321 164 29 231 143 296 76 209\n338 55 182 254 116 306 45 220 130 283\n90 355 170 241 67 314 150 268 21 195\n125 299 84 211 334 57 173 259 101 323\n43 227 146",
+  "responseModel": "google/gemini-4-neon",
+  "responseId": "gen-1795106114-vCkSMgHct2CuviJXqjgI",
+  "usage": {
+    "prompt_tokens": 821,
+    "completion_tokens": 3179,
+    "total_tokens": 4000,
+    "cost": 0.050148,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.050148,
+      "upstream_inference_prompt_cost": 0.002463,
+      "upstream_inference_completions_cost": 0.047685
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2009,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "providerReported": "Google AI Studio",
+  "finishReason": "stop",
+  "capped": false,
+  "completion": "complete",
+  "count": 313,
+  "finished": "2026-11-19T16:35:43.486Z"
+}

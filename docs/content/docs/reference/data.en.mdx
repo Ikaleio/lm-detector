@@ -55,6 +55,15 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 ## Change log
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-01 Add 108 reference answers to each Gemini 4 model" id="2026-12-01-gemini-4-route-resample">
+    `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-hydrogen`, and `gemini-4-neon` each gain 108 reference answers, going from 36 to 144. The bank contains 78 fingerprint identities and 3,385 answers.
+
+    The new answers come from one collection on November 19: each of the 36 fixed challenges was requested once through OpenRouter's `google-ai-studio`, `google-vertex/global`, and `google-vertex/us` routes, using streaming Chat Completions with `low` reasoning effort and provider fallback disabled. All 432 answers completed naturally. The maintainer confirmed that the references include answers from the AI Studio route. This collection did not use `fpd sample`; every attempt of every challenge is kept unchanged in `data/collections/gemini-4-route-resample-20261119/`.
+
+    The purpose is to tell sibling models apart. On 227 Gemini 4 groups that are not used as references, first-candidate hits rise from 84/124 to 101/124 for Argon and Carbon and from 90/103 to 95/103 for Hydrogen and Neon. No group is ranked outside the four Gemini 4 models. These groups are the other round of the same collection, the fixed evaluation challenges, earlier archived reference batches, and the holdout. On the archived answers, which were collected on other days than the new references, Argon and Carbon rise from 15/24 to 18/24, while the 12 Hydrogen groups fall from 11 to 10.
+
+    After retraining, nested held-out top-1 is 873/936, previously 871/936, with temperature τ = 5.030. On the same 156 complete holdout groups top-1 rises from 143 to 144 and top-3 stays at 153: only one `gemini-3.6-flash` group changes its first candidate, and it is now correct. The binary NLL of the top-candidate confidence rises from 0.163 to 0.171, and its ECE falls from 0.047 to 0.045. Evaluation covers 156 of 158 groups and 468 of 474 answers.
+  </Accordion>
   <Accordion title="2026-12-01 Restore SWE-2.1" id="2026-12-01-restore-swe-2-1">
     Now that reference and detected answers are cut alike, the `swe-2.1` reference batch is back in the active bank. The reference file is byte for byte identical to the one before the removal. The bank contains 78 fingerprint identities and 2,953 answers.
 

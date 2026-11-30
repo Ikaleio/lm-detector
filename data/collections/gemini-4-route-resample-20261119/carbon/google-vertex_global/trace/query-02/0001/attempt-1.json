@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "model": "gemini-4-carbon",
+  "route": "google-vertex/global",
+  "challenge": "query-02",
+  "expected_count": 233,
+  "attempt": 1,
+  "started": "2026-11-19T15:54:28.704Z",
+  "accepted": true,
+  "status": 200,
+  "retry_after": null,
+  "text": "[142,29,311,88,204,17,349,92,156,73,288,4,199,263,115,340,61,182,9,247,331,108,52,295,137,81,319,22,164,276,97,354,43,210,129,68,302,15,234,175,86,312,59,191,268,103,34,281,148,77,326,12,219,160,95,338,48,253,119,64,299,27,185,241,106,351,71,208,133,89,315,19,260,152,98,344,55,227,114,66,291,38,179,249,101,333,79,214,140,84,307,11,266,158,93,347,46,222,125,62,285,31,188,239,109,329,75,201,135,82,318,24,257,167,96,352,51,230,117,69,297,41,173,245,104,336,72,216,144,87,309,16,271,154,91,342,49,225,122,65,289,36,184,236,112,324,78,206,138,85,314,21,262,162,99,355,57,232,120,67,293,44,177,243,107,339,74,212,146,83,305,14,269,150,94,346,53,228,127,63,287,33,186,238,110,327,76,203,131,80,316,26,259,169,90,350,50,224,116,70,296,39,171,248,102,334,60,218,149,18,301,274,155,100,341,47,221,124,58,283,35,181,235,113,322,7,209,139,310,25,265,165,353]",
+  "responseModel": "google/gemini-4-carbon",
+  "responseId": "gen-1795103669-tjPf3b9ETJdR2OzUqBMA",
+  "usage": {
+    "prompt_tokens": 172,
+    "completion_tokens": 854,
+    "total_tokens": 1026,
+    "cost": 0.008884,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.008884,
+      "upstream_inference_prompt_cost": 0.000344,
+      "upstream_inference_completions_cost": 0.00854
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "providerReported": "Google",
+  "finishReason": "stop",
+  "capped": false,
+  "completion": "complete",
+  "count": 233,
+  "finished": "2026-11-19T15:55:43.273Z"
+}

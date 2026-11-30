@@ -1,0 +1,14 @@
+{
+  "round": 1,
+  "model": "gemini-4-argon",
+  "route": "google-vertex/us",
+  "challenge": "query-24",
+  "expected_count": 330,
+  "attempt": 1,
+  "started": "2026-11-19T16:01:05.786Z",
+  "accepted": false,
+  "status": 200,
+  "retry_after": null,
+  "error": "Error: 输出未完整结束，本条不计入检测或入库",
+  "finished": "2026-11-19T16:03:01.788Z"
+}

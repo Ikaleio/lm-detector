@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "model": "gemini-4-carbon",
+  "route": "google-ai-studio",
+  "challenge": "query-01",
+  "expected_count": 218,
+  "attempt": 1,
+  "started": "2026-11-19T15:53:20.566Z",
+  "accepted": true,
+  "status": 200,
+  "retry_after": null,
+  "text": "[142,87,319,12,204,299,45,183,7,351,92,267,158,33,308,211,64,179,284,19,340,105,226,51,197,312,88,243,16,331,134,76,259,201,9,295,167,42,328,118,273,60,189,349,27,215,96,304,151,71,238,3,316,129,280,54,193,337,83,249,172,38,321,109,264,14,208,68,291,146,354,23,185,99,276,57,334,121,231,80,301,163,31,254,199,6,343,114,287,49,176,310,94,222,138,73,325,18,269,155,297,62,213,347,36,181,102,245,85,314,126,278,40,206,339,11,169,257,78,306,149,29,234,191,352,66,282,116,47,323,161,90,251,21,293,132,75,345,187,52,262,107,318,34,218,144,289,69,332,174,8,241,97,303,153,44,271,203,82,350,124,25,229,165,311,59,285,112,336,195,15,256,74,298,136,48,327,178,91,236,5,342,119,266,63,210,148,305,39,184,275,104,320,56,224,130,348,86,253,171,28,296,140,72,330,198,17,261,110,315,50,239,160,344,89,279,128,35]",
+  "responseModel": "google/gemini-4-carbon",
+  "responseId": "gen-1795103600-OIId2v12VNcrg393SrlX",
+  "usage": {
+    "prompt_tokens": 172,
+    "completion_tokens": 801,
+    "total_tokens": 973,
+    "cost": 0.008354,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.008354,
+      "upstream_inference_prompt_cost": 0.000344,
+      "upstream_inference_completions_cost": 0.00801
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "providerReported": "Google AI Studio",
+  "finishReason": "stop",
+  "capped": false,
+  "completion": "complete",
+  "count": 218,
+  "finished": "2026-11-19T15:53:34.582Z"
+}

@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "model": "gemini-4-neon",
+  "route": "google-vertex/global",
+  "challenge": "query-14",
+  "expected_count": 315,
+  "attempt": 1,
+  "started": "2026-11-19T16:33:12.748Z",
+  "accepted": true,
+  "status": 200,
+  "retry_after": null,
+  "text": "42 189 7 312 254 98 133 349 61 205 17 288 114 330 76\n219 53 301 148 84 267 12 352 175 29 241 106 318 65 192\n88 94 337 154 273 4 228 111 345 72 166 294 38 211 129\n305 319 58 281 142 19 203 95 350 178 63 249 136 47 262\n15 102 333 81 197 276 234 121 341 69 184 299 33 216 150\n311 49 258 117 348 92 171 285 24 208 139 327 74 244 108\n162 291 41 214 125 302 60 188 270 9 223 145 339 86 355\n27 195 99 322 173 67 251 113 308 44 238 55 279 131 354\n11 229 119 346 64 182 296 36 218 147 159 335 78 201 283\n265 104 343 88 169 277 21 206 134 329 71 247 115 314 51\n6 225 141 336 83 164 289 39 212 127 321 298 57 190 268\n176 62 253 109 304 46 236 52 274 132 351 25 199 96 317\n185 293 31 215 149 156 331 79 204 286 14 231 122 344 68\n137 326 73 242 112 310 48 261 105 340 91 167 275 18 209\n43 210 128 316 295 59 187 266 8 221 143 338 85 161 287\n250 116 307 45 239 54 278 130 353 23 194 97 320 174 66\n35 217 146 158 334 77 202 284 13 227 120 347 65 181 297\n20 207 135 328 70 246 118 313 50 264 103 342 87 170 280\n165 290 40 213 126 323 300 56 191 269 5 224 140 332 82\n110 303 47 235 53 272 138 1 26 198 94 318 177 61 252\n230 123 349 75 183 292 32 220 144 155 325 80 200 282 16",
+  "responseModel": "google/gemini-4-neon",
+  "responseId": "gen-1795105992-dkYpCMOsX1tYVwljF5V5",
+  "usage": {
+    "prompt_tokens": 177,
+    "completion_tokens": 3569,
+    "total_tokens": 3746,
+    "cost": 0.054066,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.054066,
+      "upstream_inference_prompt_cost": 0.000531,
+      "upstream_inference_completions_cost": 0.053535
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2407,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "providerReported": "Google",
+  "finishReason": "stop",
+  "capped": false,
+  "completion": "complete",
+  "count": 315,
+  "finished": "2026-11-19T16:33:44.533Z"
+}
