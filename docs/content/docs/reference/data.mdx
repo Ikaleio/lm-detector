@@ -52,6 +52,13 @@ data
 ## 变更记录
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-01 暂时移出 SWE-2.1" id="2026-12-01-remove-swe-2-1">
+    按维护者要求，暂时从正式库删除 `swe-2.1` 的 1 个参考批次（36 条回答，渠道 `devin-cli-subscription`）。参考库变为 77 个指纹身份、2,917 条回答。该批次原样保存在 `data/collections/swe-2.1-devin-cli-max-20261125/SWE-2.1-reference-batch.jsonl`，与删除前的参考行逐字节相同，恢复时重新入库即可。
+
+    删除前，SWE-2.1 与 `kimi-k3.1-pro` 难以区分：检测器给出的相对距离只有 1.07（1.00 为 SWE-2.1 自身样本之间的距离），与 `gpt-5.4` 和 `hy4` 也只有 1.07；固定评估中 `kimi-k3.1-pro` 第一组的首选是 SWE-2.1。固定评估集保留 SWE-2.1 的两组记录，评估器把它列为已退役型号，不计入计划组。
+
+    删除后重训：嵌套留出 Top-1 为 860/924，二元 NLL 为 0.144（常数基线 0.252），AUC 为 0.935，温度 τ 为 4.681。相同的 154 个旧完整组中，Top-1 前后均为 138 组，Top-3 均为 151 组：`kimi-k3.1-pro` 第一组改为正确，`deepseek-v4-flash-0731` 第一组改判为 `deepseek-v4-flash`（真值第 2）。全库评估覆盖 154/156 组、462/468 条回答。
+  </Accordion>
   <Accordion title="2026-11-30 补充 Claude 5 系列参考样本" id="2026-11-30-claude-5">
     在原有参考基础上，为 Opus 5 补入 33 条回答，为 Sonnet 5 补入 36 条回答。参考库包含 78 个指纹身份、2,953 条回答，其中 Opus 5 共 94 条，Sonnet 5 共 72 条。
 
