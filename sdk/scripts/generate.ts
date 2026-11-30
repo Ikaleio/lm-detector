@@ -123,6 +123,8 @@ const inputs: { name: string; strict: boolean; outputs: Output[] }[] = [
   { name: 'partial-two', strict: false, outputs: firsts[0].slice(0, 2) },
   { name: 'partial-one', strict: false, outputs: firsts[0].slice(0, 1) },
   { name: 'truncated', strict: false, outputs: firsts[0].map(output => ({ ...output, expected_count: 100 })) },
+  // Strict mode keeps the written text; the ranking still reads only the requested numbers.
+  { name: 'strict-overlong', strict: true, outputs: firsts[0].map(output => ({ ...output, expected_count: 100 })) },
   { name: 'strict-two', strict: true, outputs: firsts[0].slice(0, 2) },
   { name: 'unscorable-short', strict: false, outputs: Array(3).fill({ text: '1, 2, 3', expected_count: 300 }) },
   { name: 'partial-issue-40', strict: false, outputs: [{ text: issue40, expected_count: 80 }] },

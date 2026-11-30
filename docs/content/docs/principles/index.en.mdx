@@ -27,6 +27,8 @@ The reference bank uses a different fixed set of 36 challenges: 3 challenges in 
 
 The parser takes the longest run of integers from 1 to 355 in the answer. A letter ends a run. Let $N$ be the requested count. An answer with fewer than $\max(80, \lceil 0.55N \rceil)$ valid integers is not scored. This rule removes refusals and badly truncated answers.
 
+Some models keep writing after the $N$-th integer. Scoring uses only the first $N$ valid integers, and enrollment keeps only the first $N$ of every reference answer. Positional and order features describe where a number sits within the whole answer, so both sides must cover the same stretch of the sequence to be comparable.
+
 ## Features
 
 Each answer becomes two feature blocks.

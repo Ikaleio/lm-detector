@@ -1,7 +1,7 @@
 //! `analyzeSharedOutputs` with the CLI's English labels, in the canonical shape.
 
 use crate::data::ReferenceData;
-use crate::features::{minimum_numbers, parse_numbers, raw_out_of_range_count};
+use crate::features::{minimum_numbers, parse_numbers, raw_out_of_range_count, requested_numbers};
 use crate::ranker::{calibrate, sequence_shape};
 use crate::{
     Analysis, AnalysisResult, Decision, Diagnostic, Error, Evidence, ModelVersion, Output, ProbabilityStatus,
@@ -47,7 +47,7 @@ pub(crate) fn join(numbers: &[u32]) -> String {
     numbers.iter().map(u32::to_string).collect::<Vec<_>>().join(", ")
 }
 
-/// Scores `(text, expected_count)` replies as they are. Fails only when the ranking is not finite.
+/// Scores `(text, expected_count)` replies; numbers past the requested count are not ranked. Fails only when the ranking is not finite.
 pub(crate) fn score(outputs: &[(&str, u64)], data: &ReferenceData, strict: bool) -> Result<Analysis, Error> {
     let parsed: Vec<Vec<u32>> = outputs.iter().map(|(text, _)| parse_numbers(text)).collect();
     let diagnostics: Vec<Diagnostic> = outputs
@@ -65,8 +65,11 @@ pub(crate) fn score(outputs: &[(&str, u64)], data: &ReferenceData, strict: bool)
             }
         })
         .collect();
+    // Diagnostics count what was written; the ranking sees what enrollment kept of every reference answer.
+    let scored: Vec<Vec<u32>> =
+        parsed.iter().zip(outputs).map(|(numbers, (_, expected))| requested_numbers(numbers, *expected).to_vec()).collect();
     let accepted: Vec<Vec<u32>> =
-        parsed.iter().zip(&diagnostics).filter(|(_, d)| d.accepted).map(|(n, _)| n.clone()).collect();
+        scored.iter().zip(&diagnostics).filter(|(_, d)| d.accepted).map(|(n, _)| n.clone()).collect();
     let used = accepted.len();
     let sequence = (used > 0).then(|| sequence_shape(&accepted));
     let model_like = sequence.as_ref().is_some_and(|s| s.model_like);
@@ -110,7 +113,7 @@ pub(crate) fn score(outputs: &[(&str, u64)], data: &ReferenceData, strict: bool)
         not_model(&mut analysis);
         return Ok(analysis);
     }
-    let ranking = data.ranker.rank(if partial { &accepted } else { &parsed }).ok_or_else(|| Error::new(SCORING_FAILED))?;
+    let ranking = data.ranker.rank(if partial { &accepted } else { &scored }).ok_or_else(|| Error::new(SCORING_FAILED))?;
     let calibration = if partial { None } else { data.calibration.as_ref() };
     let probabilities = calibration.map(|(_, tau)| calibrate(&ranking, *tau));
     // Stable: ties keep bank order.

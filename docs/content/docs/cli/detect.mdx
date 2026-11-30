@@ -74,7 +74,7 @@ Gemini API 使用 `--api gemini --baseurl https://generativelanguage.googleapis.
     流式样本收到要求数量的完整整数后停止，界面标为 **Capped**；JSON 响应超量时在收到后裁剪。取消前收到的原始文本保留在样本记录中；不完整的末尾整数不会触发截断。一两条有效样本也能给出排名，但没有置信度；置信度校准需要三条有效样本。
   </Tab>
   <Tab value="严格模式">
-    要求 `--count 3`，关闭客户端数量限制，等待完整响应；三条样本都成功才评分。`--strict` 与 `--count 1` 或 `--count 2` 同时使用会在发出请求前被拒绝。供应商的 token 上限仍然有效。
+    要求 `--count 3`，关闭客户端数量限制，等待完整响应；三条样本都成功才评分。回答超出要求数量时，原文完整保存，排名只使用前 `expected_count` 个有效整数。`--strict` 与 `--count 1` 或 `--count 2` 同时使用会在发出请求前被拒绝。供应商的 token 上限仍然有效。
   </Tab>
 </Tabs>
 

@@ -1,5 +1,5 @@
 import { Matrix, SingularValueDecomposition } from 'ml-matrix'
-import { countNumbers, hellingerFeature, orderedBlockFeature, parseNumbers, robustScoreNumbers } from './fingerprint-core.js'
+import { countNumbers, hellingerFeature, orderedBlockFeature, parseNumbers, requestedNumbers, robustScoreNumbers } from './fingerprint-core.js'
 import type { Bank } from './types'
 import type { ReferenceBatch } from './reference'
 
@@ -51,7 +51,7 @@ export function prepareReferenceRows(input:ReferenceBatch[]):ReferenceRow[] {
   if(input.some(batch=>batch.purpose!=='reference'))throw new Error('测试集不能用于建库或校准')
   const rows:ReferenceRow[]=[]
   for(const batch of input)for(const sample of batch.samples){
-    const numbers=parseNumbers(sample.text),c=countNumbers(numbers)
+    const numbers=requestedNumbers(parseNumbers(sample.text),sample.expected_count),c=countNumbers(numbers)
     rows.push({row_id:sample.id,source:batch.model.id,display_name:batch.model.display_name??batch.model.id,family_id:batch.model.family,family_name:batch.model.family_name,channel:sample.actual_channel??batch.source.channel,condition_id:sample.condition,challenge_id:sample.challenge_id,reasoning_effort:sample.reasoning_effort??batch.request.reasoning_effort,numbers,counts:c,h:hellingerFeature(c),o:orderedBlockFeature(numbers)})
   }
   return rows

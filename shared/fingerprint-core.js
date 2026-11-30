@@ -21,6 +21,15 @@ export function parseNumbers(text) {
   return runs.reduce((best, run) => run.length > best.length ? run : best, []);
 }
 
+/**
+ * The part of an answer that enters the fingerprint: its first `expectedCount` valid numbers.
+ * Some models keep writing past the requested count. Enrollment and scoring both cut there, so a reference
+ * answer and a detected answer of the same model cover the same stretch of the sequence.
+ */
+export function requestedNumbers(numbers, expectedCount) {
+  return expectedCount > 0 ? numbers.slice(0, expectedCount) : numbers;
+}
+
 export function countNumbers(numbers) {
   const counts = Array(DIMENSION).fill(0);
   numbers.forEach((number) => { counts[number - VALUE_MIN] += 1; });

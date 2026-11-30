@@ -161,7 +161,7 @@ print(result["error"] or result["analysis"]["prediction"])
 | `unscorable` | No reply is valid, or fewer than three in strict mode | No ranking |
 | `not_model` | The numbers do not change the way a language model's do | No ranking; see the [language-model reply check](../principles/ranking.mdx#sequence-check) |
 
-A reply is valid when it contains at least `max(80, ceil(expected_count × 0.55))` integers from 1 to 355. Relaxed mode cuts a reply down to `expected_count` integers; strict mode never cuts and needs three complete replies.
+A reply is valid when it contains at least `max(80, ceil(expected_count × 0.55))` integers from 1 to 355. Both modes rank only its first `expected_count` integers; strict mode also needs three complete replies.
 
 <Callout type="warn" title="A ranking is not proof of identity">
   The result is a closed-set ranking within the reference bank. A model outside the bank still gets a closest candidate, and `probability` compares only the models in the bank. To judge whether a channel is trustworthy, fix the request settings, repeat several rounds, and combine the result with other evidence.

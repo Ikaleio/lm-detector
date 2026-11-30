@@ -1,4 +1,4 @@
-import { countNumbers, hellingerFeature, orderedBlockFeature, parseNumbers } from './fingerprint-core.js'
+import { countNumbers, hellingerFeature, orderedBlockFeature, parseNumbers, requestedNumbers } from './fingerprint-core.js'
 import { positionalDecision, type PositionalHead } from './positional'
 import type { Analysis, Bank, Output } from './types'
 
@@ -140,7 +140,9 @@ export function analyzeSharedOutputs(outputs:Output[],bank:Bank,artifact:SharedD
       accepted:parsed[index].length>=minimum,raw_out_of_range_count:raw.filter(n=>n<1||n>355).length}
   })
   const used=diagnostics.filter(d=>d.accepted).length
-  const accepted=parsed.filter((_,i)=>diagnostics[i].accepted)
+  // Diagnostics count what was written; the ranking sees what enrollment kept of every reference answer.
+  const scored=parsed.map((numbers,i)=>requestedNumbers(numbers,outputs[i].expected_count))
+  const accepted=scored.filter((_,i)=>diagnostics[i].accepted)
   const sequence=used?sequenceShape(accepted):null
   const common={probability:null,probability_status:'unavailable',
     used_outputs:used,diagnostics,sequence,method:'shared-detector-v2',
@@ -169,7 +171,7 @@ export function analyzeSharedOutputs(outputs:Output[],bank:Bank,artifact:SharedD
       label:'需要三条完整回答',reason:`当前有 ${used}/${outputs.length} 条有效回答。请补齐原来的三条回答后重新检测。`,
       threshold:null,method:'complete-three-answers'}}
   if(!sequence!.model_like)return notModel
-  const ranking=rankSharedNumbers(parsed,artifact)
+  const ranking=rankSharedNumbers(scored,artifact)
   const probabilities=calibrateRanking(ranking,artifact)
   const order=artifact.model_ids.map((_,i)=>i).sort((i,j)=>ranking[j]-ranking[i])
   const results=order.map(i=>({model:artifact.model_ids[i],display_name:bank.models[i].display_name,

@@ -55,6 +55,19 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 ## Change log
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-01 Use the first N integers of reference and detected answers alike" id="2026-12-01-reference-cut">
+    The bank now keeps only the first `expected_count` valid integers of every reference answer, and scoring uses only the first `expected_count` of every detected answer. `unified_reference.jsonl` still stores the full text. The bank still contains 77 fingerprint identities and 2,917 answers.
+
+    Until now the bank was built from whole reference answers, while relaxed mode stops a detected answer at the requested count. Of the 2,917 reference answers, 912 run past the requested count, across 64 identities. Positional and order features describe where a number sits within the whole answer, so the references and the detected answers of one model did not line up. `kimi-k3.1-pro` was hit hardest: 33 of its 36 references are over-long, with a median length of 1.18 times the requested count. Before SWE-2.1 was removed, one of its fixed evaluation groups was ranked as `swe-2.1`. After the removal both groups ranked it first, with confidence of only 0.39 and 0.60.
+
+    After rebuilding and retraining, top-1 on the same 154 complete holdout groups rises from 138 to 141. Top-3 stays at 151 and family hits rise from 151 to 152. Both `deepseek-v4-flash-0731` groups and one group each of `deepseek-v4.1-flash` and `deepseek-v3.2` are now ranked correctly; one `deepseek-v4-pro` group moves to `deepseek-v4-pro-0813`. The confidence of the two `kimi-k3.1-pro` groups rises to 0.99 and 0.97. The binary NLL of the top-candidate confidence falls from 0.168 to 0.163, and its ECE from 0.053 to 0.049. Nested held-out top-1 within the bank is 861/924, previously 860/924, with temperature τ = 4.769.
+
+    Another 142 groups of enrolled models took no part in this change: 65 from September 14, 72 collected on December 1, and 5 `kimi-k3.1-pro` groups collected after the problem was found. Top-1 on the first two sets is 116 before and after: one `claude-haiku-4.5` group is now correct, one `gemini-3.7-flash` group moves to `gemini-3.8-flash`, and one `kimi-k3.1-pro` group from December 1 is ranked as `kimi-k3` both times. Of the 5 new `kimi-k3.1-pro` groups, only 2 ranked it first before the change; the other 3 were ranked as `gemini-4-carbon` or `qwen3.8-omni-flash`. After the change all 5 are correct, each with confidence of at least 0.99.
+
+    The fingerprint palette also reads only the first N integers, which changes the palette of 64 of the 77 models. `fingerprint_palette.json` was not refitted.
+
+    The scorers of all four SDKs change with it. The released 0.2.0 versions still score whole answers in strict mode, which no longer matches the new bank for over-long answers. Relaxed mode is unaffected.
+  </Accordion>
   <Accordion title="2026-12-01 Add the fingerprint palette parameters" id="2026-12-01-fingerprint-palette">
     `fingerprint_palette.json` is new. The website uses it to draw a set of replies as a 12×12 fingerprint palette. The parameters were fitted once from the reference answers of the current 77 fingerprint identities: a shrunk Fisher discriminant over the positional features gives 24 coordinates, 18 of which set six colors while the other six set the light and dark pattern. The file is frozen; enrollment and retraining leave it unchanged. The palette is for display only and is not used for scoring, so detection results do not change.
   </Accordion>

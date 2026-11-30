@@ -106,6 +106,15 @@ func minimumNumbers(expected int) int {
 	return max(80, int(math.Ceil(float64(expected)*0.55)))
 }
 
+// requestedNumbers returns the part of an answer that enters the fingerprint: its first expected valid numbers.
+// Enrollment cuts reference answers the same way.
+func requestedNumbers(numbers []int, expected int) []int {
+	if expected > 0 && len(numbers) > expected {
+		return numbers[:expected]
+	}
+	return numbers
+}
+
 func countNumbers(numbers []int) []float64 {
 	counts := make([]float64, dimension)
 	for _, n := range numbers {

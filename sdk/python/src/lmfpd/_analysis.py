@@ -48,7 +48,7 @@ class Scorer:
         return results, order[0]
 
     def score(self, outputs: Sequence[Output], strict: bool) -> Analysis:
-        """Scores outputs as given, like `analyzeSharedOutputs` followed by `englishAnalysis`."""
+        """Scores outputs like `analyzeSharedOutputs` followed by `englishAnalysis`; numbers past the requested count are not ranked."""
         parsed = [parse_numbers(o["text"]) for o in outputs]
         diagnostics = []
         for index, (output, numbers) in enumerate(zip(outputs, parsed)):
@@ -56,7 +56,9 @@ class Scorer:
             diagnostics.append({"index": index, "parsed_numbers": len(numbers), "minimum_numbers": minimum,
                                 "accepted": len(numbers) >= minimum,
                                 "raw_out_of_range_count": raw_out_of_range_count(output["text"])})
-        accepted = [numbers for numbers, d in zip(parsed, diagnostics) if d["accepted"]]
+        # Diagnostics count what was written; the ranking sees what enrollment kept of every reference answer.
+        scored = [numbers[:o["expected_count"] or None] for numbers, o in zip(parsed, outputs)]
+        accepted = [numbers for numbers, d in zip(scored, diagnostics) if d["accepted"]]
         used = len(accepted)
         sequence = _sequence_shape(accepted) if used else None
         analysis: dict[str, Any] = {
@@ -92,7 +94,7 @@ class Scorer:
                 "complete-three-answers")}
         if not sequence["model_like"]:
             return {**analysis, **not_model}
-        scores = self.ranker.rank(parsed)
+        scores = self.ranker.rank(scored)
         calibrated_scores = self.ranker.calibrate(scores)
         ranking = scores.tolist()
         probabilities = None if calibrated_scores is None else calibrated_scores.tolist()

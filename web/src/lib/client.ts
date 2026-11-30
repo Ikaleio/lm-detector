@@ -4,7 +4,7 @@ import { coded, endpoint, testApi as testApiShared, type CompletionTransport } f
 import { assertTokenizerBank, type TokenizerBank } from '@fingerpoint/shared/tokenizer-bank'
 import { probeTokenizer as probeTokenizerShared, tokenizerReport, type TokenizerRun } from '@fingerpoint/shared/tokenizer-probe'
 import { generateChallenges } from '@fingerpoint/shared/challenge-browser.js'
-import { parseNumbers } from '@fingerpoint/shared/fingerprint-core.js'
+import { parseNumbers, requestedNumbers } from '@fingerpoint/shared/fingerprint-core.js'
 import { analyzeSharedOutputs } from '@fingerpoint/shared/shared-detector'
 import { paletteCells, paletteCoordinates, type FingerprintPalette } from '@fingerpoint/shared/palette'
 import type { Analysis, ApiConfig, Bank, Challenge, CollectionProgress, Output } from '@fingerpoint/shared/types'
@@ -60,7 +60,7 @@ export function loadPalette():Promise<FingerprintPalette>{
 }
 /** Palette of the answers the analysis accepted, mapped like the library palettes; null when none was accepted. */
 export async function answerPalette(outputs:Output[],analysis:Analysis):Promise<string[]|null>{
-  const answers=outputs.filter((_,i)=>analysis.diagnostics[i]?.accepted).map(output=>parseNumbers(output.text))
+  const answers=outputs.filter((_,i)=>analysis.diagnostics[i]?.accepted).map(output=>requestedNumbers(parseNumbers(output.text),output.expected_count))
   if(!answers.length)return null
   const palette=await loadPalette()
   return paletteCells(paletteCoordinates(answers,palette),palette)

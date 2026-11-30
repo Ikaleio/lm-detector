@@ -74,7 +74,7 @@ Each round generates `--count` random challenges with the shared challenge gener
     A streaming sample stops after it receives the requested number of complete integers. The interface marks it **Capped**. JSON responses with excess numbers are trimmed after receipt. The raw text received before cancellation remains in the sample record. An incomplete final integer does not trigger truncation. One or two valid samples still produce a ranking, but without confidence scores. Confidence calibration requires three valid samples.
   </Tab>
   <Tab value="Strict mode">
-    Requires `--count 3`, disables the client count limit, and waits for complete responses. Scoring runs only if all three samples succeed. Combining `--strict` with `--count 1` or `--count 2` is rejected before any requests are sent. Provider token limits still apply.
+    Requires `--count 3`, disables the client count limit, and waits for complete responses. Scoring runs only if all three samples succeed. When an answer runs past the requested count, the full text is saved and the ranking uses only its first `expected_count` valid integers. Combining `--strict` with `--count 1` or `--count 2` is rejected before any requests are sent. Provider token limits still apply.
   </Tab>
 </Tabs>
 

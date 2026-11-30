@@ -73,6 +73,12 @@ pub(crate) fn minimum_numbers(expected: u64) -> u64 {
     80.max((expected as f64 * 0.55).ceil() as u64)
 }
 
+/// The part of an answer that enters the fingerprint: its first `expected` valid numbers.
+/// Enrollment cuts reference answers the same way.
+pub(crate) fn requested_numbers(numbers: &[u32], expected: u64) -> &[u32] {
+    if expected > 0 && numbers.len() as u64 > expected { &numbers[..expected as usize] } else { numbers }
+}
+
 fn sum(values: &[f64]) -> f64 {
     values.iter().fold(0.0, |total, value| total + value)
 }

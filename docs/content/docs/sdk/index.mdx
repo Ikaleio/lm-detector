@@ -161,7 +161,7 @@ print(result["error"] or result["analysis"]["prediction"])
 | `unscorable` | 没有有效回答，或严格模式下不足三条 | 没有排名 |
 | `not_model` | 数字的变化方式不像语言模型写的 | 没有排名，见[语言模型回答检查](../principles/ranking.mdx#sequence-check) |
 
-一条回答至少要有 `max(80, ceil(expected_count × 0.55))` 个 1–355 之间的整数才算有效。宽松模式下超出 `expected_count` 的部分会被截掉；严格模式不截断，要求三条完整的回答。
+一条回答至少要有 `max(80, ceil(expected_count × 0.55))` 个 1–355 之间的整数才算有效。两种模式的排名都只使用前 `expected_count` 个整数；严格模式另外要求三条完整的回答。
 
 <Callout type="warn" title="排名不是身份证明">
   结果是参考库内的封闭集合排序。不在库里的模型也会得到一个“最像”的候选，`probability` 只在库内模型之间比较。判断渠道是否可信时，请固定请求参数、重复多轮，并结合其他证据。

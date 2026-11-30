@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile, stat, rm } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { constants, zstdCompressSync } from 'node:zlib'
 import { decodeDetector } from '@fingerpoint/shared/detector-codec'
-import { parseNumbers } from '@fingerpoint/shared/fingerprint-core.js'
+import { parseNumbers, requestedNumbers } from '@fingerpoint/shared/fingerprint-core.js'
 import { paletteCells, paletteCoordinates, type FingerprintPalette } from '@fingerpoint/shared/palette'
 import { redactPrivateMetadata } from '@fingerpoint/shared/privacy'
 import { parseReference, referenceSamples } from '@fingerpoint/shared/reference'
@@ -31,7 +31,7 @@ const addedAt = new Map<string, number>()
 const updatedAt = new Map<string, number>()
 for (const { batch, sample } of referenceSamples(batches)) {
   sampleCounts.set(batch.model.id, (sampleCounts.get(batch.model.id) ?? 0) + 1)
-  const numbers = parseNumbers(sample.text)
+  const numbers = requestedNumbers(parseNumbers(sample.text), sample.expected_count)
   if (numbers.length >= 80) answers.set(batch.model.id, [...answers.get(batch.model.id) ?? [], numbers])
   const time = Date.parse(batch.created_at ?? sample.started_at ?? sample.finished_at ?? '')
   if (time < (addedAt.get(batch.model.id) ?? Infinity)) addedAt.set(batch.model.id, time)
