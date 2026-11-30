@@ -55,6 +55,13 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 ## Change log
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-01 Restore SWE-2.1" id="2026-12-01-restore-swe-2-1">
+    Now that reference and detected answers are cut alike, the `swe-2.1` reference batch is back in the active bank. The reference file is byte for byte identical to the one before the removal. The bank contains 78 fingerprint identities and 2,953 answers.
+
+    After retraining, nested held-out top-1 is 871/936 and temperature τ is 4.770. Every first-ranked model is identical across the same 154 previously complete holdout groups: top-1 stays at 141 and top-3 at 151. Both SWE-2.1 holdout groups rank it first, with confidence 0.74 and 0.97. Evaluation covers 156 of 158 groups and 468 of 474 answers.
+
+    `kimi-k3.1-pro` and SWE-2.1 remain close. Of the 15 `kimi-k3.1-pro` groups on hand (2 holdout groups and 13 collected on December 1), none is ranked as SWE-2.1: 14 rank `kimi-k3.1-pro` first and 1 is ranked as `kimi-k3`. SWE-2.1 comes second in 6 of them, and the lowest `kimi-k3.1-pro` confidence is 0.83.
+  </Accordion>
   <Accordion title="2026-12-01 Use the first N integers of reference and detected answers alike" id="2026-12-01-reference-cut">
     The bank now keeps only the first `expected_count` valid integers of every reference answer, and scoring uses only the first `expected_count` of every detected answer. `unified_reference.jsonl` still stores the full text. The bank still contains 77 fingerprint identities and 2,917 answers.
 
@@ -62,7 +69,7 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 
     After rebuilding and retraining, top-1 on the same 154 complete holdout groups rises from 138 to 141. Top-3 stays at 151 and family hits rise from 151 to 152. Both `deepseek-v4-flash-0731` groups and one group each of `deepseek-v4.1-flash` and `deepseek-v3.2` are now ranked correctly; one `deepseek-v4-pro` group moves to `deepseek-v4-pro-0813`. The confidence of the two `kimi-k3.1-pro` groups rises to 0.99 and 0.97. The binary NLL of the top-candidate confidence falls from 0.168 to 0.163, and its ECE from 0.053 to 0.049. Nested held-out top-1 within the bank is 861/924, previously 860/924, with temperature τ = 4.769.
 
-    Another 142 groups of enrolled models took no part in this change: 65 from September 14, 72 collected on December 1, and 5 `kimi-k3.1-pro` groups collected after the problem was found. Top-1 on the first two sets is 116 before and after: one `claude-haiku-4.5` group is now correct, one `gemini-3.7-flash` group moves to `gemini-3.8-flash`, and one `kimi-k3.1-pro` group from December 1 is ranked as `kimi-k3` both times. Of the 5 new `kimi-k3.1-pro` groups, only 2 ranked it first before the change; the other 3 were ranked as `gemini-4-carbon` or `qwen3.8-omni-flash`. After the change all 5 are correct, each with confidence of at least 0.99.
+    Another 148 groups of enrolled models took no part in this change: 65 from September 14, 72 collected on December 1, and 11 `kimi-k3.1-pro` groups collected after the problem was found. Top-1 on the first two sets is 116 before and after: one `claude-haiku-4.5` group is now correct, one `gemini-3.7-flash` group moves to `gemini-3.8-flash`, and one `kimi-k3.1-pro` group from December 1 is ranked as `kimi-k3` both times. Of the 11 new `kimi-k3.1-pro` groups, only 3 ranked it first before the change; the other 8 were ranked as `qwen3.8-omni-flash`, `hy4`, `kimi-k3`, or `gemini-4-carbon`. After the change all 11 are correct, each with confidence of at least 0.94.
 
     The fingerprint palette also reads only the first N integers, which changes the palette of 64 of the 77 models. `fingerprint_palette.json` was not refitted.
 
