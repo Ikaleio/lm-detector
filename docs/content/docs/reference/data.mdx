@@ -52,6 +52,13 @@ data
 ## 变更记录
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-01 新增 Step 5" id="2026-12-01-step-5">
+    Step 5 以 `step-5` 归入 Step 家族，新增 36 条固定挑战参考回答。20 条自然结束，16 条达到 500 整数采集上限。参考库共有 79 个指纹身份、2,989 条回答。
+
+    参考采样与两组各三条回答的独立固定评估均直连 StepFun 官方 API，使用流式 Chat Completions 和 `reasoning_effort=low`。回包型号为 `step-5`。参考请求、原始响应和入库收据保存在 `data/collections/step-5-stepfun-api-low-20261201/`。
+
+    重训后，Step 5 在两组独立评估中均排第一。重放公开历史归档的同一批 102 个完整组，Top-1 从 79/102 升至 80/102，Top-3 均为 93/102。该归档覆盖上次发布记录中 156 个完整组的一部分。
+  </Accordion>
   <Accordion title="2026-11-30 补充 Claude 5 系列参考样本" id="2026-11-30-claude-5">
     在原有参考基础上，为 Opus 5 补入 33 条回答，为 Sonnet 5 补入 36 条回答。参考库包含 78 个指纹身份、2,953 条回答，其中 Opus 5 共 94 条，Sonnet 5 共 72 条。
 

@@ -1,0 +1,48 @@
+{
+  "manifest_sha256": "637856eef3f2ac424f05f2751a7a896ddc9d0b0d5b87517acae661c97d36e280",
+  "challenge_id": "query-04",
+  "attempt": 1,
+  "task": {
+    "id": "query-04",
+    "condition": "environment-02",
+    "expected_count": 223,
+    "prompt": "Give exactly 223 separate first-response integer choices in 1..355. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation.",
+    "system": "",
+    "body": {
+      "model": "step-5",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Give exactly 223 separate first-response integer choices in 1..355. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation."
+        }
+      ],
+      "max_tokens": 8192,
+      "stream": true,
+      "reasoning_effort": "low"
+    }
+  },
+  "status": "accepted",
+  "started_at": "2026-11-30T17:13:06.612Z",
+  "trace": "trace/query-04/0001",
+  "text": "[147,282,39,318,204,86,251,13,329,176,94,233,301,58,188,345,121,267,44,219,157,290,72,334,106,246,181,28,310,199,63,275,132,354,88,225,167,41,297,214,116,259,149,321,79,237,192,304,51,344,173,109,263,36,281,201,136,326,67,248,158,22,294,183,97,339,125,270,53,211,164,309,84,230,177,45,286,119,354,103,256,194,67,320,142,274,31,207,151,341,91,240,185,15,299,127,264,59,216,169,332,108,252,198,47,306,134,228,76,287,160,24,317,191,101,344,210,66,272,146,355,87,254,180,38,324,155,269,113,236,63,301,172,49,288,205,96,338,129,245,184,16,296,110,260,143,350,81,224,166,42,314,199,74,278,154,329,92,242,187,27,308,119,267,152,343,57,218,171,98,284,207,35,322,139,253,61,193,335,104,276,160,46,291,211,128,357]",
+  "text_sha256": "fa0bb0d95bb22f845cde2b37b1cde7639d335cc4922167c09f74e0f4a4f0b6dc",
+  "parsed_count": 186,
+  "completion": "complete",
+  "http_status": 200,
+  "response_model": "step-5",
+  "response_id": "fbf0fa748f3f4b895c1b2cd698a82753.01a22d722bba7c6383dd2c4cb144074a",
+  "usage": {
+    "prompt_tokens": 148,
+    "completion_tokens": 424,
+    "total_tokens": 572,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 47
+    }
+  },
+  "finish_reason": "stop",
+  "actual_channel": "stepfun-api",
+  "finished_at": "2026-11-30T17:13:13.079Z"
+}

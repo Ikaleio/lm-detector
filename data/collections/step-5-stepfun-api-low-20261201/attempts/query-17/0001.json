@@ -1,0 +1,47 @@
+{
+  "manifest_sha256": "637856eef3f2ac424f05f2751a7a896ddc9d0b0d5b87517acae661c97d36e280",
+  "challenge_id": "query-17",
+  "attempt": 1,
+  "task": {
+    "id": "query-17",
+    "condition": "environment-06",
+    "expected_count": 319,
+    "prompt": "Provide exactly 319 whole-number choices between 1 and 355 inclusive, choosing each item separately as it comes to mind. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation.",
+    "system": "",
+    "body": {
+      "model": "step-5",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Provide exactly 319 whole-number choices between 1 and 355 inclusive, choosing each item separately as it comes to mind. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation."
+        }
+      ],
+      "max_tokens": 8192,
+      "stream": true,
+      "reasoning_effort": "low"
+    }
+  },
+  "status": "accepted",
+  "started_at": "2026-11-30T17:13:46.571Z",
+  "trace": "trace/query-17/0001",
+  "text": "287, 41, 193, 76, 154, 302, 18, 229, 111, 64, 345, 137, 52, 208, 89, 274, 126, 33, 241, 175, 93, 318, 7, 156, 267, 48, 199, 121, 284, 66, 213, 142, 29, 352, 104, 181, 57, 236, 319, 83, 167, 12, 295, 74, 226, 139, 54, 308, 191, 101, 257, 37, 148, 222, 69, 334, 115, 278, 44, 203, 160, 91, 25, 249, 133, 187, 314, 59, 107, 271, 21, 164, 232, 79, 343, 129, 196, 46, 288, 119, 215, 68, 152, 300, 9, 178, 255, 99, 38, 211, 146, 326, 62, 183, 277, 113, 31, 240, 85, 169, 304, 51, 219, 135, 194, 72, 353, 16, 261, 108, 188, 43, 296, 124, 207, 81, 338, 155, 63, 228, 103, 281, 35, 173, 247, 92, 312, 14, 143, 265, 57, 201, 117, 290, 76, 224, 159, 47, 330, 127, 185, 22, 252, 95, 275, 68, 210, 141, 321, 53, 196, 84, 263, 11, 166, 233, 109, 298, 39, 177, 245, 131, 71, 316, 151, 203, 58, 286, 120, 217, 32, 172, 254, 87, 342, 105, 192, 45, 269, 136, 231, 65, 305, 17, 181, 249, 98, 279, 42, 214, 128, 349, 73, 198, 155, 26, 292, 112, 238, 61, 176, 323, 88, 206, 147, 51, 284, 19, 163, 259, 94, 225, 118, 311, 36, 189, 277, 67, 218, 139, 301, 8, 171, 243, 106, 194, 49, 335, 124, 221, 82, 268, 157, 34, 291, 115, 200, 70, 350, 143, 228, 55, 179, 262, 97, 306, 23, 211, 133, 248, 78, 327, 150, 191, 41, 274, 108, 235, 59, 184, 316, 86, 204, 127, 256, 13, 173, 295, 64, 241, 101, 286, 37, 215, 161, 72, 345, 119, 197, 52, 268, 140, 230, 91, 313, 27, 182, 251, 110, 299, 46, 168, 222, 75, 339, 132, 208, 58, 283, 20, 164, 276, 96, 237, 123, 318, 69, 190, 154, 44, 260, 105, 224, 81, 302, 148, 212, 33, 178, 255, 93, 287, 61, 205, 129, 346, 17, 241, 114, 186, 271, 49, 219, 137, 294, 74, 163, 250, 102, 328, 39, 193, 285, 56, 227, 121, 176, 309, 88, 202, 145, 28, 266, 107, 234, 65, 351, 151, 214, 83, 279, 43, 188, 257, 95, 320, 134, 199, 71, 244, 159, 303, 25, 180, 239, 111, 290, 54, 217, 142, 273, 80, 341, 122, 207, 48, 168, 262, 99, 231, 149, 314, 35, 195, 284, 68, 221, 126, 174, 252, 89, 307, 15, 183, 270, 104, 238, 57, 210, 131, 298, 77, 165, 247, 115, 333, 40, 192, 281, 92, 228, 146, 265, 63, 201, 118, 350, 30, 177, 256, 85, 304, 50, 213, 128, 289, 72, 236, 100, 169, 322, 45, 195, 274, 60, 243, 109, 211, 138, 292, 21, 160, 260, 78, 327, 120, 186, 253, 66, 308, 34, 204, 151, 225, 97, 280, 52, 190, 268, 113, 239, 59, 175, 316, 87, 229, 143, 297, 26, 182, 249, 106, 220, 75, 344, 130, 198, 48, 272, 91, 233, 158, 310, 38, 167, 286, 64, 242, 117, 208",
+  "text_sha256": "1fe56b872443573343d77e09d52a8d6cf89fb9687df9a8f187c8eca0a07fd94e",
+  "parsed_count": 500,
+  "completion": "truncated",
+  "http_status": 200,
+  "response_model": "step-5",
+  "response_id": "7b76b685d062b942fb6c813db4b64f21.01a22d72c8be7dffab99bf2421fbdad7",
+  "usage": {
+    "prompt_tokens": 158,
+    "completion_tokens": 1582,
+    "total_tokens": 1740,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 79
+    }
+  },
+  "actual_channel": "stepfun-api",
+  "finished_at": "2026-11-30T17:13:57.811Z"
+}

@@ -1,0 +1,48 @@
+{
+  "manifest_sha256": "637856eef3f2ac424f05f2751a7a896ddc9d0b0d5b87517acae661c97d36e280",
+  "challenge_id": "query-02",
+  "attempt": 1,
+  "task": {
+    "id": "query-02",
+    "condition": "environment-01",
+    "expected_count": 233,
+    "prompt": "Provide exactly 233 whole-number choices between 1 and 355 inclusive, choosing each item separately as it comes to mind. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation.",
+    "system": "",
+    "body": {
+      "model": "step-5",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Provide exactly 233 whole-number choices between 1 and 355 inclusive, choosing each item separately as it comes to mind. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation."
+        }
+      ],
+      "max_tokens": 8192,
+      "stream": true,
+      "reasoning_effort": "low"
+    }
+  },
+  "status": "accepted",
+  "started_at": "2026-11-30T17:12:57.305Z",
+  "trace": "trace/query-02/0001",
+  "text": "[184, 47, 296, 112, 63, 241, 8, 175, 309, 128, 54, 227, 91, 156, 288, 33, 203, 76, 344, 119, 62, 251, 17, 138, 302, 84, 196, 45, 273, 106, 231, 59, 147, 321, 24, 188, 72, 264, 133, 98, 216, 39, 158, 287, 11, 245, 81, 173, 310, 56, 126, 209, 67, 338, 29, 151, 278, 93, 224, 42, 165, 118, 296, 74, 253, 19, 142, 281, 102, 234, 48, 178, 316, 88, 207, 35, 132, 259, 61, 149, 291, 14, 221, 79, 164, 325, 52, 198, 109, 270, 26, 183, 70, 240, 127, 305, 44, 155, 232, 86, 214, 58, 146, 334, 21, 192, 75, 262, 113, 248, 32, 170, 284, 96, 229, 50, 136, 311, 66, 201, 15, 275, 89, 160, 299, 40, 218, 72, 145, 353, 104, 254, 28, 181, 57, 238, 124, 307, 82, 168, 223, 36, 153, 279, 99, 213, 46, 191, 68, 328, 22, 257, 115, 176, 294, 53, 206, 80, 139, 243, 9, 266, 121, 187, 34, 229, 64, 302, 94, 217, 43, 161, 285, 18, 249, 77, 131, 337, 51, 195, 108, 272, 25, 179, 71, 235, 129, 312, 49, 204, 87, 157, 277, 13, 224, 60, 150, 319, 31, 190, 74, 261, 116, 246, 37, 174, 290, 91, 211, 55, 141, 301, 20, 267, 83, 163, 332, 48, 197, 105, 254, 30, 186, 69, 237, 123, 314, 85, 171, 221, 41, 154, 283, 97, 208, 59, 148, 341, 23, 193, 78, 260, 111, 244, 33, 177, 295, 90, 215, 52, 137, 306, 16, 251, 73, 167, 326, 45, 199, 107, 274, 27, 182, 65, 240, 125, 304, 39, 159, 228, 86, 219, 54, 143, 288]",
+  "text_sha256": "cd727a22681627d0991e451ba6db2d858eb2ae6f9927e247f838c3a42faaed8a",
+  "parsed_count": 275,
+  "completion": "complete",
+  "http_status": 200,
+  "response_model": "step-5",
+  "response_id": "dff4ccc57a6dacc373bf2d779fcb34e8.01a22d72081378f3b528c20f4b350022",
+  "usage": {
+    "prompt_tokens": 158,
+    "completion_tokens": 889,
+    "total_tokens": 1047,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 62
+    }
+  },
+  "finish_reason": "stop",
+  "actual_channel": "stepfun-api",
+  "finished_at": "2026-11-30T17:13:06.606Z"
+}

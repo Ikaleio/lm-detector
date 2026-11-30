@@ -52,6 +52,13 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 ## Change log
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-01 Add Step 5" id="2026-12-01-step-5">
+    Step 5 joins the Step family as `step-5` with 36 fixed-challenge reference answers. Of those, 20 completed naturally and 16 reached the 500-integer collection limit. The bank contains 79 fingerprint identities and 2,989 answers.
+
+    Reference sampling and the two independent fixed evaluation groups of three answers each used streaming Chat Completions with `reasoning_effort=low` directly through the official StepFun API. Responses reported `step-5`. Reference requests, raw responses, and the enrollment receipt are stored in `data/collections/step-5-stepfun-api-low-20261201/`.
+
+    After retraining, Step 5 ranked first in both independent evaluation groups. Replaying the same 102 complete groups from the public historical archive yielded 79/102 top-1 hits before retraining and 80/102 after it, with 93/102 top-3 hits in both runs. The archive covers a subset of the 156 complete groups reported for the previous release.
+  </Accordion>
   <Accordion title="2026-11-30 Expand the Claude 5 reference sets" id="2026-11-30-claude-5">
     Opus 5 adds 33 answers and Sonnet 5 adds 36 answers to their existing references. The bank contains 78 identities and 2,953 answers, including 94 Opus 5 references and 72 Sonnet 5 references.
 
