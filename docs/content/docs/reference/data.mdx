@@ -55,6 +55,13 @@ data
 ## 变更记录
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-01 新增 Step 5" id="2026-12-01-step-5">
+    正式版 `step-5` 与 `step-5-preview` 分别作为 Step 家族的两个指纹身份。新增 36 条参考回答后，库中共有 79 个身份、3,421 条参考回答。
+
+    参考采样与两组各三条回答的固定评估均通过 OpenRouter 请求 `stepfun/step-5`，固定 `stepfun/fp8` 路由并关闭回退，使用流式 Chat Completions 和 `low` 推理档位。23 条参考回答自然结束，13 条达到采样器的 500 个整数上限。第 16 题首轮只生成 97 个有效整数，第二次通过。全部 37 次参考请求及原始回包保存在 `data/collections/step-5-openrouter-stepfun-fp8-low-20261201/`。
+
+    重训后，Step 5 和 Step 5 Preview 各自的两组三回答评估均将对应版本排在第一。156 个旧完整组的首选逐组一致，Top-1 仍命中 144 组，Top-3 仍命中 153 组。全库固定评估覆盖 158/160 组、474/480 条回答。
+  </Accordion>
   <Accordion title="2026-12-01 重新拟合指纹色图参数" id="2026-12-01-fingerprint-palette-refit">
     `fingerprint_palette.json` 在当前 78 个指纹身份、3,385 条参考回答上重新拟合，所有型号的色图随之改变。拟合方法和文件格式不变。
 

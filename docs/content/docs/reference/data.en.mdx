@@ -55,6 +55,13 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 ## Change log
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-01 Add Step 5" id="2026-12-01-step-5">
+    The released `step-5` and `step-5-preview` have separate fingerprint identities in the Step family. The 36 new reference answers bring the bank to 79 identities and 3,421 reference answers.
+
+    The reference requests and both three-answer holdout groups used `stepfun/step-5` through OpenRouter, pinned to `stepfun/fp8` with fallback disabled, using streaming Chat Completions and `low` reasoning effort. Of the reference answers, 23 finished naturally and 13 reached the sampler’s cap of 500 integers. Challenge 16 produced only 97 valid integers on its first attempt and passed on its second. All 37 reference requests and their raw responses are in `data/collections/step-5-openrouter-stepfun-fp8-low-20261201/`.
+
+    After retraining, both Step 5 holdout groups ranked Step 5 first, and both Preview groups ranked Preview first. All 156 previously complete groups kept the same first candidate, with 144 top-1 and 153 top-3 hits. The fixed evaluation covers 158 of 160 groups and 474 of 480 answers.
+  </Accordion>
   <Accordion title="2026-12-01 Refit the fingerprint palette parameters" id="2026-12-01-fingerprint-palette-refit">
     `fingerprint_palette.json` was refitted on the current 78 fingerprint identities and 3,385 reference answers, so the palette of every model changes. The fitting method and the file format are unchanged.
 

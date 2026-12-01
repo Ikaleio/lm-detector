@@ -1,0 +1,43 @@
+{
+  "manifest_sha256": "67a0fc99f8f46e0160c65f340bb3cd6aca9edef3426e432d5756fe0220a1991e",
+  "challenge_id": "query-14",
+  "attempt": 1,
+  "task": {
+    "id": "query-14",
+    "condition": "environment-05",
+    "expected_count": 315,
+    "prompt": "Provide exactly 315 whole-number choices between 1 and 355 inclusive, choosing each item separately as it comes to mind. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Separate values clearly, start with the first value, and output the complete sequence without explanation.",
+    "system": "",
+    "body": {
+      "model": "stepfun/step-5",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Provide exactly 315 whole-number choices between 1 and 355 inclusive, choosing each item separately as it comes to mind. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Separate values clearly, start with the first value, and output the complete sequence without explanation."
+        }
+      ],
+      "max_tokens": 8192,
+      "stream": true,
+      "reasoning_effort": "low",
+      "provider": {
+        "only": [
+          "stepfun/fp8"
+        ],
+        "allow_fallbacks": false
+      }
+    }
+  },
+  "status": "accepted",
+  "started_at": "2026-12-01T07:24:56.021Z",
+  "trace": "trace/query-14/0001",
+  "text": "82, 341, 17, 206, 129, 54, 303, 188, 71, 245, 112, 8, 276, 163, 39, 227, 94, 318, 145, 62, 199, 284, 36, 173, 241, 107, 55, 332, 121, 18, 267, 154, 89, 213, 46, 298, 134, 76, 181, 253, 23, 116, 345, 204, 67, 149, 31, 279, 102, 196, 58, 237, 165, 13, 324, 83, 221, 140, 48, 307, 177, 65, 252, 119, 29, 287, 158, 202, 91, 42, 266, 133, 350, 108, 190, 74, 311, 151, 56, 234, 126, 21, 294, 172, 97, 216, 64, 148, 282, 11, 208, 84, 339, 137, 47, 259, 103, 185, 33, 229, 69, 315, 161, 92, 248, 14, 197, 113, 275, 53, 143, 321, 80, 239, 170, 26, 301, 105, 219, 60, 156, 352, 41, 128, 281, 96, 188, 68, 246, 117, 19, 290, 147, 210, 77, 263, 135, 36, 178, 324, 88, 202, 50, 257, 110, 296, 153, 72, 233, 9, 191, 61, 310, 140, 45, 224, 166, 99, 278, 125, 34, 204, 85, 342, 174, 57, 242, 118, 12, 272, 152, 196, 79, 329, 103, 217, 49, 159, 286, 131, 24, 181, 67, 254, 112, 301, 144, 86, 226, 39, 169, 293, 107, 208, 59, 337, 123, 46, 189, 264, 93, 155, 30, 211, 74, 283, 138, 17, 248, 101, 195, 63, 320, 150, 35, 276, 120, 232, 82, 177, 54, 305, 146, 215, 27, 109, 261, 71, 194, 129, 348, 43, 158, 287, 95, 221, 60, 183, 252, 16, 298, 134, 78, 242, 111, 20, 169, 314, 89, 203, 52, 276, 149, 98, 231, 64, 351, 175, 105, 37, 225, 127, 291, 156, 83, 198, 45, 265, 115, 309, 186, 55, 143, 279, 22, 209, 72, 333, 164, 99, 246, 131, 31, 192, 270, 108, 353, 61, 151, 284, 119, 40, 200, 76, 257, 137, 12, 218, 173, 88, 305, 147, 66, 235, 104, 28, 180, 267, 93, 325, 153, 50, 214, 124, 296, 162, 81, 239, 18, 190, 344, 113, 274, 58, 202, 141, 75, 255, 109, 33, 221, 168, 49, 309, 132, 87, 196, 263, 15, 146, 286, 102, 234, 69, 179, 321, 121, 38, 208, 160, 92, 277, 54, 150, 241, 111, 350, 185, 24, 227, 95, 301, 65, 174, 128, 43, 250, 158, 21, 289, 117, 203, 84, 338, 139, 57, 212, 281, 99, 156, 34, 194, 272, 73, 312, 145, 11, 229, 106, 260, 182, 47, 326, 124, 86, 216, 151, 63, 243, 101, 294, 171, 29, 199, 268, 114, 354, 78, 187, 52, 249, 137, 310, 91, 166, 25, 210, 275, 142, 68, 231, 108, 42, 169, 320, 122, 288, 59, 197, 80, 253, 135, 343, 16, 223, 153, 282, 97, 36, 205, 70, 316, 181, 110, 248, 51, 144, 263, 22, 191, 327, 133, 61, 179, 254, 93, 12, 238, 154, 304, 116, 202, 45, 173, 285, 107, 219, 74, 340, 164, 31, 128, 269, 87, 196, 149, 300, 55, 184, 245, 17, 289, 119, 67, 209, 159, 38, 274, 103, 333, 176, 83, 227, 141, 261, 94, 314, 48, 187, 281",
+  "text_sha256": "1705085db5a2377dbde7fe9571dc350779ac1313c791d9f7f111fdacd9e33a41",
+  "parsed_count": 500,
+  "completion": "truncated",
+  "http_status": 200,
+  "response_model": "stepfun/step-5",
+  "response_id": "gen-1796109896-NbU0Q2TMPQ9ukk6i6GO7",
+  "provider_reported": "StepFun",
+  "actual_channel": "openrouter/stepfun/fp8",
+  "finished_at": "2026-12-01T07:25:08.290Z"
+}
