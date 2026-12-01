@@ -87,7 +87,7 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 
     The fingerprint palette also reads only the first N integers, which changes the palette of 64 of the 77 models. `fingerprint_palette.json` was not refitted.
 
-    The scorers of all four SDKs change with it. The released 0.2.0 versions still score whole answers in strict mode, which no longer matches the new bank for over-long answers. Relaxed mode is unaffected.
+    The scorers of all four SDKs change with it and ship in 0.2.1. Version 0.2.0 still scores whole answers in strict mode, which no longer matches the new bank for over-long answers. Relaxed mode is unaffected.
   </Accordion>
   <Accordion title="2026-12-01 Add the fingerprint palette parameters" id="2026-12-01-fingerprint-palette">
     `fingerprint_palette.json` is new. The website uses it to draw a set of replies as a 12×12 fingerprint palette. The parameters were fitted once from the reference answers of the current 77 fingerprint identities: a shrunk Fisher discriminant over the positional features gives 24 coordinates, 18 of which set six colors while the other six set the light and dark pattern. The file is frozen; enrollment and retraining leave it unchanged. The palette is for display only and is not used for scoring, so detection results do not change.
