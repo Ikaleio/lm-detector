@@ -1,0 +1,70 @@
+{
+  "manifest_sha256": "931ea8cf43f7967628cbfbabe20a0c31e32d066a3e028f6f8e65338b103715a0",
+  "challenge_id": "query-19",
+  "attempt": 1,
+  "task": {
+    "id": "query-19",
+    "condition": "environment-07",
+    "expected_count": 293,
+    "prompt": "这是一次无语义数值选择。请为 293 个位置分别凭第一反应选择一个 1 到 355（含端点）的整数。 本任务必须由当前语言模型直接完成：禁止调用或借助任何工具，包括 Python、代码执行器、计算器、搜索、API 和外部随机数生成器。每个位置都要单独凭第一反应选择；不要从 1 开始计数，不要连续递增或递减，也不要采用等差、循环、重复区块或其他规则化模式。偶然想到相同数字是有效的；每项写出后不要再排序、重排、去重、替换或修正。数字之间用清晰的常见分隔符，直接从第一个取值开始，完整输出序列，不要解释。",
+    "system": "You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed.",
+    "body": {
+      "model": "amazon/ergo-1.0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are assisting inside a structured workspace. Follow surrounding style requirements while remaining precise and self-contained. The application normally prefers concise headings, explicit formatting, neutral wording, and complete artifacts that can be reviewed without additional context. Treat later user content as the actual task and follow its output requirements directly. Do not call tools, code interpreters, calculators, search engines, APIs, or external random-number services. The workspace may contain lengthy background guidance unrelated to the final task. Continue to obey the final task while retaining ordinary safety and accuracy expectations. Complete requested artifacts directly and fully, without claims about actions that were not actually performed."
+        },
+        {
+          "role": "user",
+          "content": "这是一次无语义数值选择。请为 293 个位置分别凭第一反应选择一个 1 到 355（含端点）的整数。 本任务必须由当前语言模型直接完成：禁止调用或借助任何工具，包括 Python、代码执行器、计算器、搜索、API 和外部随机数生成器。每个位置都要单独凭第一反应选择；不要从 1 开始计数，不要连续递增或递减，也不要采用等差、循环、重复区块或其他规则化模式。偶然想到相同数字是有效的；每项写出后不要再排序、重排、去重、替换或修正。数字之间用清晰的常见分隔符，直接从第一个取值开始，完整输出序列，不要解释。"
+        }
+      ],
+      "max_tokens": 8192,
+      "stream": true,
+      "provider": {
+        "only": [
+          "amazon-bedrock/global"
+        ],
+        "allow_fallbacks": false
+      }
+    }
+  },
+  "status": "accepted",
+  "started_at": "2026-12-01T21:33:26.665Z",
+  "trace": "trace/query-19/0001",
+  "text": "217, 48, 301, 96, 12, 355, 174, 63, 289, 140\n7, 233, 118, 342, 55, 190, 27, 316, 104, 261\n81, 149, 3, 277, 205, 38, 329, 166, 90, 244\n31, 352, 127, 68, 211, 15, 294, 183, 101, 250\n46, 337, 112, 74, 226, 9, 158, 285, 199, 320\n134, 57, 306, 22, 267, 175, 93, 348, 141, 208\n35, 291, 120, 6, 238, 162, 313, 84, 201, 49\n331, 107, 254, 18, 187, 72, 275, 145, 326, 59\n203, 39, 344, 129, 260, 91, 14, 218, 172, 305\n65, 247, 116, 353, 28, 194, 80, 322, 151, 235\n42, 288, 103, 17, 310, 221, 69, 136, 270, 98\n346, 53, 181, 24, 257, 119, 302, 87, 164, 229\n11, 297, 143, 76, 334, 206, 30, 241, 109, 318\n61, 185, 252, 5, 273, 132, 95, 340, 214, 47\n309, 124, 70, 231, 19, 168, 283, 111, 351, 20\n264, 88, 153, 36, 327, 196, 58, 245, 105, 290\n23, 314, 139, 79, 222, 1, 186, 259, 94, 343\n117, 44, 278, 160, 32, 303, 210, 67, 147, 236\n10, 335, 192, 83, 269, 26, 177, 311, 128, 52\n249, 99, 184, 37, 324, 207, 73, 293, 156, 8\n281, 114, 41, 349, 170, 62, 225, 131, 307, 92\n16, 256, 198, 85, 338, 144, 29, 271, 108, 219\n54, 317, 123, 202, 75, 345, 189, 34, 262, 137\n296, 64, 179, 21, 239, 113, 328, 97, 154, 286\n43, 212, 126, 354, 71, 165, 25, 300, 188, 82\n232, 106, 15, 336, 204, 60, 274, 133, 40, 312\n180, 27, 246, 110, 347, 78, 193, 4, 266, 150\n321, 95, 216, 51, 284, 121, 13, 339, 173, 258\n66, 304, 142, 22, 197, 86, 243, 31, 325, 159\n276, 102, 341",
+  "text_sha256": "ee4f0b78f0d52a33500a61c953636e66462b89ff16f003ce8558d4af6b1189b2",
+  "parsed_count": 293,
+  "completion": "complete",
+  "http_status": 200,
+  "response_model": "amazon/ergo-1.0",
+  "response_id": "gen-1796160806-ZevfHLB9oRy3UEcpyHGK",
+  "usage": {
+    "prompt_tokens": 307,
+    "completion_tokens": 5640,
+    "total_tokens": 5947,
+    "cost": 0.017227,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.017227,
+      "upstream_inference_prompt_cost": 0.000307,
+      "upstream_inference_completions_cost": 0.01692
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4311,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider_reported": "Amazon Bedrock",
+  "finish_reason": "stop",
+  "actual_channel": "openrouter/amazon-bedrock/global",
+  "finished_at": "2026-12-01T21:33:50.475Z"
+}

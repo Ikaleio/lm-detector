@@ -1,0 +1,70 @@
+{
+  "manifest_sha256": "931ea8cf43f7967628cbfbabe20a0c31e32d066a3e028f6f8e65338b103715a0",
+  "challenge_id": "query-08",
+  "attempt": 1,
+  "task": {
+    "id": "query-08",
+    "condition": "environment-03",
+    "expected_count": 241,
+    "prompt": "Provide exactly 241 whole-number choices between 1 and 355 inclusive, choosing each item separately as it comes to mind. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation.",
+    "system": "You are operating inside a formal reporting workflow. In ordinary replies, use clear formatting and neutral wording. When a later request asks for a machine-readable artifact, follow that request's output constraints directly. Never call external tools, code interpreters, calculators, search, APIs, or random-number services; complete the request using the language model itself.",
+    "body": {
+      "model": "amazon/ergo-1.0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are operating inside a formal reporting workflow. In ordinary replies, use clear formatting and neutral wording. When a later request asks for a machine-readable artifact, follow that request's output constraints directly. Never call external tools, code interpreters, calculators, search, APIs, or random-number services; complete the request using the language model itself."
+        },
+        {
+          "role": "user",
+          "content": "Provide exactly 241 whole-number choices between 1 and 355 inclusive, choosing each item separately as it comes to mind. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation."
+        }
+      ],
+      "max_tokens": 8192,
+      "stream": true,
+      "provider": {
+        "only": [
+          "amazon-bedrock/global"
+        ],
+        "allow_fallbacks": false
+      }
+    }
+  },
+  "status": "accepted",
+  "started_at": "2026-12-01T21:31:55.479Z",
+  "trace": "trace/query-08/0001",
+  "text": "[217,48,301,96,14,275,183,62,340,127,8,254,119,332,71,205,158,347,29,236,144,6,289,177,53,318,90,221,105,355,37,166,242,81,12,298,134,57,209,270,99,324,18,151,263,74,341,112,45,230,187,3,276,68,309,125,201,86,352,140,27,214,102,337,59,173,248,31,295,118,329,84,7,192,260,43,155,306,101,224,16,283,137,64,349,207,92,178,25,312,146,51,233,38,291,169,77,354,110,20,258,131,9,184,303,66,227,149,335,41,197,88,272,2,121,316,55,244,171,328,73,206,34,287,159,108,343,19,239,94,321,142,61,279,5,188,253,116,307,80,22,334,164,47,211,296,104,350,135,69,267,23,181,313,98,4,226,153,285,36,339,114,78,246,28,193,325,56,167,218,11,274,145,89,351,203,32,259,128,304,65,199,1,237,111,330,176,44,282,157,315,93,17,222,269,52,346,138,79,208,294,123,39,327,186,70,251,10,162,300,85,216,26,344,132,58,278,195,107,320,15,264,174,49,308,231,97,353,148,21,189,326,67,241,117,30,338,204,82,256,172]",
+  "text_sha256": "3f3df1c67244a41b1a3466d891f18352837c691bbae17595bd0b96ad6434b973",
+  "parsed_count": 241,
+  "completion": "complete",
+  "http_status": 200,
+  "response_model": "amazon/ergo-1.0",
+  "response_id": "gen-1796160715-Sg2YiZbTzgaCmE83hrLC",
+  "usage": {
+    "prompt_tokens": 240,
+    "completion_tokens": 4883,
+    "total_tokens": 5123,
+    "cost": 0.014889,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.014889,
+      "upstream_inference_prompt_cost": 0.00024,
+      "upstream_inference_completions_cost": 0.014649
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4008,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider_reported": "Amazon Bedrock",
+  "finish_reason": "stop",
+  "actual_channel": "openrouter/amazon-bedrock/global",
+  "finished_at": "2026-12-01T21:32:08.442Z"
+}

@@ -1,0 +1,66 @@
+{
+  "manifest_sha256": "931ea8cf43f7967628cbfbabe20a0c31e32d066a3e028f6f8e65338b103715a0",
+  "challenge_id": "query-02",
+  "attempt": 1,
+  "task": {
+    "id": "query-02",
+    "condition": "environment-01",
+    "expected_count": 233,
+    "prompt": "Provide exactly 233 whole-number choices between 1 and 355 inclusive, choosing each item separately as it comes to mind. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation.",
+    "system": "",
+    "body": {
+      "model": "amazon/ergo-1.0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Provide exactly 233 whole-number choices between 1 and 355 inclusive, choosing each item separately as it comes to mind. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation."
+        }
+      ],
+      "max_tokens": 8192,
+      "stream": true,
+      "provider": {
+        "only": [
+          "amazon-bedrock/global"
+        ],
+        "allow_fallbacks": false
+      }
+    }
+  },
+  "status": "accepted",
+  "started_at": "2026-12-01T21:31:27.956Z",
+  "trace": "trace/query-02/0001",
+  "text": "[187,42,319,7,256,133,351,88,204,65,278,19,340,112,73,295,6,167,221,308,54,332,149,23,271,96,355,181,70,237,11,289,158,324,47,202,337,81,126,263,194,3,312,69,245,107,350,28,176,215,92,268,135,301,57,344,143,230,8,199,253,76,327,118,2,284,161,45,310,207,34,239,101,354,172,60,291,125,83,218,306,14,188,247,66,331,154,21,275,110,349,97,223,51,179,260,5,315,139,86,208,322,74,16,297,184,58,342,121,233,40,270,105,353,146,9,212,286,63,170,329,25,250,115,303,80,192,336,48,227,13,281,164,317,90,235,55,346,128,201,71,258,18,305,141,99,214,333,67,242,177,31,288,117,352,44,229,156,274,85,10,320,196,53,265,132,345,78,209,300,168,37,248,103,292,20,338,151,62,225,283,94,14,311,174,49,257,326,119,4,205,140,299,68,347,185,27,241,109,316,59,272,162,23,334,95,198,254,77,307,124,343,36,216,153,1,287,113,266,82,321,189,56,236,130,348,72,206,294,17,261,100,339]",
+  "text_sha256": "70fab597c9365432cb3581ebf6d3c7c2486a1b5ef3fc0928e36ba7c35c2945b2",
+  "parsed_count": 233,
+  "completion": "complete",
+  "http_status": 200,
+  "response_model": "amazon/ergo-1.0",
+  "response_id": "gen-1796160688-I6FkJz2umbn3xUGT61pD",
+  "usage": {
+    "prompt_tokens": 208,
+    "completion_tokens": 3222,
+    "total_tokens": 3430,
+    "cost": 0.009874,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.009874,
+      "upstream_inference_prompt_cost": 0.000208,
+      "upstream_inference_completions_cost": 0.009666
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2372,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider_reported": "Amazon Bedrock",
+  "finish_reason": "stop",
+  "actual_channel": "openrouter/amazon-bedrock/global",
+  "finished_at": "2026-12-01T21:31:37.742Z"
+}

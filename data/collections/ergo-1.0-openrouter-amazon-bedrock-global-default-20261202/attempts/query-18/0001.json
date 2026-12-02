@@ -1,0 +1,68 @@
+{
+  "manifest_sha256": "931ea8cf43f7967628cbfbabe20a0c31e32d066a3e028f6f8e65338b103715a0",
+  "challenge_id": "query-18",
+  "attempt": 1,
+  "task": {
+    "id": "query-18",
+    "condition": "environment-06",
+    "expected_count": 327,
+    "prompt": "Fill exactly 327 positions with integers from the closed interval [1, 355], making a separate immediate choice for every position. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation.",
+    "system": "",
+    "body": {
+      "model": "amazon/ergo-1.0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fill exactly 327 positions with integers from the closed interval [1, 355], making a separate immediate choice for every position. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation."
+        }
+      ],
+      "max_tokens": 8192,
+      "stream": true,
+      "provider": {
+        "only": [
+          "amazon-bedrock/global"
+        ],
+        "allow_fallbacks": false
+      }
+    }
+  },
+  "status": "failed",
+  "started_at": "2026-12-01T21:33:18.183Z",
+  "trace": "trace/query-18/0001",
+  "text": "[187,42,319,7,264,95,351,128,203,61,337,146,28,275,113,349,80,192,5,236,307,154,71,322,109,38,291,355,167,24,220,141,6,283,97,208,52,330,176,89,12,247,314,68,201,133,29,260,344,118,73,215,4,296,159,321,85,182,47,238,102,269,15,305,137,58,224,348,91,174,253,36,287,121,77,3,199,332,145,64,257,108,31,273,354,162,49,229,9,185,298,116,72,241,13,309,206,55,327,148,81,21,270,193,104,339,67,157,312,26,234,119,342,94,171,45,281,125,8,256,189,74,318,33,143,265,101,350,57,212,127,18,293,168,88,2,226,107,34,249,181,63,325,114,41,278,153,336,99,217,1,172,66,301,124,245,19,311,138,84,259,232,346,111,52,197,286,44,163,30,274,353,96,205,37,149,262,78,320,214,11,235,184,69,329,156,43,290,117,251,207,302,82,347,129,23,267,194,59,315,142,276,106,221,175,92,243,70,324,158,285,14,198,47,257,119,299,35,188,122,4,333,76,210,151,28,264,340,60,227,355,105,18,282,134,53,246,309,97,218,144,323,79,20,295,166,341,112,8,237,65,180,306,24,157,334,48,209,90,317,131,73,25",
+  "text_sha256": "73193b860e655edbf778d85f9a80d139f6b9d07a69495ddb22b3b1a6626b9efb",
+  "parsed_count": 263,
+  "completion": "truncated",
+  "http_status": 200,
+  "response_model": "amazon/ergo-1.0",
+  "response_id": "gen-1796160798-rBPU8hTOcx53bAS2brn8",
+  "usage": {
+    "prompt_tokens": 208,
+    "completion_tokens": 8192,
+    "total_tokens": 8400,
+    "cost": 0.024784,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.024784,
+      "upstream_inference_prompt_cost": 0.000208,
+      "upstream_inference_completions_cost": 0.024576
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 7239,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider_reported": "Amazon Bedrock",
+  "finish_reason": "length",
+  "actual_channel": "openrouter/amazon-bedrock/global",
+  "error": "输出未完整结束，本条不计入检测或入库",
+  "retryable": true,
+  "finished_at": "2026-12-01T21:33:38.630Z"
+}
