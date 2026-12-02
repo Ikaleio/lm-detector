@@ -60,7 +60,7 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 
     Reference collection took 47 requests. Eleven exhausted the output token budget. All 36 accepted answers finished naturally, and challenge 25 passed on its fourth attempt. The two independent fixed evaluation groups each contain three naturally completed answers. Collecting them took 13 requests, seven of which exhausted the output token budget.
 
-    After retraining, both independent evaluation groups ranked Ergo 1.0 first, with closed-set confidence of 99.95% and 99.97%, respectively. All 104 previous complete groups available for local replay kept the same first-ranked model as before enrollment. Top-1 stayed at 84/104 and top-3 at 96/104. The last upstream evaluation reported 158 complete groups. The local archive lacks answers for the other 54.
+    After retraining, both independent evaluation groups ranked Ergo 1.0 first, with closed-set confidence of 99.99% and 99.95%, respectively. On the same 158 previously complete groups, the detectors from before and after enrollment ranked the same model first in every group. Both had 146/158 top-1 hits and 155/158 top-3 hits. With Ergo included, the fixed evaluation covers 160/162 groups and 480/486 answers.
   </Accordion>
   <Accordion title="2026-12-01 Add Step 5" id="2026-12-01-step-5">
     The released `step-5` and `step-5-preview` have separate fingerprint identities in the Step family. The 36 new reference answers bring the bank to 79 identities and 3,421 reference answers.
