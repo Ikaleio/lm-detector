@@ -1,0 +1,66 @@
+{
+  "manifest_sha256": "931ea8cf43f7967628cbfbabe20a0c31e32d066a3e028f6f8e65338b103715a0",
+  "challenge_id": "query-16",
+  "attempt": 1,
+  "task": {
+    "id": "query-16",
+    "condition": "environment-06",
+    "expected_count": 301,
+    "prompt": "For each of 301 positions, make one separate first-instinct choice of an integer from 1 to 355 inclusive. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation.",
+    "system": "",
+    "body": {
+      "model": "amazon/ergo-1.0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "For each of 301 positions, make one separate first-instinct choice of an integer from 1 to 355 inclusive. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation."
+        }
+      ],
+      "max_tokens": 8192,
+      "stream": true,
+      "provider": {
+        "only": [
+          "amazon-bedrock/global"
+        ],
+        "allow_fallbacks": false
+      }
+    }
+  },
+  "status": "accepted",
+  "started_at": "2026-12-01T21:33:00.140Z",
+  "trace": "trace/query-16/0001",
+  "text": "[173,42,319,87,256,14,208,135,341,63,290,7,154,227,98,355,71,186,24,273,112,330,49,167,215,84,246,131,9,307,158,221,36,279,143,352,68,194,25,237,106,324,51,177,293,12,149,265,80,338,117,282,44,199,310,76,15,241,133,347,59,218,101,267,23,184,326,92,145,7,253,38,296,160,229,314,52,188,6,236,121,349,74,205,157,29,271,108,333,19,176,258,95,302,47,213,139,64,247,115,274,33,162,298,85,224,11,147,318,70,209,263,46,181,354,126,91,235,17,289,153,40,311,104,217,67,251,134,2,196,283,58,327,111,21,264,148,345,79,187,240,232,16,119,306,94,270,55,172,339,128,35,216,350,82,165,243,10,297,137,61,225,180,4,313,103,257,72,191,28,334,156,89,248,202,45,276,118,321,13,169,234,97,355,54,207,142,288,31,185,244,77,309,124,20,261,151,336,66,198,284,39,174,3,228,109,346,57,193,26,252,132,317,86,210,1,163,295,48,239,122,75,280,18,329,144,62,219,272,99,183,5,304,127,43,260,155,32,291,88,201,116,342,22,178,236,69,315,136,254,107,285,50,168,323,93,226,8,195,277,37,146,351,73,214,120,27,262,182,335,56,245,100,299,161,233,81,30,189,328,113,206,152,269,96,344,60,222,138,53,294,175,308,25,259,105,355,141,78,231,166]",
+  "text_sha256": "eac1a46c54fa3ef2c578066e4c99e44477f8d074a210bd2535342c2598f4c95c",
+  "parsed_count": 301,
+  "completion": "complete",
+  "http_status": 200,
+  "response_model": "amazon/ergo-1.0",
+  "response_id": "gen-1796160780-QHyJyxRSr6JZYeq439dw",
+  "usage": {
+    "prompt_tokens": 208,
+    "completion_tokens": 7073,
+    "total_tokens": 7281,
+    "cost": 0.021427,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.021427,
+      "upstream_inference_prompt_cost": 0.000208,
+      "upstream_inference_completions_cost": 0.021219
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5974,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider_reported": "Amazon Bedrock",
+  "finish_reason": "stop",
+  "actual_channel": "openrouter/amazon-bedrock/global",
+  "finished_at": "2026-12-01T21:33:18.109Z"
+}

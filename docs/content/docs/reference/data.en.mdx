@@ -55,6 +55,13 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 ## Change log
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-02 Add Amazon Ergo 1.0" id="2026-12-02-ergo-1-0">
+    The 36 fixed-challenge reference answers for `ergo-1.0` bring the bank to 80 fingerprint identities and 3,457 answers. Reference collection and independent evaluation both requested `amazon/ergo-1.0` through OpenRouter, pinned to `amazon-bedrock/global` with provider fallback disabled. Responses identified Amazon Bedrock as the provider. Both batches used the provider's default reasoning settings.
+
+    Reference collection took 47 requests. Eleven exhausted the output token budget. All 36 accepted answers finished naturally, and challenge 25 passed on its fourth attempt. The two independent fixed evaluation groups each contain three naturally completed answers. Collecting them took 13 requests, seven of which exhausted the output token budget.
+
+    After retraining, both independent evaluation groups ranked Ergo 1.0 first, with closed-set confidence of 99.95% and 99.97%, respectively. All 104 previous complete groups available for local replay kept the same first-ranked model as before enrollment. Top-1 stayed at 84/104 and top-3 at 96/104. The last upstream evaluation reported 158 complete groups. The local archive lacks answers for the other 54.
+  </Accordion>
   <Accordion title="2026-12-01 Add Step 5" id="2026-12-01-step-5">
     The released `step-5` and `step-5-preview` have separate fingerprint identities in the Step family. The 36 new reference answers bring the bank to 79 identities and 3,421 reference answers.
 

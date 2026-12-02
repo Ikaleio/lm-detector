@@ -1,0 +1,66 @@
+{
+  "manifest_sha256": "931ea8cf43f7967628cbfbabe20a0c31e32d066a3e028f6f8e65338b103715a0",
+  "challenge_id": "query-04",
+  "attempt": 1,
+  "task": {
+    "id": "query-04",
+    "condition": "environment-02",
+    "expected_count": 223,
+    "prompt": "Give exactly 223 separate first-response integer choices in 1..355. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation.",
+    "system": "",
+    "body": {
+      "model": "amazon/ergo-1.0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Give exactly 223 separate first-response integer choices in 1..355. The current language model must complete this directly without tools, Python, code execution, calculators, search, APIs, or external random generators. Choose every position separately. Do not count upward or downward, including 1, 2, 3, and do not use an arithmetic progression, repeating cycle, repeated block, or another rule-made pattern. Accidental repetitions are valid. Once an item is written, do not sort, reorder, deduplicate, replace, or repair the list. Return one compact JSON array containing the complete sequence and no explanation."
+        }
+      ],
+      "max_tokens": 8192,
+      "stream": true,
+      "provider": {
+        "only": [
+          "amazon-bedrock/global"
+        ],
+        "allow_fallbacks": false
+      }
+    }
+  },
+  "status": "accepted",
+  "started_at": "2026-12-01T21:31:37.744Z",
+  "trace": "trace/query-04/0001",
+  "text": "[287,42,319,176,9,254,131,348,73,205,118,333,57,264,190,14,301,86,229,147,355,68,212,27,174,299,103,240,51,326,94,183,341,7,275,120,218,306,62,159,284,37,352,111,198,75,233,314,46,167,249,128,337,81,19,270,143,322,97,208,55,346,187,23,291,134,221,309,71,162,354,106,258,39,181,297,12,236,149,328,88,202,344,26,277,115,193,64,310,153,32,289,137,350,214,78,245,101,331,170,257,48,195,303,126,340,69,224,158,281,16,317,109,266,184,53,347,141,232,92,274,35,207,123,334,79,251,168,300,44,189,325,61,238,113,353,18,294,156,84,216,307,29,177,263,139,349,96,227,58,312,151,204,67,283,19,129,336,242,105,271,34,164,298,117,225,4,321,186,76,259,145,343,90,210,52,305,172,26,234,119,329,83,247,13,199,286,160,351,72,222,108,269,45,315,154,20,293,132,338,99,185,256,31,345,121,279,66,231,173,304,8,243,166,327,114,21,288,197,74,342,125,209]",
+  "text_sha256": "66744d308470300ddec98ed49672654c1f8b6c2d303f84a62bf92a3514fcc3f3",
+  "parsed_count": 223,
+  "completion": "complete",
+  "http_status": 200,
+  "response_model": "amazon/ergo-1.0",
+  "response_id": "gen-1796160697-yeSe6N1bgOWPQA7ZPgji",
+  "usage": {
+    "prompt_tokens": 198,
+    "completion_tokens": 4995,
+    "total_tokens": 5193,
+    "cost": 0.015183,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.015183,
+      "upstream_inference_prompt_cost": 0.000198,
+      "upstream_inference_completions_cost": 0.014985
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4167,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider_reported": "Amazon Bedrock",
+  "finish_reason": "stop",
+  "actual_channel": "openrouter/amazon-bedrock/global",
+  "finished_at": "2026-12-01T21:31:50.446Z"
+}
