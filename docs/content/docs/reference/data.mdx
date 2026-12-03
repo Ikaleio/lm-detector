@@ -55,6 +55,13 @@ data
 ## 变更记录
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-04 新增 MiniMax M4" id="2026-12-04-minimax-m4">
+    新增 `minimax-m4` 的 36 条固定挑战参考回答，参考库增至 81 个指纹身份、3,493 条回答。请求型号为 `minimax/minimax-m4`，使用 OpenRouter Chat Completions 流式输出、`reasoning_effort=low` 和固定 `openrouter/minimax` 官方供应商渠道，禁止回退。回包报告的供应商为 Minimax。
+
+    36 条参考回答全部在首次尝试通过校验并自然结束，没有失败、截断或输出 token 预算不足。采集证据和入库收据保存在 `data/collections/minimax-m4-openrouter-minimax-low-20261204/`。另行采集的两组固定评估沿用相同的固定挑战、供应商路由和推理档位，各含三条自然结束的回答，共 6 次请求。
+
+    入库前，两组评估的第一候选都是 `gpt-6-astra`，闭集置信度为 48.32% 和 48.60%。重训后，两组都把 MiniMax M4 排在第一，置信度为 99.9999% 和 99.9997%。重训的嵌套留出 Top-1 为 909/972，温度 τ 为 5.049，第一候选置信度的二元 NLL 为 0.131、ECE 为 0.013、AUC 为 0.945。用入库前后的检测器回放本地归档中可用的 104 个旧完整组，每组的第一候选均保持不变，Top-1 均命中 72/104 组，Top-3 均命中 85/104 组；这批旧组是历史归档的公开子集，官方固定评估套件不在本检出中。同族 `minimax-m3.1-flash` 和 `step-5` 各两组独立评估在入库前后均将对应型号排在第一，置信度均高于 0.99。
+  </Accordion>
   <Accordion title="2026-12-02 新增 Amazon Ergo 1.0" id="2026-12-02-ergo-1-0">
     `ergo-1.0` 新增 36 条固定挑战参考回答，参考库增至 80 个指纹身份、3,457 条回答。参考采样和独立评估均通过 OpenRouter 请求 `amazon/ergo-1.0`，固定 `amazon-bedrock/global` 路由并关闭供应商回退。回包报告的供应商为 Amazon Bedrock。两批均使用供应商默认的推理设置。
 
