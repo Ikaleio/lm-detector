@@ -315,8 +315,8 @@ func (d *Detector) scoreRound(result *DetectResult, strict bool) {
 	}
 }
 
-// GenerateChallenges returns count random challenges, 1 to 3, in one of five languages, each asking for a distinct
-// count from 292 to 332.
+// GenerateChallenges returns count random challenges, 1 to 3, in one of the supported languages, each asking for a
+// distinct count from 292 to 332.
 func GenerateChallenges(count int) ([]Challenge, error) {
 	if count < 1 || count > 3 {
 		return nil, errors.New("count must be an integer from 1 to 3.")
