@@ -55,6 +55,13 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 ## Change log
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-04 Add MiniMax M4" id="2026-12-04-minimax-m4">
+    The 36 fixed-challenge reference answers for `minimax-m4` bring the bank to 81 fingerprint identities and 3,493 answers. Requests used `minimax/minimax-m4` through OpenRouter streaming Chat Completions with `reasoning_effort=low` and the fixed `openrouter/minimax` provider route, with fallback disabled. Responses identified Minimax as the provider.
+
+    All 36 accepted answers passed validation on their first attempt and finished naturally, with no failures, truncations, or exhausted output budgets. The sampling evidence and enrollment receipt are in `data/collections/minimax-m4-openrouter-minimax-low-20261204/`. The two independent evaluation groups reuse the same fixed challenges, provider route, and reasoning effort; each holds three naturally completed answers, collected in six requests.
+
+    Before enrollment, both groups ranked `gpt-6-astra` first, with closed-set confidence of 48.32% and 48.60%. After retraining, both rank MiniMax M4 first, at 99.9999% and 99.9997%. The nested holdout top-1 is 909/972, with temperature τ 5.049, binary NLL 0.131, ECE 0.013, and AUC 0.945 for the top-candidate confidence. Replaying the 104 previously complete groups available in the historical archive with the detectors from before and after enrollment keeps the same first candidate in every group, with 72/104 top-1 and 85/104 top-3 hits in both; this archive is a public subset, and the official fixed evaluation suite is not part of this checkout. Independent groups newly collected for the related `minimax-m3.1-flash` and `step-5` rank their own model first both before and after enrollment, with confidence above 0.99.
+  </Accordion>
   <Accordion title="2026-12-02 Add Amazon Ergo 1.0" id="2026-12-02-ergo-1-0">
     The 36 fixed-challenge reference answers for `ergo-1.0` bring the bank to 80 fingerprint identities and 3,457 answers. Reference collection and independent evaluation both requested `amazon/ergo-1.0` through OpenRouter, pinned to `amazon-bedrock/global` with provider fallback disabled. Responses identified Amazon Bedrock as the provider. Both batches used the provider's default reasoning settings.
 
