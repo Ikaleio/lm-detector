@@ -1,16 +1,2 @@
 # Auto detect text files and perform LF normalization
 * text=auto
-
-# Preserve byte hashes and terminating SSE frames in direct sampling traces.
-data/collections/*-openai-direct-20260930/trace/** -text whitespace=-blank-at-eof
-data/collections/claude-opus-4.[78]-openrouter-anthropic-20261118/trace/**/attempt-*.body.txt -text whitespace=-blank-at-eof
-data/collections/gemini-4-neon-openrouter-google-vertex-global-low-20261119/trace/**/attempt-*.body.txt -text whitespace=-blank-at-eof
-data/collections/hy4-openrouter-tencent-fp4-none-20261119/trace/**/attempt-*.body.txt -text whitespace=-blank-at-eof
-data/collections/hy4-flash-openrouter-tencent-fp8-none-20261119/trace/**/attempt-*.body.txt -text whitespace=-blank-at-eof
-data/collections/glm-5.4-z-ai-coding-plan-20261123/trace/**/attempt-*.body.txt -text whitespace=-blank-at-eof
-data/collections/claude-opus-5-openrouter-anthropic-label-preview-20261130/trace/**/attempt-*.body.txt -text whitespace=-blank-at-eof
-data/collections/claude-sonnet-5-openrouter-anthropic-20261130/trace/**/attempt-*.body.txt -text whitespace=-blank-at-eof
-data/collections/gemini-4-route-resample-20261119/**/trace/**/attempt-*.body.txt -text whitespace=-blank-at-eof
-data/collections/step-5-openrouter-stepfun-fp8-low-20261201/trace/**/attempt-*.body.txt -text whitespace=-blank-at-eof
-data/collections/ergo-1.0-openrouter-amazon-bedrock-global-default-20261202/trace/**/attempt-*.body.txt -text whitespace=-blank-at-eof
-data/collections/minimax-m4-openrouter-minimax-low-20261204/trace/**/attempt-*.body.txt -text whitespace=-blank-at-eof
