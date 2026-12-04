@@ -122,9 +122,6 @@ export function AppShell({ detect }: { detect: ReactNode }) {
     observer.observe(nav)
     return () => observer.disconnect()
   }, [pathname, t])
-  useEffect(() => {
-    document.title = `${t(pathname.startsWith('/library') ? 'library.title' : 'detect.title')} · ${t('app.name')}`
-  }, [pathname, t])
   const links = [
     { to: '/', label: t('app.detect'), end: true },
     { to: '/library', label: t('app.library'), end: false },
