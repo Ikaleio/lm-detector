@@ -3,7 +3,8 @@ import type { ApiConfig } from '@lmfpd/shared/types'
 
 const CHECK_TIMEOUT_MS = 8000
 const SETTING_KEY = 'fingerpoint-proxy-v1'
-const PROXY_SERVICE = 'fingerpoint-api-proxy'
+/** Workers deployed before the Dubias rename still answer with the old service name. */
+const PROXY_SERVICES: unknown[] = ['dubias-api-proxy', 'fingerpoint-api-proxy']
 /** A dummy credential with the real header names: preflights carry names only, and a 401 without a model run is the expected answer. */
 const CHECK_KEY = 'sk-cors-check'
 
@@ -90,5 +91,5 @@ export async function checkProxy(endpoint: string): Promise<ProxyHealth> {
   }
   const body: unknown = await response.json().catch(() => null)
   const service = typeof body === 'object' && body !== null && 'service' in body ? body.service : null
-  return response.ok && service === PROXY_SERVICE ? 'ok' : 'invalid'
+  return response.ok && PROXY_SERVICES.includes(service) ? 'ok' : 'invalid'
 }

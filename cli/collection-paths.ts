@@ -38,7 +38,7 @@ export function collectionDirectory(explicit: string | undefined, repository: st
 export async function enrollmentDirectory(explicit: string | undefined, repository: string | null, interactive: boolean): Promise<{ path: string; automatic: boolean }> {
   if (explicit !== undefined && !explicit.trim()) throw new Error('--data-dir cannot be empty.')
   if (!explicit && !interactive) throw new Error('Non-interactive enrollment requires an explicit --data-dir.')
-  if (!explicit && !repository) throw new Error('No FPD repository found. Specify --data-dir to choose the destination.')
+  if (!explicit && !repository) throw new Error('No Dubias repository found. Specify --data-dir to choose the destination.')
   const path = explicit ? resolve(explicit) : join(repository!, 'data')
   let info
   try { info = await stat(path) } catch (error) {

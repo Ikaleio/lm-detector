@@ -20,7 +20,7 @@ const claimWords = { consistent: 'match', inconsistent: 'no match', uncertain: '
 
 function claimLine(bank: TokenizerBank, verdict: TokenizerVerdict, model: string) {
   const claim = verdict.claim
-  if (!claim) return `The tokenizer bank has no data for "${model}". FPD cannot check the tokenizer of this model.`
+  if (!claim) return `The tokenizer bank has no data for "${model}". Dubias cannot check the tokenizer of this model.`
   const expected = claim.expected.length
     ? claim.expected.map(id => bank.classes.find(item => item.id === id)?.series ?? id).join(' or ')
     : `an unpublished ${claim.vendor} tokenizer`
@@ -90,7 +90,7 @@ function Dashboard({ state, bank, options, cancel, saved, fatal }: {
   const visible = settled ? steps : steps.slice(-Math.max(3, Math.min(8, (rows || 24) - 16)))
   return <Box flexDirection="column" width={Math.max(30, Math.min(columns || 80, 100))} paddingX={1}>
     <Box borderStyle="round" borderColor="cyan" paddingX={1} flexDirection="column">
-      <Text bold color="cyan">FPD / TOKENIZER DETECTOR</Text>
+      <Text bold color="cyan">Dubias / TOKENIZER DETECTOR</Text>
       <Text bold wrap="truncate-end">{safe(state.model || 'Saved tokenizer counts')}</Text>
       <Text dimColor>{options.input ? 'Offline replay' : `${options.api} · ${options.config.stream ? 'SSE' : 'JSON'} · parallel ${options.parallel} · ${options.timeoutMs / 1000}s per request`} · {bank.classes.length} classes</Text>
     </Box>

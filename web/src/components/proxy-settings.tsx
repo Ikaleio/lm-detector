@@ -76,7 +76,7 @@ export function ProxySettings({ disabled, baseUrl }: { disabled: boolean; baseUr
               id="proxy-worker-url"
               className="fp-mono h-9 min-w-0 flex-1 basis-64"
               value={draft}
-              placeholder="https://fingerpoint-api-proxy.example.workers.dev"
+              placeholder="https://dubias-api-proxy.example.workers.dev"
               inputMode="url"
               autoComplete="off"
               spellCheck={false}

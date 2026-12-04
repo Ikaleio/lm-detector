@@ -61,7 +61,7 @@ export function savedProbe(source: Record<string, unknown> | undefined, tokenize
   const baselines = observations.filter(item => item.probe === null).map(item => item.tokens)
   const request = source?.request as { model?: unknown } | undefined
   const claimed = model || (typeof saved.model === 'string' ? saved.model : typeof request?.model === 'string' ? request.model : '')
-  const warning = skipped ? `The tokenizer bank has no probe text with the ID${missing.size === 1 ? '' : 's'} ${[...missing].join(', ')}. FPD skipped ${skipped} saved count${skipped === 1 ? '' : 's'}.`
+  const warning = skipped ? `The tokenizer bank has no probe text with the ID${missing.size === 1 ? '' : 's'} ${[...missing].join(', ')}. Dubias skipped ${skipped} saved count${skipped === 1 ? '' : 's'}.`
     + (posterior?.answered ? '' : ' No probe text count remains, so there is no tokenizer result.') : undefined
   return {
     model: claimed, warning,

@@ -80,7 +80,7 @@ When a direct request fails at the network level, the browser cannot identify wh
     The proxy this site provides, at `/api/proxy`, implemented as a Cloudflare Pages server function. It does not store API keys or log request content. If you deploy the website yourself on a static host without server functions, such as GitHub Pages, this proxy does not exist and you need to choose "Own Worker"; Auto also uses this proxy when the API does not allow direct calls.
   </Tab>
   <Tab value="Own Worker">
-    Enter the address of the Worker you deployed, for example `https://fingerpoint-api-proxy.<subdomain>.workers.dev`. Only HTTPS is accepted. For local testing, `http://localhost` or `http://127.0.0.1` also works. The address is saved as you type, and if you clear it or change it to an invalid address, the saved address is cleared too. Requests are then not sent: the page shows a message, focuses the address field, and does not switch to this site's proxy.
+    Enter the address of the Worker you deployed, for example `https://dubias-api-proxy.<subdomain>.workers.dev`. Only HTTPS is accepted. For local testing, `http://localhost` or `http://127.0.0.1` also works. The address is saved as you type, and if you clear it or change it to an invalid address, the saved address is cleared too. Requests are then not sent: the page shows a message, focuses the address field, and does not switch to this site's proxy.
 
     After you choose "Own Worker", a "Check proxy" button and a "Deploy your own Worker" area appear below, with two entries, "Deploy to Cloudflare" and "Open in the Playground". For how they differ and the steps, see [Own Worker proxy](../deployment/worker.mdx). How your Worker handles the API key depends on the code you deployed, and this site cannot confirm it.
 
@@ -92,9 +92,9 @@ When a direct request fails at the network level, the browser cannot identify wh
 
 | Result | Possible cause | What to do |
 | --- | --- | --- |
-| The Worker is available | It returned `{"service":"fingerpoint-api-proxy"}` | Nothing |
-| The address responded, but this page cannot read the response | The address is not a Fingerprint proxy, or the Worker's `ALLOWED_ORIGINS` does not include the origin of the current page | Check that the address is the Worker you deployed, then add the current page's origin to `ALLOWED_ORIGINS` |
-| The address responded, but it is not a Fingerprint proxy | The address points to another service | Check that you entered the Worker's address |
+| The Worker is available | It returned `{"service":"dubias-api-proxy"}`. A Worker deployed before the rename returns `fingerpoint-api-proxy`, which also works | Nothing |
+| The address responded, but this page cannot read the response | The address is not a Dubias proxy, or the Worker's `ALLOWED_ORIGINS` does not include the origin of the current page | Check that the address is the Worker you deployed, then add the current page's origin to `ALLOWED_ORIGINS` |
+| The address responded, but it is not a Dubias proxy | The address points to another service | Check that you entered the Worker's address |
 | The address cannot be reached | A DNS, certificate, or network problem | Check the address and your network |
 
 ## What the browser stores

@@ -41,7 +41,7 @@ export function apiProxy(): Plugin {
     }
   }
   return {
-    name: 'fingerpoint-api-proxy',
+    name: 'dubias-api-proxy',
     configureServer(server) { server.middlewares.use(middleware) },
     configurePreviewServer(server) { server.middlewares.use(middleware) },
   }

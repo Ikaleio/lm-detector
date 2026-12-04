@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Fingerprint API proxy: an HTTPS forwarding proxy for LLM API requests whose endpoint does not allow browser CORS.
+ * Dubias API proxy: an HTTPS forwarding proxy for LLM API requests whose endpoint does not allow browser CORS.
  * This single file is a complete Cloudflare Worker (`export default { fetch }`). The shared site entry point
  * `api/proxy.ts` and the Vite dev server import `proxyRequest`, so every deployment runs the same code.
  *
@@ -146,7 +146,7 @@ export async function proxyRequest(request, options = {}) {
   }
   if (origin === null) return failure(403, 'This origin is not allowed to use the proxy.', 'same')
   if (request.method === 'GET') {
-    return Response.json({ service: 'fingerpoint-api-proxy', formats: FORMATS }, { headers: { 'Cache-Control': 'no-store', ...corsHeaders(origin) } })
+    return Response.json({ service: 'dubias-api-proxy', formats: FORMATS }, { headers: { 'Cache-Control': 'no-store', ...corsHeaders(origin) } })
   }
   if (request.method !== 'POST') return failure(405, 'Use POST for API requests.', origin)
   // Fetch metadata catches cross-site calls from browsers that omit Origin; allowed cross-origin callers are expected.

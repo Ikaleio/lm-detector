@@ -80,7 +80,7 @@ flowchart TD
     本站提供的代理，地址是 `/api/proxy`，由 Cloudflare Pages 的服务器函数实现，不保存 API Key，也不记录请求内容。你自己部署的网页如果放在 GitHub Pages 这类没有服务器函数的静态站点上，就没有这个代理，需要选择“自建 Worker”；“自动”在接口不允许直连时也会用到这个代理。
   </Tab>
   <Tab value="自建 Worker">
-    填写你部署的 Worker 地址，例如 `https://fingerpoint-api-proxy.<subdomain>.workers.dev`。只接受 HTTPS，本机调试时也可以用 `http://localhost` 或 `http://127.0.0.1`。地址随输入自动保存，清空或改成无效地址时，已保存的地址也会清除。这时请求不会发送，页面提示并聚焦地址输入框，也不会改走本站代理。
+    填写你部署的 Worker 地址，例如 `https://dubias-api-proxy.<subdomain>.workers.dev`。只接受 HTTPS，本机调试时也可以用 `http://localhost` 或 `http://127.0.0.1`。地址随输入自动保存，清空或改成无效地址时，已保存的地址也会清除。这时请求不会发送，页面提示并聚焦地址输入框，也不会改走本站代理。
 
     选择“自建 Worker”后，下方出现“检查代理”按钮和“部署自己的 Worker”区，有“部署到 Cloudflare”和“在 Playground 中打开”两个入口，区别和步骤见[自建 Worker 代理](../deployment/worker.mdx)。你的 Worker 怎么处理 API Key，取决于你部署的代码，本站无法确认。
 
@@ -92,9 +92,9 @@ flowchart TD
 
 | 结果 | 可能的原因 | 怎么办 |
 | --- | --- | --- |
-| Worker 可用 | 收到了 `{"service":"fingerpoint-api-proxy"}` | 无需处理 |
-| 该地址有响应，但不允许本页面读取 | 填写的不是 Fingerprint 代理，或者 Worker 的 `ALLOWED_ORIGINS` 没有包含当前页面的来源 | 先确认地址是你部署的 Worker，再把当前页面的来源加入 `ALLOWED_ORIGINS` |
-| 该地址有响应，但不是 Fingerprint 代理 | 地址指向了别的服务 | 确认填写的是 Worker 的地址 |
+| Worker 可用 | 收到了 `{"service":"dubias-api-proxy"}`；改名前部署的 Worker 返回 `fingerpoint-api-proxy`，同样可用 | 无需处理 |
+| 该地址有响应，但不允许本页面读取 | 填写的不是 Dubias 代理，或者 Worker 的 `ALLOWED_ORIGINS` 没有包含当前页面的来源 | 先确认地址是你部署的 Worker，再把当前页面的来源加入 `ALLOWED_ORIGINS` |
+| 该地址有响应，但不是 Dubias 代理 | 地址指向了别的服务 | 确认填写的是 Worker 的地址 |
 | 无法连接该地址 | DNS、证书或网络有问题 | 检查地址和网络 |
 
 ## 保存在浏览器里的内容

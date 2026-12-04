@@ -6,7 +6,7 @@ icon: Server
 
 有些接口不允许网页直接访问（浏览器的跨域限制，CORS），请求要经一台服务器转发。网页默认用「本站代理」转发，你的 API Key 会经过本站的服务器。自建一个 Worker（运行在你自己 Cloudflare 账号里的小程序）之后，请求改走你的 Worker，Key 不再经过本站。GitHub Pages 这类没有本站代理的静态站点，也要靠自建 Worker 才能检测这类接口。
 
-你需要一个 Cloudflare 账号，免费套餐即可；用「部署到 Cloudflare」按钮还需要 GitHub 或 GitLab 账号。Workers 免费套餐每天可处理 100,000 次请求（UTC 零点重置），个人检测用不完，完整限制见 [Cloudflare 文档](https://developers.cloudflare.com/workers/platform/limits/)。部署完成后你会得到一个形如 `https://fingerpoint-api-proxy.<子域名>.workers.dev` 的地址（`<子域名>` 是你账号的 workers.dev 子域名），把它填进网页「转发代理」里的「自建 Worker」。
+你需要一个 Cloudflare 账号，免费套餐即可；用「部署到 Cloudflare」按钮还需要 GitHub 或 GitLab 账号。Workers 免费套餐每天可处理 100,000 次请求（UTC 零点重置），个人检测用不完，完整限制见 [Cloudflare 文档](https://developers.cloudflare.com/workers/platform/limits/)。部署完成后你会得到一个形如 `https://dubias-api-proxy.<子域名>.workers.dev` 的地址（`<子域名>` 是你账号的 workers.dev 子域名），把它填进网页「转发代理」里的「自建 Worker」。
 
 Worker 的代码只有 `worker/main.js` 一个文件，不依赖其他包，部署前可以先读一遍。
 

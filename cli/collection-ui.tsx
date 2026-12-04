@@ -43,7 +43,7 @@ function Frame({ title, children }: { title: string; children: ReactNode }) {
   const { columns } = useWindowSize()
   return <Box flexDirection="column" width={Math.max(12, Math.min(columns || 80, 100))} paddingX={columns < 45 ? 0 : 1}>
     <Box borderStyle="round" borderColor="cyan" paddingX={1} flexDirection="column">
-      <Text><Text bold color="cyan">FPD</Text><Text dimColor> / REFERENCE COLLECTION</Text></Text>
+      <Text><Text bold color="cyan">Dubias</Text><Text dimColor> / REFERENCE COLLECTION</Text></Text>
       <Text bold>{title}</Text>
     </Box>
     {children}

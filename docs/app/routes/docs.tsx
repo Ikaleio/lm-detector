@@ -38,7 +38,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 export function meta({ loaderData }: Route.MetaArgs) {
   const image = `${siteOrigin}${loaderData.imageUrl}`
   return [
-    { title: `${loaderData.title} · Fingerprint Detector` },
+    { title: loaderData.title === 'Dubias' ? 'Dubias' : `${loaderData.title} · Dubias` },
     { name: 'description', content: loaderData.description },
     { property: 'og:title', content: loaderData.title },
     { property: 'og:description', content: loaderData.description },

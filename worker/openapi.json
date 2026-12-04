@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Fingerprint API proxy",
+    "title": "Dubias API proxy",
     "version": "1.0.0",
     "description": "A transparent HTTPS relay for LLM API requests from browsers, implemented by `worker/main.js`. The site proxy at `/api/proxy` accepts same-origin calls only; a self-deployed Worker also accepts the origins listed in `ALLOWED_ORIGINS` and answers on any path.",
     "license": { "name": "MIT", "url": "https://github.com/Ikaleio/lm-detector/blob/main/LICENSE" }
@@ -11,7 +11,7 @@
     {
       "url": "https://{worker}",
       "description": "A self-deployed Worker",
-      "variables": { "worker": { "default": "fingerpoint-api-proxy.example.workers.dev", "description": "Host name of the Worker" } }
+      "variables": { "worker": { "default": "dubias-api-proxy.example.workers.dev", "description": "Host name of the Worker" } }
     }
   ],
   "tags": [{ "name": "proxy", "description": "Relay and health check" }],
@@ -21,7 +21,7 @@
         "operationId": "checkProxy",
         "tags": ["proxy"],
         "summary": "Health check",
-        "description": "Identifies a Fingerprint proxy and lists its supported upstream formats. The web app calls it from Check proxy. It takes no key and sends nothing upstream.",
+        "description": "Identifies a Dubias proxy and lists its supported upstream formats. The web app calls it from Check proxy. It takes no key and sends nothing upstream.",
         "responses": {
           "200": { "description": "The proxy is available.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Health" } } } },
           "403": { "$ref": "#/components/responses/Forbidden" }
@@ -108,7 +108,7 @@
         "type": "object",
         "required": ["service", "formats"],
         "properties": {
-          "service": { "type": "string", "const": "fingerpoint-api-proxy" },
+          "service": { "type": "string", "const": "dubias-api-proxy" },
           "formats": { "type": "array", "items": { "type": "string", "enum": ["openai", "responses", "anthropic", "gemini"] } }
         }
       },
