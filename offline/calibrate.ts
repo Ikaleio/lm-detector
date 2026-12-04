@@ -1,8 +1,4 @@
-import { join, relative } from 'node:path'
-import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import { rankSharedNumbers, type SharedDetector } from '../shared/shared-detector'
-import { sha256 } from '../cli/storage'
-import { save } from './export'
 import { fitRanker, type TrainingRow } from './train'
 import { baseCondition, ENVIRONMENTS, environmentName, type ReferenceGroup } from './reference'
 import { fitTemperature, mean, softmax } from './math'
@@ -40,26 +36,20 @@ function binaryMetrics(probabilities: number[][], truth: number[]) {
     multiclass_nll: -mean(probabilities.map((row, i) => Math.log(Math.max(row[truth[i]], 1e-15)))) }
 }
 
-export async function calibrate(dataDir: string, out: string, rows: TrainingRow[],
-  panel: ReferenceGroup[], artifact: SharedDetector, progress: (message: string) => void) {
-  await mkdir(out)
+/**
+ * Fit one positive temperature on the frozen ranker; ranking unchanged. Each environment is refit
+ * without its own groups, and the nested check also excludes the outer environment from every inner fit.
+ */
+export function calibrate(run: string, rows: TrainingRow[], panel: ReferenceGroup[], artifact: SharedDetector,
+  progress: (message: string) => void) {
   const ids = artifact.model_ids, byId = new Map(rows.map(row => [row.row_id, row]))
   const truth = panel.map(group => ids.indexOf(group.model))
   const numbers = panel.map(group => group.row_ids.map(id => byId.get(id)!.numbers))
-  await save(join(out, 'plan.json'), { created_at: new Date().toISOString(),
-    scope: 'Fit one positive temperature on the frozen ranker; ranking unchanged',
-    method: 'Refit outside each environment, then minimize multiclass NLL on held-out three-answer groups',
-    nested_check: 'Exclude each outer environment from every inner ranker and temperature fit',
-    acceptance: { nested_binary_nll_below_constant: true, nested_auc_above: .75 },
-    models: ids, environments: ENVIRONMENTS, tau_bounds: [.001, 1000],
-    reference_sha256: artifact.source_reference_sha256, reference_panel: panel,
-    external_training_forbidden: true, new_api_calls: 0 })
-  const folds: { excluded_environments: number[]; training_rows: number; held_groups: number;
-    artifact: string; sha256: string }[] = []
   const pairScores = new Map<string, Map<number, number[]>>()
   const scores: number[][] = Array(panel.length)
+  let fits = 0
 
-  async function scoreFold(excluded: number[]) {
+  function scoreFold(excluded: number[]) {
     const conditions = new Set(excluded.map(environmentName))
     const training = rows.filter(row => !conditions.has(baseCondition(row.condition_id)))
     const held = panel.flatMap((group, i) => excluded.includes(group.environment) ? [i] : [])
@@ -73,20 +63,14 @@ export async function calibrate(dataDir: string, out: string, rows: TrainingRow[
       throw new Error('Fold predictions are incomplete or nonfinite.')
     }
     const name = excluded.map(value => String(value).padStart(2, '0')).join('-')
-    const file = `fold-${name}.json`
-    await save(join(out, file), { excluded_environments: excluded,
-      training_row_ids: training.map(row => row.row_id).sort(), held_row_ids: [...heldIds].sort(),
-      query_ids: held.map(i => panel[i].id), ranking: predictions })
-    folds.push({ excluded_environments: excluded, training_rows: training.length,
-      held_groups: held.length, artifact: file, sha256: sha256(await readFile(join(out, file))) })
-    progress(`FOLD ${name}: ${training.length} training rows (${folds.length}/78)`)
+    progress(`FOLD ${name}: ${training.length} training rows (${++fits}/78)`)
     return new Map(held.map((index, i) => [index, predictions[i]]))
   }
 
   for (const environment of ENVIRONMENTS) {
-    for (const [i, prediction] of await scoreFold([environment])) scores[i] = prediction
+    for (const [i, prediction] of scoreFold([environment])) scores[i] = prediction
     for (let inner = environment + 1; inner <= 12; inner++) {
-      pairScores.set(`${environment}-${inner}`, await scoreFold([environment, inner]))
+      pairScores.set(`${environment}-${inner}`, scoreFold([environment, inner]))
     }
   }
   const tau = fitTemperature(scores, truth), nestedTau: Record<string, number> = {}
@@ -108,24 +92,12 @@ export async function calibrate(dataDir: string, out: string, rows: TrainingRow[
     confusions: nested.flatMap((row, i) => topIndex(row) !== truth[i]
       ? [{ truth: ids[truth[i]], prediction: ids[topIndex(row)] }] : [])
       .sort((a, b) => a.truth < b.truth ? -1 : a.truth > b.truth ? 1 : a.prediction < b.prediction ? -1 : a.prediction > b.prediction ? 1 : 0) }
-  await save(join(out, 'metrics.json'), metrics)
-  await writeFile(join(out, 'oof.jsonl'), panel.map((group, i) => JSON.stringify({ id: group.id,
-    environment: group.environment, truth: group.model, prediction: ids[topIndex(nested[i])],
-    nested_top_probability: Math.max(...nested[i]), nested_truth_probability: nested[i][truth[i]],
-    deployed_probabilities: pooled[i], ranking: scores[i] })).join('\n') + '\n')
   const gate = metrics.nested
   const passed = gate.binary_nll < gate.constant_binary_nll && gate.auc !== null && gate.auc > .75
   const head = { schema: 'shared-confidence-v2' as const, method: 'ranking-temperature' as const, tau,
     binding: { base_sha256: artifact.base_sha256, reference_sha256: artifact.source_reference_sha256, model_ids: ids },
-    calibration_run: relative(dataDir, out), fit_groups: panel.length, fit_environments: ENVIRONMENTS.length,
+    calibration_run: run, fit_groups: panel.length, fit_environments: ENVIRONMENTS.length,
     scope: 'Closed-set reference calibration. No unknown-model probability, acceptance threshold or identity certificate.' }
-  await save(join(out, 'calibration.json'), head)
-  const calibrationSha = sha256(await readFile(join(out, 'calibration.json')))
-  const completion = { status: passed ? 'complete' : 'rejected', gate_passed: passed, models: ids.length,
-    training_rows: rows.length, fit_groups: panel.length, folds, new_api_calls: 0,
-    validation: 'nested-leave-environment-out', ranker_fits: folds.length, calibration_sha256: calibrationSha }
-  await save(join(out, 'completion.json'), completion)
-  if (passed) await save(join(out, 'calibration-frozen.json'), { sha256: calibrationSha, at: new Date().toISOString() })
-  progress(`METRICS ${JSON.stringify({ tau, nested: gate, raw: metrics.raw })}`)
-  return { passed, head, completion, calibrationSha }
+  progress(`METRICS ${JSON.stringify({ tau, nested: gate, raw: metrics.raw, confusions: metrics.confusions })}`)
+  return { passed, head }
 }

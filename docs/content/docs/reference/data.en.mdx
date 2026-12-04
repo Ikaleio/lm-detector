@@ -32,7 +32,7 @@ Raw collection evidence is published by batch in the [collection archive](https:
 
 ## Maintenance rules
 
-- `fpd sample`, `fpd enroll DIR`, and `fpd retrain --data-dir DIR` can all run outside the repository. Enrollment validates complete batches and raw evidence, deduplicates by model, channel, condition, challenge, and text, and rebuilds the derived bank. Retraining fits the ranker and the confidence calibration offline from the target reference bank. If nested calibration fails, `shared_detector.bin` is not replaced. Training evidence is saved in `.training/`.
+- `fpd sample`, `fpd enroll DIR`, and `fpd retrain --data-dir DIR` can all run outside the repository. Enrollment validates complete batches and raw evidence, deduplicates by model, channel, condition, challenge, and text, and rebuilds the derived bank. Retraining fits the ranker and the confidence calibration offline from the target reference bank. If nested calibration fails, `shared_detector.bin` is not replaced. Neither command keeps backups of previous versions.
 - The data bundled with the CLI is read-only. The maintenance destination must be specified explicitly, or confirmed after the CLI detects this repository during interactive enrollment.
 - Publish new raw collection evidence to the archive repository. Include the versioned download URL and SHA-256 in the enrollment PR.
 - The fixed evaluation set must not be added to the reference bank, the model centroids, or the calibration.

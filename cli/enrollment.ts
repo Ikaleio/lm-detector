@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, rm } from 'node:fs/promises'
+import { mkdir, readFile, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { Worker } from 'node:worker_threads'
 import { isDeepStrictEqual } from 'node:util'
@@ -63,13 +63,12 @@ async function recover(directory: string, apply = true) {
     const staged = await readFile(join(pending, 'after', name), 'utf8')
     if (sha256(staged) !== nextHash) throw new Error('Staged enrollment file hash mismatch.')
     const currentHash = sha256(await currentFile(join(directory, name)))
-    if (currentHash !== oldHash && currentHash !== nextHash) throw new Error('Official data changed outside the transaction. Inspect the backups in .pending-enrollment before continuing.')
+    if (currentHash !== oldHash && currentHash !== nextHash) throw new Error('Official data changed outside the transaction. Inspect .pending-enrollment before continuing.')
     stagedFiles[name] = staged
   }
   if (apply) {
     for (const [name, content] of Object.entries(stagedFiles)) await atomicWrite(join(directory, name), content)
-    await mkdir(join(directory, '.enrollments'), { recursive: true })
-    await rename(pending, join(directory, '.enrollments', receipt.run_id))
+    await rm(pending, { recursive: true })
   }
   return { runId: receipt.run_id, reference: stagedFiles['unified_reference.jsonl'], bank: stagedFiles['unified_bank.json'] }
 }
@@ -125,24 +124,13 @@ export async function enroll(directory: string, dataDirectory: string, dryRun = 
       previous_bank_sha256: sha256(oldBank), bank_sha256: sha256(oldBank),
       selected_attempts: incoming.samples.map(sample => ({ challenge_id: sample.challenge_id, attempt: sample.attempt!, row_id: sample.id })),
       ...(dryRun ? { dry_run: true } : {}) }
+    if (priorBatch && !added) receipt.already_enrolled = true
     if (dryRun || !added) {
-      if (!dryRun) {
-        try {
-          const priorReceipt = await readJson<Receipt>(join(dataDirectory, '.enrollments', manifest.id, 'receipt.json'))
-          if (priorReceipt.manifest_sha256 !== manifest.fingerprint) throw new Error('Previously enrolled batch has a different manifest fingerprint.')
-          const result = { ...priorReceipt, added: 0, skipped, total, already_enrolled: true }
-          await saveJson(join(directory, 'enrollment.json'), result)
-          return result
-        } catch (error) { if (!missing(error)) throw error }
-        await saveJson(join(directory, 'enrollment.json'), receipt)
-      }
+      if (!dryRun) await saveJson(join(directory, 'enrollment.json'), receipt)
       return receipt
     }
     const pending = join(dataDirectory, '.pending-enrollment')
-    await mkdir(join(pending, 'before'), { recursive: true })
     await mkdir(join(pending, 'after'), { recursive: true })
-    await atomicWrite(join(pending, 'before', 'unified_reference.jsonl'), oldReference)
-    await atomicWrite(join(pending, 'before', 'unified_bank.json'), oldBank)
     await atomicWrite(join(pending, 'after', 'unified_reference.jsonl'), nextReference)
     onProgress?.({ stage: 'building', message: 'Building the reference fingerprint bank' })
     await buildBankFile(join(pending, 'after', 'unified_reference.jsonl'), join(pending, 'after', 'unified_bank.json'))

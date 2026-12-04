@@ -42,7 +42,7 @@ export async function runRetrainCommand(args: string[]): Promise<void> {
       if (code === 0 && result && !interrupted) {
         process.stdout.write(JSON.stringify(result) + '\n')
         done()
-      } else reject(new Error(`Retraining ${interrupted ? 'was interrupted' : `failed (exit ${code})`}. Evidence is in ${directory}/.training/.`))
+      } else reject(new Error(`Retraining ${interrupted ? 'was interrupted' : `failed (exit ${code})`}.`))
     })
   }))
 }
