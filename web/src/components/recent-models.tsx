@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { Sparkles } from 'lucide-react'
 import { BrandIcon } from '@/components/brand-icon'
 import { ModelChip } from '@/components/model-chip'
@@ -22,21 +22,42 @@ function recentModels(models: BankModel[], now: number) {
     .slice(0, LIMIT)
 }
 
-/** The models added to the library in the last week; it renders nothing when there are none. */
+/** How many items of a wrapping list sit on its first line; it follows the list and item sizes. */
+function useFirstLineCount(list: RefObject<HTMLUListElement | null>, count: number) {
+  const [fit, setFit] = useState(count)
+  useLayoutEffect(() => {
+    const ul = list.current
+    if (!ul) return
+    const items = [...ul.children] as HTMLElement[]
+    const measure = () => setFit(items.filter(item => item.offsetTop === items[0].offsetTop).length)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(ul)
+    for (const item of items) observer.observe(item)
+    return () => observer.disconnect()
+  }, [list, count])
+  return fit
+}
+
+/** The models added to the library in the last week on one line; it renders nothing when there are none. */
 export function RecentModels({ className }: { className?: string }) {
   const bank = useLoadedBank()
   const { t, date, daysAgo } = useI18n()
   const entries = useMemo(() => recentModels(bank.models, Date.now()), [bank])
+  const list = useRef<HTMLUListElement>(null)
+  const fit = useFirstLineCount(list, entries.length)
   if (!entries.length) return null
   return (
-    <aside aria-label={t('detect.recentTitle')} className={cn('flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2', className)}>
+    <aside aria-label={t('detect.recentTitle')} className={cn('flex min-w-0 items-center gap-3', className)}>
       <span className="inline-flex shrink-0 items-center gap-1.5 text-body font-medium" title={t('detect.recentDescription', { days: RECENT_DAYS })}>
         <Sparkles className="size-4 text-primary" aria-hidden="true" />
         {t('detect.recentTitle')}
       </span>
-      <ul className="flex min-w-0 flex-wrap gap-2">
-        {entries.map(({ model, addedAt }) => (
-          <li key={model.id} className="min-w-0">
+      {/* Chips that do not fit wrap onto lines the fixed height clips; they turn invisible so focus skips them.
+          The 4px padding, offset by the negative margin, keeps the focus ring inside the clip. */}
+      <ul ref={list} className="-m-1 flex h-10 min-w-0 flex-1 flex-wrap gap-2 overflow-hidden p-1">
+        {entries.map(({ model, addedAt }, i) => (
+          <li key={model.id} className={cn('min-w-0', i >= fit && 'invisible')}>
             <ModelChip id={model.id} title={date(addedAt)}>
               {model.family in brandLogos && <BrandIcon family={model.family} className="size-3.5" />}
               <span className="truncate">{model.display_name}</span>
