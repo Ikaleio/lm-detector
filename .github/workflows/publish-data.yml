@@ -12,6 +12,11 @@ on:
       - 'LICENSE'
       - '.github/workflows/publish-data.yml'
   workflow_dispatch:
+    inputs:
+      force:
+        description: Publish even when the published bundle is identical
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -43,7 +48,7 @@ jobs:
         shell: bash
         run: |
           published=$(mktemp -d)
-          if npm pack lmfpd-data@latest --pack-destination "$published" > /dev/null 2>&1 \
+          if [ "${{ inputs.force }}" != true ] && npm pack lmfpd-data@latest --pack-destination "$published" > /dev/null 2>&1 \
             && tar -xzf "$published"/lmfpd-data-*.tgz -C "$published" package/bundle.json \
             && cmp -s "$published/package/bundle.json" dist/lmfpd-data/bundle.json; then
             echo "The published lmfpd-data already holds this bundle."
