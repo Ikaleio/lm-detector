@@ -37,7 +37,9 @@
     "sample": "bun cli/fpd.ts sample",
     "vercel-build": "bun run build && rm web/dist/_worker.js",
     "enroll": "bun cli/fpd.ts enroll",
-    "retrain": "bun cli/fpd.ts retrain"
+    "retrain": "bun cli/fpd.ts retrain",
+    "holdout:collect": "bun holdout/collect.ts",
+    "holdout:evaluate": "bun holdout/evaluate.ts"
   },
   "devDependencies": {
     "@lmfpd/cli": "workspace:*",

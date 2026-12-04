@@ -35,7 +35,7 @@ data
 - `fpd sample`、`fpd enroll DIR` 和 `fpd retrain --data-dir DIR` 都可以在仓库外运行。入库校验完整批次和原始证据，按模型、渠道、条件、题目与文本去重并重建派生库；重训从目标参考库离线拟合排名器与置信度校准，嵌套校准未通过时不替换 `shared_detector.bin`。两者都不保留旧版本备份。
 - CLI 随包数据只读；维护目标必须显式指定，或在交互入库时识别本仓库后确认。
 - 新的原始采样证据发布到归档仓库，在入库 PR 中记录带版本的下载地址和 SHA-256。
-- 固定评估集不能加入参考库、模型中心或校准。
+- 固定评估集在仓库的 `holdout/` 目录，不能加入参考库、模型中心或校准。它的原始请求和回包与采样证据一样发布到归档仓库，不提交到本仓库。
 - 入库和重训不改动 `fingerprint_palette.json`：新模型沿用冻结投影计算色图，已有模型的颜色只在自己的参考回答变化时改变。重新拟合需要 `bun offline/palette.ts --refit`，会改变所有模型的颜色。
 - 网站构建把脱敏数据写入 `web/public/data/`。该目录是生成产物，不能作为另一份正式库维护。
 
@@ -57,6 +57,9 @@ data
 ## 变更记录
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-05 固定评估集移入仓库" id="2026-12-05-holdout">
+    固定评估集从私有研究目录移到仓库的 `holdout/`，包括题目清单、全部 932 次尝试、采集与评估脚本和最新报告；用 `bun run holdout:collect` 采集，`bun run holdout:evaluate` 评估。私有网关地址替换为 `private.invalid`。已停用的第三方中转渠道采集的 12 条 GPT-6.2 旧尝试被删除，这两个模型的当前评估组早已改用 OpenRouter 重采，164 组的识别结果不变。原始请求和回包发布在 [holdout-raw-traces-2026-12-05](https://github.com/Ikaleio/lm-detector-collections/releases/download/holdout-2026-12-05/holdout-raw-traces-2026-12-05.tar.zst)（SHA-256 `d2bae624a19adcca3540259a1fad4ab8be25ed9eb379cdba1c87309239dfe83c`）。
+  </Accordion>
   <Accordion title="2026-12-04 新增 MiniMax M4" id="2026-12-04-minimax-m4">
     新增 `minimax-m4` 的 36 条固定挑战参考回答，参考库增至 81 个指纹身份、3,493 条回答。请求型号为 `minimax/minimax-m4`，使用 OpenRouter Chat Completions 流式输出、`reasoning_effort=low` 和固定 `openrouter/minimax` 官方供应商渠道，禁止回退。回包报告的供应商为 Minimax。
 

@@ -35,7 +35,7 @@ Raw collection evidence is published by batch in the [collection archive](https:
 - `fpd sample`, `fpd enroll DIR`, and `fpd retrain --data-dir DIR` can all run outside the repository. Enrollment validates complete batches and raw evidence, deduplicates by model, channel, condition, challenge, and text, and rebuilds the derived bank. Retraining fits the ranker and the confidence calibration offline from the target reference bank. If nested calibration fails, `shared_detector.bin` is not replaced. Neither command keeps backups of previous versions.
 - The data bundled with the CLI is read-only. The maintenance destination must be specified explicitly, or confirmed after the CLI detects this repository during interactive enrollment.
 - Publish new raw collection evidence to the archive repository. Include the versioned download URL and SHA-256 in the enrollment PR.
-- The fixed evaluation set must not be added to the reference bank, the model centroids, or the calibration.
+- The fixed evaluation set lives in the repository's `holdout/` directory and must not be added to the reference bank, the model centroids, or the calibration. Its raw requests and responses are published to the archive repository like the collection evidence, not committed here.
 - Enrollment and retraining leave `fingerprint_palette.json` unchanged. New models get their palettes from the frozen projection, and an existing model's colors change only when its own reference answers change. Refitting requires `bun offline/palette.ts --refit` and changes the colors of every model.
 - The website build writes redacted data to `web/public/data/`. That directory is a build output and must not be maintained as a second official bank.
 
@@ -57,6 +57,9 @@ Tokenizer classes are grouped by authoring lab and series. Tokenizers with ident
 ## Change log
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-05 Move the fixed evaluation set into the repository" id="2026-12-05-holdout">
+    The fixed evaluation set moved from the private research directory to the repository's `holdout/`: the challenge manifest, all 932 attempts, the collection and evaluation scripts, and the latest report. Collect with `bun run holdout:collect` and evaluate with `bun run holdout:evaluate`. Private gateway hostnames are replaced with `private.invalid`. The 12 old GPT-6.2 attempts collected through a discontinued third-party relay were deleted; the current groups of both models had already been resampled through OpenRouter, and the results of all 164 groups are unchanged. The raw requests and responses are published as [holdout-raw-traces-2026-12-05](https://github.com/Ikaleio/lm-detector-collections/releases/download/holdout-2026-12-05/holdout-raw-traces-2026-12-05.tar.zst) (SHA-256 `d2bae624a19adcca3540259a1fad4ab8be25ed9eb379cdba1c87309239dfe83c`).
+  </Accordion>
   <Accordion title="2026-12-04 Add MiniMax M4" id="2026-12-04-minimax-m4">
     The 36 fixed-challenge reference answers for `minimax-m4` bring the bank to 81 fingerprint identities and 3,493 answers. Requests used `minimax/minimax-m4` through OpenRouter streaming Chat Completions with `reasoning_effort=low` and the fixed `openrouter/minimax` provider route, with fallback disabled. Responses identified Minimax as the provider.
 
