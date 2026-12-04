@@ -43,7 +43,7 @@ fn choose<T>(values: &[T]) -> Result<&T, Error> {
     Ok(&values[random_index(values.len())?])
 }
 
-/// Random challenges in one of five languages, each asking for a distinct count from 292 to 332.
+/// Random challenges in one of the supported languages, each asking for a distinct count from 292 to 332.
 pub fn generate_challenges(count: usize) -> Result<Vec<Challenge>, Error> {
     if !(1..=3).contains(&count) {
         return Err(Error::new("count must be an integer from 1 to 3."));

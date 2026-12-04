@@ -65,7 +65,7 @@ export const zhHant: Messages = {
     pasteHere: '貼上回覆',
     waitingSample: '等待取樣',
     replyPlaceholder: '把模型對這則提示詞的完整回覆貼到這裡',
-    promptNote: '每道提示詞獨立隨機使用中文、英文、日文、韓文或法文。',
+    promptNote: '每道提示詞獨立隨機使用中文、英文、日文、韓文、法文、俄文、德文、西班牙文、葡萄牙文、義大利文或越南文。',
     numbers: '{count} 個數字',
     numbersNeeded: '需要至少 {min} 個',
     seconds: '{s} 秒',

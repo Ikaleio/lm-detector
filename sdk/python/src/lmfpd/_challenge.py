@@ -22,7 +22,7 @@ def _choose(values: Sequence[Any]) -> Any:
 
 
 def generate_challenges(count: int = 3) -> list[Challenge]:
-    """Random challenges in one of five languages, each asking for a distinct count from 292 to 332."""
+    """Random challenges in one of the supported languages, each asking for a distinct count from 292 to 332."""
     if not isinstance(count, int) or isinstance(count, bool) or not 1 <= count <= 3:
         raise LmfpdError("count must be an integer from 1 to 3.")
     available = list(range(292, 333))

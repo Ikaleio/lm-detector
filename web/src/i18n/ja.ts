@@ -65,7 +65,7 @@ export const ja: Messages = {
     pasteHere: '回答を貼り付け',
     waitingSample: 'サンプリング待ち',
     replyPlaceholder: 'このプロンプトに対するモデルの回答全文をここに貼り付けてください',
-    promptNote: '各プロンプトは中国語・英語・日本語・韓国語・フランス語のいずれかを個別にランダムで使用します。',
+    promptNote: '各プロンプトは中国語・英語・日本語・韓国語・フランス語・ロシア語・ドイツ語・スペイン語・ポルトガル語・イタリア語・ベトナム語のいずれかを個別にランダムで使用します。',
     numbers: '数字 {count} 個',
     numbersNeeded: '{min} 個以上必要',
     seconds: '{s} 秒',

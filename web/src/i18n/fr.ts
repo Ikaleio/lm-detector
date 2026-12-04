@@ -65,7 +65,7 @@ export const fr: Messages = {
     pasteHere: 'Coller la réponse',
     waitingSample: 'En attente d’échantillonnage',
     replyPlaceholder: 'Collez ici la réponse complète du modèle à cette invite',
-    promptNote: 'Chaque invite est tirée indépendamment en chinois, anglais, japonais, coréen ou français.',
+    promptNote: 'Chaque invite est tirée indépendamment en chinois, anglais, japonais, coréen, français, russe, allemand, espagnol, portugais, italien ou vietnamien.',
     numbers: '{count} nombres',
     numbersNeeded: 'au moins {min} requis',
     seconds: '{s} s',

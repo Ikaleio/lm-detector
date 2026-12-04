@@ -67,7 +67,7 @@ export async function loadDetector(options: LoadOptions = {}): Promise<Detector>
   return createDetector(await loadData(options.source, options.cache, options.ttl))
 }
 
-/** Random challenges in one of five languages, each asking for a distinct count from 292 to 332. */
+/** Random challenges in one of the supported languages, each asking for a distinct count from 292 to 332. */
 export function generateChallenges(count = 3): Challenge[] {
   if (!Number.isSafeInteger(count) || count < 1 || count > 3) throw new Error('count must be an integer from 1 to 3.')
   return generate(count)
