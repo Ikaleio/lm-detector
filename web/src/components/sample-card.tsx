@@ -13,8 +13,8 @@ import { cn } from '@/lib/utils'
 import { parseNumbers } from '@/lib/client'
 import { describe } from '@/lib/errors'
 import { useMotionPreset } from '@/lib/motion'
-import type { Challenge, ErrorCode, SampleState } from '@fingerpoint/shared/types'
-import type { Throughput } from '@fingerpoint/shared/throughput'
+import type { Challenge, ErrorCode, SampleState } from '@lmfpd/shared/types'
+import type { Throughput } from '@lmfpd/shared/throughput'
 
 export interface SampleUI {
   text: string

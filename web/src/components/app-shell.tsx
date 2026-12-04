@@ -20,7 +20,7 @@ import { docsHref } from '@/lib/docs'
 import { markStarVisited, REPOSITORY_URL } from '@/lib/star'
 import * as client from '@/lib/client'
 import { loadDetector } from '@/lib/detector'
-import type { Bank } from '@fingerpoint/shared/types'
+import type { Bank } from '@lmfpd/shared/types'
 
 const { commit, time: buildTime } = __BUILD__
 

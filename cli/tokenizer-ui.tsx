@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Box, Text, render, useInput, useWindowSize } from 'ink'
-import { cleanText } from '@fingerpoint/shared/detect-request'
-import type { TokenizerBank } from '@fingerpoint/shared/tokenizer-bank'
-import { tokenizerVerdict, type TokenizerVerdict } from '@fingerpoint/shared/tokenizer-posterior'
-import type { TokenizerRun } from '@fingerpoint/shared/tokenizer-probe'
+import { cleanText } from '@lmfpd/shared/detect-request'
+import type { TokenizerBank } from '@lmfpd/shared/tokenizer-bank'
+import { tokenizerVerdict, type TokenizerVerdict } from '@lmfpd/shared/tokenizer-posterior'
+import type { TokenizerRun } from '@lmfpd/shared/tokenizer-probe'
 import type { DetectOptions } from './detect-options'
 
 const percentage = (value: number | null | undefined) => value == null ? '—' : `${(value * 100).toFixed(1)}%`

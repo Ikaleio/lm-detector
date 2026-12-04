@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { isServiceTier, type ServiceTier } from '@fingerpoint/shared/completion-request'
-import { isApiFormat, type ApiConfig } from '@fingerpoint/shared/types'
+import { isServiceTier, type ServiceTier } from '@lmfpd/shared/completion-request'
+import { isApiFormat, type ApiConfig } from '@lmfpd/shared/types'
 
 export interface WebApiConfig extends ApiConfig {
   serviceTier: ServiceTier

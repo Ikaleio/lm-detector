@@ -15,10 +15,10 @@ import { errorReason, rawMessage } from '@/lib/errors'
 import { listItem, listStagger, useMotionPreset } from '@/lib/motion'
 import type { TokenizerSession } from '@/lib/use-tokenizer-probe'
 import { cn } from '@/lib/utils'
-import type { CodedError } from '@fingerpoint/shared/types'
-import type { TokenizerBank, TokenizerClass } from '@fingerpoint/shared/tokenizer-bank'
-import type { ProbeStep } from '@fingerpoint/shared/tokenizer-probe'
-import { probingDone, tokenizerVerdict, type TokenizerVerdict } from '@fingerpoint/shared/tokenizer-posterior'
+import type { CodedError } from '@lmfpd/shared/types'
+import type { TokenizerBank, TokenizerClass } from '@lmfpd/shared/tokenizer-bank'
+import type { ProbeStep } from '@lmfpd/shared/tokenizer-probe'
+import { probingDone, tokenizerVerdict, type TokenizerVerdict } from '@lmfpd/shared/tokenizer-posterior'
 
 const VISIBLE = 6
 const kindTone = { exact: 'success', related: 'warning', unknown: 'muted' } as const

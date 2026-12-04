@@ -11,7 +11,7 @@ import { useI18n } from '@/i18n'
 import { brandLogos } from '@/lib/brand-logos'
 import { listItem, listStagger, spring as motionSpring, useMotionPreset } from '@/lib/motion'
 import { NORMAL_CONFIDENCE_THRESHOLD } from '@/lib/result-confidence'
-import type { Analysis } from '@fingerpoint/shared/types'
+import type { Analysis } from '@lmfpd/shared/types'
 
 const VISIBLE = 8
 // gpt-6.1-sol shares this fingerprint identity; the result explains why they cannot be separated.

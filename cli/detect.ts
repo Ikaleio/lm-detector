@@ -1,10 +1,10 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import type { Bank } from '@fingerpoint/shared/types'
-import { supportsSharedDetector } from '@fingerpoint/shared/shared-detector'
-import { assertTokenizerBank, type TokenizerBank } from '@fingerpoint/shared/tokenizer-bank'
-import { errorMessage, requestEndpoint } from '@fingerpoint/shared/detect-request'
-import { runDetection } from '@fingerpoint/shared/detect-run'
+import type { Bank } from '@lmfpd/shared/types'
+import { supportsSharedDetector } from '@lmfpd/shared/shared-detector'
+import { assertTokenizerBank, type TokenizerBank } from '@lmfpd/shared/tokenizer-bank'
+import { errorMessage, requestEndpoint } from '@lmfpd/shared/detect-request'
+import { runDetection } from '@lmfpd/shared/detect-run'
 import { parseOptions } from './detect-options'
 import { analyzeInput, loadChallenges, readDetector, readJson, serializeResult } from './detect-run'
 import { startUpdateCheck } from './detect-update'
@@ -45,7 +45,7 @@ export async function runDetectionCommand(args: string[]) {
         loadChallenges(options.challenges, options.count),
         // --input reads a saved probe without requests, so it always needs the bank to recompute it.
         options.tokenizer || options.input ? readJson(options.tokenizerBank ?? fileURLToPath(new URL('../data/tokenizer_bank.json', import.meta.url))) : undefined,
-        options.image ? import('@fingerpoint/shared/prompt-image').then(async ({ PROMPT_FONT_URL, promptRenderer }) =>
+        options.image ? import('@lmfpd/shared/prompt-image').then(async ({ PROMPT_FONT_URL, promptRenderer }) =>
           promptRenderer(new Uint8Array(await readFile(fileURLToPath(PROMPT_FONT_URL))).buffer)) : undefined,
       ])
       options.renderPrompt = renderPrompt

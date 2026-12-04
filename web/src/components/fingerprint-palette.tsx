@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ComponentProps } from 'react'
-import { PALETTE_SIZE } from '@fingerpoint/shared/palette'
+import { PALETTE_SIZE } from '@lmfpd/shared/palette'
 import { useMotionPreset } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 

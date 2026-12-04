@@ -1,14 +1,14 @@
 import { mkdir, readFile, writeFile, stat, rm } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { constants, zstdCompressSync } from 'node:zlib'
-import { decodeDetector } from '@fingerpoint/shared/detector-codec'
-import { parseNumbers, requestedNumbers } from '@fingerpoint/shared/fingerprint-core.js'
-import { paletteCells, paletteCoordinates, type FingerprintPalette } from '@fingerpoint/shared/palette'
-import { redactPrivateMetadata } from '@fingerpoint/shared/privacy'
-import { parseReference, referenceSamples } from '@fingerpoint/shared/reference'
-import { nearestModels, supportsSharedDetector } from '@fingerpoint/shared/shared-detector'
-import { assertTokenizerBank } from '@fingerpoint/shared/tokenizer-bank'
-import type { BankModel } from '@fingerpoint/shared/types'
+import { decodeDetector } from '@lmfpd/shared/detector-codec'
+import { parseNumbers, requestedNumbers } from '@lmfpd/shared/fingerprint-core.js'
+import { paletteCells, paletteCoordinates, type FingerprintPalette } from '@lmfpd/shared/palette'
+import { redactPrivateMetadata } from '@lmfpd/shared/privacy'
+import { parseReference, referenceSamples } from '@lmfpd/shared/reference'
+import { nearestModels, supportsSharedDetector } from '@lmfpd/shared/shared-detector'
+import { assertTokenizerBank } from '@lmfpd/shared/tokenizer-bank'
+import type { BankModel } from '@lmfpd/shared/types'
 
 try {
   await stat('data/.pending-enrollment')

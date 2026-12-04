@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { coded } from '@fingerpoint/shared/detection'
-import type { TokenizerBank } from '@fingerpoint/shared/tokenizer-bank'
-import type { TokenizerRun } from '@fingerpoint/shared/tokenizer-probe'
-import type { ApiConfig, CodedError } from '@fingerpoint/shared/types'
+import { coded } from '@lmfpd/shared/detection'
+import type { TokenizerBank } from '@lmfpd/shared/tokenizer-bank'
+import type { TokenizerRun } from '@lmfpd/shared/tokenizer-probe'
+import type { ApiConfig, CodedError } from '@lmfpd/shared/types'
 import * as client from '@/lib/client'
 import type { WebApiConfig } from '@/lib/config'
 

@@ -1,5 +1,5 @@
-import { isServiceTier } from '@fingerpoint/shared/completion-request'
-import { isApiFormat } from '@fingerpoint/shared/types'
+import { isServiceTier } from '@lmfpd/shared/completion-request'
+import { isApiFormat } from '@lmfpd/shared/types'
 import type { ApiProfile, WebApiConfig } from '@/lib/config'
 
 const fileKind = 'fingerpoint-api-profile'

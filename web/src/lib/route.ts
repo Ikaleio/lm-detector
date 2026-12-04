@@ -1,5 +1,5 @@
-import { completionHeaders } from '@fingerpoint/shared/completion-request'
-import type { ApiConfig } from '@fingerpoint/shared/types'
+import { completionHeaders } from '@lmfpd/shared/completion-request'
+import type { ApiConfig } from '@lmfpd/shared/types'
 
 const CHECK_TIMEOUT_MS = 8000
 const SETTING_KEY = 'fingerpoint-proxy-v1'

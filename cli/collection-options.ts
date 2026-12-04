@@ -1,6 +1,6 @@
 import { parseArgs } from 'node:util'
-import { validateChannel } from '@fingerpoint/shared/reference'
-import type { ApiConfig } from '@fingerpoint/shared/types'
+import { validateChannel } from '@lmfpd/shared/reference'
+import type { ApiConfig } from '@lmfpd/shared/types'
 import { cliApiFormat, parseApi, type CliApi } from './detect-options'
 
 export interface CollectionOptions {

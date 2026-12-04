@@ -1,4 +1,4 @@
-import type { Analysis } from '@fingerpoint/shared/types'
+import type { Analysis } from '@lmfpd/shared/types'
 import type { I18n } from '@/i18n'
 
 export const isUncertain = (result: Analysis) =>

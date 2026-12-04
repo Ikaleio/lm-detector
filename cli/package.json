@@ -1,5 +1,5 @@
 {
-  "name": "@fingerpoint/cli",
+  "name": "@lmfpd/cli",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -13,7 +13,7 @@
     "retrain": "bun fpd.ts retrain"
   },
   "dependencies": {
-    "@fingerpoint/shared": "workspace:*",
+    "@lmfpd/shared": "workspace:*",
     "ink": "^7.1.1",
     "proper-lockfile": "^4.1.2",
     "react": "^19.3.0",

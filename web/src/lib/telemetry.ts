@@ -1,4 +1,4 @@
-import type { Analysis } from '@fingerpoint/shared/types'
+import type { Analysis } from '@lmfpd/shared/types'
 import { NORMAL_CONFIDENCE_THRESHOLD } from '@/lib/result-confidence'
 import { canonicalModel, isModelMatch } from '@/lib/use-model-match-celebration'
 

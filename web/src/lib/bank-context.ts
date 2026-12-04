@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { Bank } from '@fingerpoint/shared/types'
+import type { Bank } from '@lmfpd/shared/types'
 
 export const BankContext = createContext<Bank | null>(null)
 

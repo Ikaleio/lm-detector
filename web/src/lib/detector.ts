@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
-import { decodeDetector } from '@fingerpoint/shared/detector-codec'
-import type { SharedDetector } from '@fingerpoint/shared/shared-detector'
+import { decodeDetector } from '@lmfpd/shared/detector-codec'
+import type { SharedDetector } from '@lmfpd/shared/shared-detector'
 import { readStaticBytes } from './static-data'
 
 /** `loaded` and `total` are compressed bytes; `total` is 0 until the data manifest arrives. */

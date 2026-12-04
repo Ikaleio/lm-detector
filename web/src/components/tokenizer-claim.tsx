@@ -2,8 +2,8 @@ import { useMemo } from 'react'
 import { CircleCheck, CircleHelp, Clock, OctagonAlert, TriangleAlert, type LucideIcon } from 'lucide-react'
 import { useI18n, type MessageKey } from '@/i18n'
 import { cn } from '@/lib/utils'
-import type { TokenizerBank, TokenizerClass } from '@fingerpoint/shared/tokenizer-bank'
-import type { TokenizerVerdict } from '@fingerpoint/shared/tokenizer-posterior'
+import type { TokenizerBank, TokenizerClass } from '@lmfpd/shared/tokenizer-bank'
+import type { TokenizerVerdict } from '@lmfpd/shared/tokenizer-posterior'
 
 /** Classes whose counts a relay can also produce by estimating usage with tiktoken. */
 const estimatedUsageClasses: Record<string, true> = { o200k: true, cl100k: true }

@@ -1,16 +1,16 @@
-import { redactPrivateMetadata } from '@fingerpoint/shared/privacy'
-import { isLocalApiUrl } from '@fingerpoint/shared/api-url'
-import { coded, endpoint, testApi as testApiShared, type CompletionTransport } from '@fingerpoint/shared/detection'
-import { assertTokenizerBank, type TokenizerBank } from '@fingerpoint/shared/tokenizer-bank'
-import { probeTokenizer as probeTokenizerShared, tokenizerReport, type TokenizerRun } from '@fingerpoint/shared/tokenizer-probe'
-import { generateChallenges } from '@fingerpoint/shared/challenge-browser.js'
-import { parseNumbers, requestedNumbers } from '@fingerpoint/shared/fingerprint-core.js'
-import { analyzeSharedOutputs } from '@fingerpoint/shared/shared-detector'
-import { paletteCells, paletteCoordinates, type FingerprintPalette } from '@fingerpoint/shared/palette'
-import type { Analysis, ApiConfig, Bank, Challenge, CollectionProgress, Output } from '@fingerpoint/shared/types'
-import { parseReference, referenceSamples } from '@fingerpoint/shared/reference'
-import type { ReferenceBatch, ReferenceSample } from '@fingerpoint/shared/reference'
-import type { PromptRenderer } from '@fingerpoint/shared/completion-request'
+import { redactPrivateMetadata } from '@lmfpd/shared/privacy'
+import { isLocalApiUrl } from '@lmfpd/shared/api-url'
+import { coded, endpoint, testApi as testApiShared, type CompletionTransport } from '@lmfpd/shared/detection'
+import { assertTokenizerBank, type TokenizerBank } from '@lmfpd/shared/tokenizer-bank'
+import { probeTokenizer as probeTokenizerShared, tokenizerReport, type TokenizerRun } from '@lmfpd/shared/tokenizer-probe'
+import { generateChallenges } from '@lmfpd/shared/challenge-browser.js'
+import { parseNumbers, requestedNumbers } from '@lmfpd/shared/fingerprint-core.js'
+import { analyzeSharedOutputs } from '@lmfpd/shared/shared-detector'
+import { paletteCells, paletteCoordinates, type FingerprintPalette } from '@lmfpd/shared/palette'
+import type { Analysis, ApiConfig, Bank, Challenge, CollectionProgress, Output } from '@lmfpd/shared/types'
+import { parseReference, referenceSamples } from '@lmfpd/shared/reference'
+import type { ReferenceBatch, ReferenceSample } from '@lmfpd/shared/reference'
+import type { PromptRenderer } from '@lmfpd/shared/completion-request'
 import type { WebApiConfig } from './config'
 import { directHeaders, directInit } from './route'
 import { readStaticData } from './static-data'
@@ -119,7 +119,7 @@ export const transportFor = (route:Route):CompletionTransport => route.kind==='d
 let promptRendering:Promise<PromptRenderer>|undefined
 /** Image mode downloads its font and drawing code when it draws its first prompt. */
 const renderPrompt:PromptRenderer = async prompt => {
-  promptRendering ??= import('@fingerpoint/shared/prompt-image').then(async ({PROMPT_FONT_URL,promptRenderer})=>{
+  promptRendering ??= import('@lmfpd/shared/prompt-image').then(async ({PROMPT_FONT_URL,promptRenderer})=>{
     const response=await fetch(PROMPT_FONT_URL)
     if(!response.ok)throw new Error('图片模式的字体加载失败，请刷新页面后重试。')
     return promptRenderer(await response.arrayBuffer())

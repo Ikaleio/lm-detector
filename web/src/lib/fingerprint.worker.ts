@@ -1,4 +1,4 @@
-import { analyzeSharedOutputs } from '@fingerpoint/shared/shared-detector'
+import { analyzeSharedOutputs } from '@lmfpd/shared/shared-detector'
 self.onmessage = ({data}) => {
   try {
     const result = analyzeSharedOutputs(data.outputs,data.bank,data.detector,data.options)

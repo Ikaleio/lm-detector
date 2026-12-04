@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { cacheRoot } from '@fingerpoint/shared/cache-dir'
+import { cacheRoot } from '@lmfpd/shared/cache-dir'
 import { detectUpdateCommand, type UpdateCommand } from './update-command'
 
 declare const FPD_BUILD_VERSION: string

@@ -6,7 +6,7 @@ import { useI18n } from '@/i18n'
 import { useLoadedBank } from '@/lib/bank-context'
 import { brandLogos } from '@/lib/brand-logos'
 import { cn } from '@/lib/utils'
-import type { BankModel } from '@fingerpoint/shared/types'
+import type { BankModel } from '@lmfpd/shared/types'
 
 const RECENT_DAYS = 7
 const LIMIT = 5

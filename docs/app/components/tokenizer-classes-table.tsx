@@ -1,5 +1,5 @@
 import bankJson from '../../../data/tokenizer_bank.json'
-import { assertTokenizerBank, type TokenizerBank, type TokenizerClass } from '@fingerpoint/shared/tokenizer-bank'
+import { assertTokenizerBank, type TokenizerBank, type TokenizerClass } from '@lmfpd/shared/tokenizer-bank'
 import { useI18n } from 'fumadocs-ui/contexts/i18n'
 import defaultMdxComponents from 'fumadocs-ui/mdx'
 

@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
-import { coded, endpoint } from '@fingerpoint/shared/detection'
-import { isLocalApiUrl } from '@fingerpoint/shared/api-url'
-import type { ApiConfig } from '@fingerpoint/shared/types'
+import { coded, endpoint } from '@lmfpd/shared/detection'
+import { isLocalApiUrl } from '@lmfpd/shared/api-url'
+import type { ApiConfig } from '@lmfpd/shared/types'
 import type { Route } from '@/lib/client'
 import { allowsDirect, connectionSetting, SITE_PROXY } from '@/lib/route'
 

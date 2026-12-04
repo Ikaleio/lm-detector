@@ -1,4 +1,4 @@
-import type { CodedError, ErrorCode } from '@fingerpoint/shared/types'
+import type { CodedError, ErrorCode } from '@lmfpd/shared/types'
 import type { I18n } from '@/i18n'
 
 const codeKeys: Record<ErrorCode, Parameters<I18n['t']>[0]> = {

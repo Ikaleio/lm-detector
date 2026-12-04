@@ -1,6 +1,6 @@
-import { SERVICE_TIERS } from '@fingerpoint/shared/completion-request'
-import { requestEndpoint, type DetectionOptions } from '@fingerpoint/shared/detect-request'
-import type { ApiConfig } from '@fingerpoint/shared/types'
+import { SERVICE_TIERS } from '@lmfpd/shared/completion-request'
+import { requestEndpoint, type DetectionOptions } from '@lmfpd/shared/detect-request'
+import type { ApiConfig } from '@lmfpd/shared/types'
 import type { DetectConfig } from './types.js'
 
 const FORMATS = { responses: 'responses', chat_completions: 'openai', messages: 'anthropic', gemini: 'gemini' } as const

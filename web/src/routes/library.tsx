@@ -13,7 +13,7 @@ import { useLoadedBank } from '@/lib/bank-context'
 import { useI18n } from '@/i18n'
 import * as client from '@/lib/client'
 import { describeError } from '@/lib/errors'
-import type { BankModel } from '@fingerpoint/shared/types'
+import type { BankModel } from '@lmfpd/shared/types'
 
 type Sort = 'updated' | 'samples' | 'name'
 

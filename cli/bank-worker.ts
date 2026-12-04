@@ -1,7 +1,7 @@
 import { parentPort, workerData } from 'node:worker_threads'
 import { readFile } from 'node:fs/promises'
-import { buildBank } from '@fingerpoint/shared/builder'
-import { parseReference } from '@fingerpoint/shared/reference'
+import { buildBank } from '@lmfpd/shared/builder'
+import { parseReference } from '@lmfpd/shared/reference'
 import { atomicWrite, sha256 } from './storage'
 
 const { reference, output } = workerData as { reference: string; output: string }

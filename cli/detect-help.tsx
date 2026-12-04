@@ -1,7 +1,7 @@
 import { Box, Text, render, useWindowSize } from 'ink'
 import terminalLink from 'terminal-link'
-import { TOKENIZER_MODEL } from '@fingerpoint/shared/tokenizer-posterior'
-import { PROBE_OUTPUT_TOKENS, PROBE_TIMEOUT_MS } from '@fingerpoint/shared/tokenizer-probe'
+import { TOKENIZER_MODEL } from '@lmfpd/shared/tokenizer-posterior'
+import { PROBE_OUTPUT_TOKENS, PROBE_TIMEOUT_MS } from '@lmfpd/shared/tokenizer-probe'
 
 const sections = [
   { title: 'CONNECTION', options: [

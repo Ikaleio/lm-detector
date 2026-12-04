@@ -16,9 +16,9 @@ import { useI18n } from '@/i18n'
 import * as client from '@/lib/client'
 import { describeError } from '@/lib/errors'
 import { cn } from '@/lib/utils'
-import { redactPrivateMetadata } from '@fingerpoint/shared/privacy'
+import { redactPrivateMetadata } from '@lmfpd/shared/privacy'
 import type { ReferenceEntry } from '@/lib/client'
-import type { BankModel } from '@fingerpoint/shared/types'
+import type { BankModel } from '@lmfpd/shared/types'
 
 const PAGE = 12
 

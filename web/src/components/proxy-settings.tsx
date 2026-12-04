@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CloudUpload, FileCode2, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
-import { isLocalApiUrl } from '@fingerpoint/shared/api-url'
+import { isLocalApiUrl } from '@lmfpd/shared/api-url'
 import { parseOrigins } from '../../../worker/main.js'
 import workerConfig from '../../../worker/wrangler.json'
 import { Button, buttonVariants } from '@/components/ui/button'

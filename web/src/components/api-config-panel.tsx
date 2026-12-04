@@ -28,8 +28,8 @@ import { readProfileFile, saveProfileFile } from '@/lib/profile-file'
 import { ProxySettings } from '@/components/proxy-settings'
 import { cn } from '@/lib/utils'
 import { useMotionPreset } from '@/lib/motion'
-import { TOKENIZER_MODEL } from '@fingerpoint/shared/tokenizer-posterior'
-import { serviceTierField } from '@fingerpoint/shared/completion-request'
+import { TOKENIZER_MODEL } from '@lmfpd/shared/tokenizer-posterior'
+import { serviceTierField } from '@lmfpd/shared/completion-request'
 
 const placeholders: Record<WebApiConfig['format'], string> = {
   openai: 'https://api.openai.com/v1',

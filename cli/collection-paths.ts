@@ -7,7 +7,7 @@ async function isRepository(directory: string): Promise<boolean> {
   let manifest: { name?: string; private?: boolean; workspaces?: string[] }
   try { manifest = JSON.parse(await readFile(join(directory, 'package.json'), 'utf8')) }
   catch (error) { if (missing(error) || error instanceof SyntaxError) return false; throw error }
-  if (manifest.name !== 'lm-fingerpoint-detector' || !manifest.private || !Array.isArray(manifest.workspaces) || !manifest.workspaces.includes('cli') || !manifest.workspaces.includes('shared')) return false
+  if (manifest.name !== 'lmfpd-monorepo' || !manifest.private || !Array.isArray(manifest.workspaces) || !manifest.workspaces.includes('cli') || !manifest.workspaces.includes('shared')) return false
   try {
     const [reference, bank] = await Promise.all(['unified_reference.jsonl', 'unified_bank.json'].map(name => stat(join(directory, 'data', name))))
     return reference.isFile() && bank.isFile()

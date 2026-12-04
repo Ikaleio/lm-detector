@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { appendFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { CompletionTransport } from '@fingerpoint/shared/detection'
+import type { CompletionTransport } from '@lmfpd/shared/detection'
 
 /** Save request bodies and response bytes, never authentication headers. */
 export async function traceTransport(directory:string,transport:CompletionTransport):Promise<CompletionTransport> {

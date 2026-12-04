@@ -1,9 +1,9 @@
 import { parseArgs } from 'node:util'
-import { SERVICE_TIERS, type ServiceTier } from '@fingerpoint/shared/completion-request'
-import type { DetectionOptions } from '@fingerpoint/shared/detect-request'
-import { TOKENIZER_MODEL } from '@fingerpoint/shared/tokenizer-posterior'
-import { PROBE_TIMEOUT_MS } from '@fingerpoint/shared/tokenizer-probe'
-import type { ApiConfig } from '@fingerpoint/shared/types'
+import { SERVICE_TIERS, type ServiceTier } from '@lmfpd/shared/completion-request'
+import type { DetectionOptions } from '@lmfpd/shared/detect-request'
+import { TOKENIZER_MODEL } from '@lmfpd/shared/tokenizer-posterior'
+import { PROBE_TIMEOUT_MS } from '@lmfpd/shared/tokenizer-probe'
+import type { ApiConfig } from '@lmfpd/shared/types'
 
 const TIER_ALIASES: Record<string, ServiceTier> = { f: 'fast', uf: 'ultrafast', slow: 'flex', priority: 'fast', standard: 'default' }
 const FORMATS = { responses: 'responses', chatcompletion: 'openai', message: 'anthropic', gemini: 'gemini' } as const

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import confetti from 'canvas-confetti'
-import type { Analysis } from '@fingerpoint/shared/types'
+import type { Analysis } from '@lmfpd/shared/types'
 import { useMotionPreset } from '@/lib/motion'
 import { NORMAL_CONFIDENCE_THRESHOLD } from '@/lib/result-confidence'
 
