@@ -21,7 +21,7 @@ npm login
 bun run build:cli
 cd dist/fpd
 npm publish --access public --tag latest
-npm trust github lmfpd --repo Ikaleio/lm-detector \
+npm trust github lmfpd --repo Ikaleio/dubias \
   --file publish-cli.yml --allow-publish --yes
 ```
 
@@ -41,9 +41,9 @@ First-time setup: npm and crates.io allow trusted publishing only for packages t
 
 | Registry | Setup |
 | --- | --- |
-| npm | After one manual publish, run `npm trust github lmfpd-sdk --repo Ikaleio/lm-detector --file publish-sdk.yml --allow-publish --yes` |
-| crates.io | Run `cargo publish` once with an API token, then add the repository `Ikaleio/lm-detector` and workflow `publish-sdk.yml` under Trusted Publishing in the crate settings |
-| PyPI | On your account's Publishing page, add a GitHub publisher for the project `lmfpd`: repository `Ikaleio/lm-detector`, workflow `publish-sdk.yml`, no environment |
+| npm | After one manual publish, run `npm trust github lmfpd-sdk --repo Ikaleio/dubias --file publish-sdk.yml --allow-publish --yes` |
+| crates.io | Run `cargo publish` once with an API token, then add the repository `Ikaleio/dubias` and workflow `publish-sdk.yml` under Trusted Publishing in the crate settings |
+| PyPI | On your account's Publishing page, add a GitHub publisher for the project `lmfpd`: repository `Ikaleio/dubias`, workflow `publish-sdk.yml`, no environment |
 
 ## SDK data mirror
 
@@ -58,7 +58,7 @@ npm login
 bun run build:data-package
 cd dist/lmfpd-data
 npm publish --access public --tag latest
-npm trust github lmfpd-data --repo Ikaleio/lm-detector \
+npm trust github lmfpd-data --repo Ikaleio/dubias \
   --file publish-data.yml --allow-publish --yes
 ```
 

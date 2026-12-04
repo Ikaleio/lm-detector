@@ -4,7 +4,7 @@ Some LLM APIs refuse calls made from a web page, because of the browser's cross-
 
 Deploy your own copy if you would rather have your API key pass through a server you control than through the proxy the site provides, or if you host the web app yourself on a site without server functions, such as GitHub Pages. You need a Cloudflare account. The Workers free plan allows 100,000 requests a day, which is plenty for personal checks, and [Cloudflare's limits page](https://developers.cloudflare.com/workers/platform/limits/) has the details. When you finish, you have a Worker address such as `https://dubias-api-proxy.<subdomain>.workers.dev`, which you enter under Forwarding proxy → Own Worker in the API configuration of the web app.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Ikaleio/lm-detector/tree/main/worker)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Ikaleio/dubias/tree/main/worker)
 
 ## Deploy
 

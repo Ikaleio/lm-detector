@@ -21,7 +21,7 @@ npm login
 bun run build:cli
 cd dist/fpd
 npm publish --access public --tag latest
-npm trust github lmfpd --repo Ikaleio/lm-detector \
+npm trust github lmfpd --repo Ikaleio/dubias \
   --file publish-cli.yml --allow-publish --yes
 ```
 
@@ -41,9 +41,9 @@ git tag sdk/v0.2.0 && git push origin sdk/v0.2.0
 
 | 仓库 | 配置 |
 | --- | --- |
-| npm | 手动发布一次后运行 `npm trust github lmfpd-sdk --repo Ikaleio/lm-detector --file publish-sdk.yml --allow-publish --yes` |
-| crates.io | 用 API 令牌手动 `cargo publish` 一次，再在 crate 设置的 Trusted Publishing 里添加仓库 `Ikaleio/lm-detector`、工作流 `publish-sdk.yml` |
-| PyPI | 在账号的 Publishing 页面为项目 `lmfpd` 添加 GitHub 发布者：仓库 `Ikaleio/lm-detector`，工作流 `publish-sdk.yml`，环境留空 |
+| npm | 手动发布一次后运行 `npm trust github lmfpd-sdk --repo Ikaleio/dubias --file publish-sdk.yml --allow-publish --yes` |
+| crates.io | 用 API 令牌手动 `cargo publish` 一次，再在 crate 设置的 Trusted Publishing 里添加仓库 `Ikaleio/dubias`、工作流 `publish-sdk.yml` |
+| PyPI | 在账号的 Publishing 页面为项目 `lmfpd` 添加 GitHub 发布者：仓库 `Ikaleio/dubias`，工作流 `publish-sdk.yml`，环境留空 |
 
 ## SDK 数据镜像
 
@@ -58,7 +58,7 @@ npm login
 bun run build:data-package
 cd dist/lmfpd-data
 npm publish --access public --tag latest
-npm trust github lmfpd-data --repo Ikaleio/lm-detector \
+npm trust github lmfpd-data --repo Ikaleio/dubias \
   --file publish-data.yml --allow-publish --yes
 ```
 

@@ -56,7 +56,7 @@ bunx --bun lmfpd@latest -b https://api.example.com/v1 -k sk-xxx -m gpt-6-astra
 ```sh
 npm install lmfpd-sdk                                  # TypeScript (Node.js 22+ or Bun 1.4.4+)
 cargo add lmfpd                                        # Rust
-go get github.com/Ikaleio/lm-detector/sdk/go@latest    # Go 1.23+
+go get github.com/Ikaleio/dubias/sdk/go@latest    # Go 1.23+
 pip install lmfpd                                      # Python 3.10+
 ```
 

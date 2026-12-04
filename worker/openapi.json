@@ -4,7 +4,7 @@
     "title": "Dubias API proxy",
     "version": "1.0.0",
     "description": "A transparent HTTPS relay for LLM API requests from browsers, implemented by `worker/main.js`. The site proxy at `/api/proxy` accepts same-origin calls only; a self-deployed Worker also accepts the origins listed in `ALLOWED_ORIGINS` and answers on any path.",
-    "license": { "name": "MIT", "url": "https://github.com/Ikaleio/lm-detector/blob/main/LICENSE" }
+    "license": { "name": "MIT", "url": "https://github.com/Ikaleio/dubias/blob/main/LICENSE" }
   },
   "servers": [
     { "url": "https://lm.ikale.io", "description": "Site proxy, for pages served from lm.ikale.io" },

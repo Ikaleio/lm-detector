@@ -102,7 +102,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         <div className="fp-topbar-actions flex items-center gap-1 justify-self-end">
           <a className="fp-repository-link" href={repositoryUrl} target="_blank" rel="noopener noreferrer" aria-label={text.repository} title={text.repository}>
             <GitBranch className="size-4" aria-hidden="true" />
-            <span>Ikaleio/lm-detector</span>
+            <span>Ikaleio/dubias</span>
           </a>
           <a className="fp-repository-star" href={repositoryUrl} target="_blank" rel="noopener noreferrer" aria-label={text.star} title={text.star} onClick={markStarVisited}>
             <Star aria-hidden="true" />

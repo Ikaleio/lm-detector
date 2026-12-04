@@ -176,7 +176,7 @@ export function AppShell({ detect }: { detect: ReactNode }) {
           <div className="fp-topbar-actions flex items-center gap-1 justify-self-end">
             <a className="fp-repository-link" href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" aria-label={t('app.repository')} title={t('app.repository')}>
               <GitBranch className="size-4" aria-hidden="true" />
-              <span>Ikaleio/lm-detector</span>
+              <span>Ikaleio/dubias</span>
             </a>
             <a className="fp-repository-star" href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" aria-label={t('app.star')} title={t('app.star')} onClick={markStarVisited}>
               <Star aria-hidden="true" />

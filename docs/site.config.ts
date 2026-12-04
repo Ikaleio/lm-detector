@@ -1,7 +1,7 @@
 /**
  * Where the docs are served. The build copies them into `web/dist/docs/`, so one static deployment serves the
  * detector at `/` and the docs at `/docs/`. Set `DOCS_BASE` when the site lives under a sub-path, such as a GitHub
- * Pages project site (`/lm-detector/docs`); the last segment stays `docs`, which the detector links to.
+ * Pages project site (`/dubias/docs`); the last segment stays `docs`, which the detector links to.
  *
  * The routes carry this prefix themselves instead of a React Router basename, so page URLs, the search index and
  * llms.txt all hold the public paths.

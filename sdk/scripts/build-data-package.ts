@@ -26,7 +26,7 @@ await Promise.all([
   writeFile(resolve(destination, 'package.json'), JSON.stringify({
     name: 'lmfpd-data', version, description: `lmfpd reference data built ${bundle.built_at}, mirrored for the lmfpd SDKs`,
     license: 'MIT', homepage: 'https://lm.ikale.io',
-    repository: { type: 'git', url: 'git+https://github.com/Ikaleio/lm-detector.git' },
+    repository: { type: 'git', url: 'git+https://github.com/Ikaleio/dubias.git' },
     files: ['bundle.json', 'chunks', 'LICENSE'],
   }, null, 2) + '\n'),
 ])

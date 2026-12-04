@@ -55,7 +55,7 @@ const examples = [
 ] as const
 
 export function StarNote() {
-  return <Text dimColor><Text color="yellow">★</Text> Like Dubias? Star it on GitHub: {terminalLink('github.com/Ikaleio/lm-detector', 'https://github.com/Ikaleio/lm-detector', { fallback: false })}</Text>
+  return <Text dimColor><Text color="yellow">★</Text> Like Dubias? Star it on GitHub: {terminalLink('github.com/Ikaleio/dubias', 'https://github.com/Ikaleio/dubias', { fallback: false })}</Text>
 }
 
 function Help() {

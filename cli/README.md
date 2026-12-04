@@ -197,7 +197,7 @@ npm login
 bun run build:cli
 cd dist/fpd
 npm publish --access public --tag latest
-npm trust github lmfpd --repo Ikaleio/lm-detector \
+npm trust github lmfpd --repo Ikaleio/dubias \
   --file publish-cli.yml --allow-publish --yes
 ```
 

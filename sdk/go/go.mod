@@ -1,4 +1,4 @@
-module github.com/Ikaleio/lm-detector/sdk/go
+module github.com/Ikaleio/dubias/sdk/go
 
 go 1.23
 

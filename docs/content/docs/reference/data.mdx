@@ -129,7 +129,7 @@ data
 
     Opus 5 批次中的 32 条回答自然结束。一条回答已完整输出要求的 332 个整数，随后在规格说明阶段被标记为拒绝，采纳记录保留了原文和 `refusal` 标记。宽度 301、330、324 的三道题仍缺少有效回答。Sonnet 5 的 36 条参考均自然结束，采样证据位于 [claude-sonnet-5-openrouter-anthropic-20261130](https://github.com/Ikaleio/lm-detector-collections/releases/download/archive-2026-12-05/claude-sonnet-5-openrouter-anthropic-20261130.tar.zst)。
 
-    补入两款型号的参考后，[issue #48](https://github.com/Ikaleio/lm-detector/issues/48) 的四组附件均首选其声明型号。Opus 5 和 Sonnet 5 各两组三条独立 Messages 回答均识别正确，Sonnet 5 的两组 Chat Completions 对照也均正确。Issue #39 的四组 Opus 4.7 / 4.8 对照均保持正确。
+    补入两款型号的参考后，[issue #48](https://github.com/Ikaleio/dubias/issues/48) 的四组附件均首选其声明型号。Opus 5 和 Sonnet 5 各两组三条独立 Messages 回答均识别正确，Sonnet 5 的两组 Chat Completions 对照也均正确。Issue #39 的四组 Opus 4.7 / 4.8 对照均保持正确。
 
     相同的 156 个旧完整固定组逐组首选一致，Top-1 前后均为 140/156，Top-3 均为 153/156。采用本次两款型号的新固定回答后，全库覆盖 156/158 组、468/474 条有效回答，Top-1 从 137/156 提升至 140/156。
   </Accordion>
