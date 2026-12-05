@@ -57,6 +57,13 @@ data
 ## 变更记录
 
 <Accordions type="multiple">
+  <Accordion title="2026-12-05 新增 Qwen4 35B A3B" id="2026-12-05-qwen4-35b-a3b">
+    新增 `qwen4-35b-a3b` 的 36 条固定挑战参考回答，参考库增至 82 个指纹身份、3,529 条回答。请求型号为 `qwen/qwen4-35b-a3b`，使用 OpenRouter Chat Completions 流式输出、`reasoning_effort=minimal` 和固定 `openrouter/alibaba` 官方供应商渠道，禁止回退。回包报告的供应商为 Alibaba。
+
+    36 条参考回答全部通过校验：35 条自然结束，1 条在 500 个整数处按采样上限截断；`query-06`、`query-12`、`query-23` 在第二次尝试通过。采集证据和入库收据保存在 [qwen4-35b-a3b-openrouter-alibaba-minimal-20261205](https://github.com/MiaM1ku/lm-detector/releases/download/qwen4-35b-a3b-20261205/qwen4-35b-a3b-openrouter-alibaba-minimal-20261205.tar.zst)（SHA-256 `f64d28b97f55413e000ebb085d21329ed23e8dd7eae2a0fcc7f3198ef1851a66`）；新增评估组的原始请求和回包保存在 [holdout-qwen4-35b-a3b](https://github.com/MiaM1ku/lm-detector/releases/download/qwen4-35b-a3b-20261205/holdout-qwen4-35b-a3b.tar.zst)（SHA-256 `1b44e769c227981019b02628d861af93b454892a145b32de2d3fb9c62a4a5bca`）。
+
+    重训的嵌套留出 Top-1 为 921/984，温度 τ 为 5.056，第一候选置信度的二元 NLL 为 0.130、ECE 为 0.011、AUC 为 0.946。回放相同的旧评估组，162 个完整组的命中由 150 降至 149：`deepseek-v4-flash-0731` 第 2 组的第一候选从自身变为 `deepseek-v4-flash`（真值第 2），其余 161 组的第一候选不变。新增模型的两组固定评估均将 Qwen4 35B A3B 排在第一，置信度为 99.95% 和 99.995%；固定评估覆盖 164/166 组、492/498 条回答。
+  </Accordion>
   <Accordion title="2026-12-05 固定评估集移入仓库" id="2026-12-05-holdout">
     固定评估集从私有研究目录移到仓库的 `holdout/`，包括题目清单、全部 932 次尝试、采集与评估脚本和最新报告；用 `bun run holdout:collect` 采集，`bun run holdout:evaluate` 评估。私有网关地址替换为 `private.invalid`。已停用的第三方中转渠道采集的 12 条 GPT-6.2 旧尝试被删除，这两个模型的当前评估组早已改用 OpenRouter 重采，164 组的识别结果不变。原始请求和回包发布在 [holdout-raw-traces-2026-12-05](https://github.com/Ikaleio/lm-detector-collections/releases/download/holdout-2026-12-05/holdout-raw-traces-2026-12-05.tar.zst)（SHA-256 `d2bae624a19adcca3540259a1fad4ab8be25ed9eb379cdba1c87309239dfe83c`）。
   </Accordion>
